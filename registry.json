@@ -1,0 +1,22 @@
+{
+  "name": "ai-legion-capability-core",
+  "version": "1.0.0",
+  "updated": "2026-12-02",
+  "core": "CORE.md",
+  "agent_entry": "AGENTS.md",
+  "short_prompt": "prompts/core_injection.md",
+  "skills": [
+    {
+      "name": "capability-producer",
+      "path": "skills/capability-producer",
+      "entry": "SKILL.md",
+      "read_when": "任务要求生产或改造提示词、智能体、Skill、工作流、AI工作台、能力母体",
+      "keywords": ["提示词", "智能体", "Skill", "Skills", "技能封装", "工作流", "工作台", "能力生产"],
+      "always_core": true
+    }
+  ],
+  "install": {
+    "sync_windows": "scripts/sync.ps1 -Target <skills_dir>",
+    "sync_cross_platform": "python scripts/sync.py --target <skills_dir>"
+  }
+}
