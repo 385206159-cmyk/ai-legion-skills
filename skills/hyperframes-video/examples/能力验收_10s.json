@@ -1,0 +1,48 @@
+{
+  "name": "HyperFrames 能力验收 · 10秒",
+  "slug": "hf-acceptance-10s",
+  "duration": 10,
+  "brand": {
+    "name": "佑心宁容",
+    "site": "youxindev.cn"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "start": 0,
+      "duration": 3,
+      "kicker": "富阳 · 纺织厂官网诊断",
+      "title": "客户打开你的站，\n3 秒就关了",
+      "sub": "不是没流量，是流量来了就走。",
+      "stat": "3s",
+      "stat_label": "留给首屏的时间",
+      "caption": "演示站 · 非真实客户"
+    },
+    {
+      "type": "browser",
+      "start": 3,
+      "duration": 3,
+      "kicker": "首屏实拍",
+      "title": "首屏只有这三行",
+      "url": "your-site.com",
+      "lines": [
+        { "label": "公司简介", "note": "读完还是不知道你能做什么" },
+        { "label": "新闻动态", "note": "最新一条是两年前" },
+        { "label": "联系我们", "note": "电话未填，微信未填" }
+      ],
+      "foot": "试点演示站 · 非真实客户"
+    },
+    {
+      "type": "metric",
+      "start": 6,
+      "duration": 4,
+      "kicker": "后台记录",
+      "title": "半年，0 条询盘",
+      "value": "0",
+      "unit": "条",
+      "label": "不是没有访问，是没有人留下问题",
+      "note": "后台截图 · 脱敏演示",
+      "caption": "访问有，询盘没有"
+    }
+  ]
+}

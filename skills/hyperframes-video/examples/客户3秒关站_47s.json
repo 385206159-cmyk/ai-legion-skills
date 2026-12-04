@@ -1,0 +1,190 @@
+{
+  "name": "客户打开你的站，3秒就关了",
+  "slug": "yxnr-3s-45s",
+  "duration": 47.544,
+  "brand": {
+    "name": "佑心宁容",
+    "site": "youxindev.cn"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "start": 0,
+      "duration": 4,
+      "kicker": "富阳 · 纺织厂官网诊断",
+      "title": "客户打开你的站，\n3 秒就关了",
+      "sub": "不是没流量，是流量来了就走。",
+      "stat": "3s",
+      "stat_label": "留给首屏的时间",
+      "caption": "演示站 · 非真实客户"
+    },
+    {
+      "type": "browser",
+      "start": 4,
+      "duration": 5,
+      "kicker": "首屏实拍",
+      "title": "首屏只有这三行",
+      "url": "your-site.com",
+      "lines": [
+        {
+          "label": "公司简介",
+          "note": "读完还是不知道你能做什么"
+        },
+        {
+          "label": "新闻动态",
+          "note": "最新一条是两年前"
+        },
+        {
+          "label": "联系我们",
+          "note": "电话未填，微信未填"
+        }
+      ],
+      "foot": "试点演示站 · 非真实客户 · 2026-12-03"
+    },
+    {
+      "type": "metric",
+      "start": 9,
+      "duration": 5,
+      "kicker": "后台记录",
+      "title": "半年，0 条询盘",
+      "value": "0",
+      "unit": "条",
+      "label": "不是没有访问，是没有人留下问题",
+      "note": "后台截图 · 脱敏演示",
+      "caption": "访问有，询盘没有"
+    },
+    {
+      "type": "bullets",
+      "start": 14,
+      "duration": 5,
+      "kicker": "客户在找什么",
+      "title": "客户点三下，还是找不到",
+      "items": [
+        {
+          "title": "克重",
+          "note": "180g/㎡ 还是 220g/㎡"
+        },
+        {
+          "title": "门幅",
+          "note": "160cm 还是 180cm"
+        },
+        {
+          "title": "起订量",
+          "note": "500 米起，还是 1 卷起"
+        },
+        {
+          "title": "交期",
+          "note": "7 天，还是 30 天"
+        },
+        {
+          "title": "检测报告",
+          "note": "能不能随货提供"
+        }
+      ]
+    },
+    {
+      "type": "spec",
+      "start": 19,
+      "duration": 5,
+      "kicker": "改首屏",
+      "title": "只改这 5 项",
+      "rows": [
+        [
+          "克重",
+          "180g/㎡"
+        ],
+        [
+          "门幅",
+          "160cm"
+        ],
+        [
+          "起订量",
+          "500 米"
+        ],
+        [
+          "交期",
+          "7 天"
+        ],
+        [
+          "检测报告",
+          "可提供"
+        ]
+      ],
+      "caption": "客户要的是能不能做、什么价、几天交"
+    },
+    {
+      "type": "split",
+      "start": 24,
+      "duration": 5,
+      "kicker": "同样流量",
+      "title": "两种结果",
+      "left": {
+        "kicker": "旧站",
+        "value": "0",
+        "title": "半年询盘",
+        "lines": [
+          "首屏讲公司",
+          "产品无参数",
+          "页脚无入口"
+        ]
+      },
+      "right": {
+        "kicker": "新站",
+        "value": "4",
+        "title": "半年询盘",
+        "lines": [
+          "首屏给参数",
+          "每款可寄样",
+          "页脚可直接问"
+        ]
+      },
+      "caption": "不是流量变了，是客户知道下一步点哪里"
+    },
+    {
+      "type": "chat",
+      "start": 29,
+      "duration": 5,
+      "kicker": "真实问法",
+      "title": "客户问的，不是公司简介",
+      "who": "客户 · 微信",
+      "messages": [
+        {
+          "side": "left",
+          "who": "客户",
+          "text": "有 300D 涤纶坯布吗？"
+        },
+        {
+          "side": "right",
+          "who": "佑心宁容",
+          "text": "有，起订 500 米，7 天。"
+        },
+        {
+          "side": "left",
+          "who": "客户",
+          "text": "先寄样，地址发你。"
+        }
+      ],
+      "tag": "聊天记录 · 脱敏演示"
+    },
+    {
+      "type": "image",
+      "start": 34,
+      "duration": 5,
+      "kicker": "工厂现场",
+      "title": "不是流量变了",
+      "image": "F:\\cc\\vp\\tmp\\stock\\s1.jpg",
+      "image_caption": "是客户终于知道：下一步该点哪里。"
+    },
+    {
+      "type": "end",
+      "start": 39,
+      "duration": 8.544,
+      "kicker": "富阳 · 企业官网与获客",
+      "title": "不帮你做漂亮，\n帮你把询盘拿回来",
+      "cta": "评论区打“体检”，域名发我",
+      "brand": "佑心宁容",
+      "site": "youxindev.cn"
+    }
+  ],
+  "audio": "C:\\Users\\李宜晋\\Doubao\\chats\\2026-11-10\\new-chat\\客户3秒关站_45s\\旁白.wav"
+}

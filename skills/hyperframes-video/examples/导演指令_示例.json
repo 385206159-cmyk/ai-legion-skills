@@ -1,0 +1,44 @@
+{
+  "name": "导演指令示例_三句_整句模式",
+  "lead": 0.12,
+  "gap": 0.16,
+  "voice_note": "底色：35-45 岁男性，胸腔共鸣，略哑，不端播音腔；一句一次合成，不按词切碎",
+  "lines": [
+    {
+      "index": 0,
+      "text": "同一个面料，两个官网。采购三秒，就知道选谁。",
+      "voice": "zh-CN-YunjianNeural",
+      "rate": "+2%",
+      "pitch": "-4Hz",
+      "volume": "+6%",
+      "emotion": "笃定，带一点“你也这样吧”的提醒",
+      "chunks": [
+        { "text": "同一个面料，两个官网。采购三秒，就知道选谁。", "pause": 0.0, "stress": [] }
+      ]
+    },
+    {
+      "index": 1,
+      "text": "采购只看品类、克重、交期。三秒答不上来，他就划走。",
+      "voice": "zh-CN-YunjianNeural",
+      "rate": "+3%",
+      "pitch": "-5Hz",
+      "volume": "+4%",
+      "emotion": "前半干快，最后“划走”放到最低，靠句尾自然下沉，不靠单独切词",
+      "chunks": [
+        { "text": "采购只看品类、克重、交期。三秒答不上来，他就划走。", "pause": 0.0, "stress": [] }
+      ]
+    },
+    {
+      "index": 2,
+      "text": "评论区打“体检”，域名发我。富阳、杭州可到厂里看。",
+      "voice": "zh-CN-YunjianNeural",
+      "rate": "-2%",
+      "pitch": "-3Hz",
+      "volume": "+3%",
+      "emotion": "收尾放软，像当面递话",
+      "chunks": [
+        { "text": "评论区打“体检”，域名发我。富阳、杭州可到厂里看。", "pause": 0.0, "stress": [] }
+      ]
+    }
+  ]
+}
