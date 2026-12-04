@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>豆包 CLI 扫码登录</title>
+<style>
+  body{margin:0;background:#f5f3ee;color:#14352c;font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:480px;margin:0 auto;padding:24px 16px 40px}
+  h1{font-size:19px;margin:0 0 6px}
+  .hint{color:#6b665c;font-size:13px;margin-bottom:16px}
+  .card{background:#fff;border:1px solid #e2ddd2;border-radius:14px;padding:18px;text-align:center}
+  .st{font-size:14px;margin-bottom:12px}
+  .st.waiting{color:#8a6a3c}
+  .st.expired{color:#b0563c}
+  .st.ok{color:#14352c;font-weight:700}
+  img{width:100%;max-width:300px;border-radius:10px;display:block;margin:0 auto;background:#fff}
+  .foot{color:#6b665c;font-size:12px;margin-top:16px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>豆包 CLI 扫码登录</h1>
+  <div class="hint">页面长期挂着；码过期会自动换新，扫到成功为止，不用手动刷新。</div>
+  <div class="card">
+    <div class="st waiting" id="st">等待扫码…</div>
+    <img id="qr" src="qr.png" alt="登录二维码">
+  </div>
+  <div class="foot">用豆包手机 App 扫一扫，在手机上点确认；登上后这里会变「已登录」。</div>
+</div>
+<script>
+function tick(){
+  const t = Date.now();
+  document.getElementById('qr').src = 'qr.png?t=' + t;
+  fetch('status.json?t=' + t).then(r=>r.json()).then(s=>{
+    const el = document.getElementById('st');
+    const v = s.state || 'waiting';
+    const map = {waiting:'等待扫码…', expired:'已过期，自动换码…', ok:'已登录', timeout:'台超时，叫我重开'};
+    el.textContent = map[v] || v;
+    el.className = 'st ' + v;
+  }).catch(()=>{});
+}
+tick();
+setInterval(tick, 3000);
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 {
   "name": "ai-legion-capability-core",
-  "version": "1.0.0",
-  "updated": "2026-12-02",
+  "version": "1.1.0",
+  "updated": "2026-12-03",
   "core": "CORE.md",
   "agent_entry": "AGENTS.md",
   "short_prompt": "prompts/core_injection.md",
@@ -13,6 +13,22 @@
       "read_when": "任务要求生产或改造提示词、智能体、Skill、工作流、AI工作台、能力母体",
       "keywords": ["提示词", "智能体", "Skill", "Skills", "技能封装", "工作流", "工作台", "能力生产"],
       "always_core": true
+    },
+    {
+      "name": "hyperframes-video",
+      "path": "skills/hyperframes-video",
+      "entry": "SKILL.md",
+      "read_when": "要做可复现的 9:16 HTML 动画短视频、企业获客片、屏幕录屏/后台演示、批量出片",
+      "keywords": ["视频", "短视频", "HyperFrames", "HTML视频", "获客片", "渲染", "MP4", "分镜"],
+      "always_core": false
+    },
+    {
+      "name": "doubao-cli-official",
+      "path": "skills/doubao-cli-official",
+      "entry": "SKILL.md",
+      "read_when": "安装验活官方 @bytedance/doubao-cli、本地常驻扫码台自动换码登录、核验免费档对话与模型、评估官方 CLI 作为豆包备用后端",
+      "keywords": ["豆包CLI", "doubao-cli", "官方CLI", "扫码登录", "扫码台", "备用后端", "登录验活", "豆包通道"],
+      "always_core": false
     }
   ],
   "install": {
