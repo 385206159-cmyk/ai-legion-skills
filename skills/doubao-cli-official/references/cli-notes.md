@@ -115,3 +115,40 @@
 - 验证：py_compile rc=0；全量编译 312 bad=0；探针断言四条链 `doubao_cli` 索引均小于 `doubao`。
 - 遗留：CLI 账号昵称官方 CLI 不返回；兜底命中旧账号 cookie 的情况仍存在；常驻实例旧内存代码未加载本轮改动。
 - 档位核对（2026-12-04）：CLI 链模型默认 Auto（`LEGION_DOUBAO_CLI_MODEL` 留空→账号自选档），思考档默认 high；cookie 链运行时探测账号内强模型、探测不到回落自动，思考档默认 high；两链 plan/review 推理档均默认 high。cookie 选强是长 PLAN 防超时保护，非写死模型；强制 cookie 纯 Auto 需改 `pick_model()`，有超时回归风险。
+
+## CodeBuddy 额度与积分抵扣规则（2026-12-04 核查）
+
+- 计费单位 Credits（积分）。系统**默认先扣体验包免费额度，不足时按到期顺序自动抵扣赠送包/付费积分**（专业版、加量包等）；这是腾讯账号侧默认行为，**CLI 与军团后端都没有"开启积分抵扣"的开关，也无需配置**。
+- 当账号没有任何可用 Credits 可抵扣时，账号被停用、CodeBuddy 功能不可用；代码侧无法绕过，只能在 CodeBuddy 官网个人主页开 Pro（个人版 $10/月 2000 积分）或买一次性加量包——属花钱决策，需用户授权后再做。
+- 余额/用量/使用历史**CLI 无命令可查**（help 无 balance/usage/credits 子命令），只能在 CodeBuddy 官网个人主页查看。
+- 自定义模型 `custom-local:*`（即本机 models.json 里 678api 那批）**不消耗 Credits**；但该 678api key 历史余额不足，不能当 CodeBuddy 耗尽后的兜底。
+- 实测（2026-12-04，账号登录态正常）：`hy4flash-free` 短问 7.3s 回「在的」、短 HTML 9.2s 完整闭合、SDK 适配器 5.2s 返回 `ok:true`。**当前免费额度并未耗尽**；此前闭环里 CodeBuddy 腿 0 字不是额度问题，属长产物正文抽取/链路问题，另案排查。
+- 后端加固（executors.py）：CodeBuddy 失败报错除 429/限流/quota 外，补充识别 credit/balance/insufficient/subscription/余额/积分/额度/付费/套餐到期，命中即 `_quota_mark` 冷却 1 小时，health 直接跳过，避免每个工单先撞一次耗尽态。
+- 边界：CLI `--fallback-model` 仅 `--print` 生效，SDK/ACP 通道不走；备用模型档同账号扣同一池 Credits，救不了额度耗尽；不耗 Credits 的只有 custom-local（678api）。
+
+## WorkBuddy 通道对接盘点（2026-12-04 深夜四）
+
+- 同源判定：WorkBuddy 与 CodeBuddy 是同一套 agent 内核（`@genie/agent-cli`，publishName `@tencent-ai/codebuddy-code`，版本 2.181.0）；CLI 命令同为 `codebuddy`/`cbc`，支持 `-p/--print` headless、`--acp`、`--serve`、Python SDK（`codebuddy-agent-sdk`）。Pachat 接 agent 走的就是这类程序接口，照搬方向成立。
+- 本机现状：WorkBuddy v5.12.3 桌面端在跑（`F:\软件\workbuddy\versions\5.12.3\WorkBuddy-app.exe`，多 Electron 进程）；登录态在 `~/.workbuddy`（壳内加密存 `workbuddy.db`/`keyblob`）。
+- 旧军团 workbuddy 腿：`backends/workbuddy.py` 走自研 HTTP 桥 `http://127.0.0.1:8003/api/role_chat`，桥进程未起 → health 判 8003 不可达。该桥是中间层，非 WorkBuddy 原生接口。
+- 桌面打包版结构：主 bundle 压在 `app.asar`；解包出 lite-wb 轻量包 `resources/app.asar.unpacked/cli/dist/codebuddy-lite-wb.mjs`（14.2MB），用本机 node `~/.workbuddy/binaries/node/versions/22.23.4-6/node.exe` 可独立起进程，`--version` 2.181.0。
+- 卡点：独立 CLI 子进程读不到桌面壳登录态——短问偶发离线兜底，正式请求（HTML）报 `Authentication required. Please use /login`。壳 token 加密在 DB/keyblob，`credentials/gongyi-expert` 是另一产品 token，与 Code 登录态无关。
+- CLI 可用环境变量：`CODEBUDDY_HOME`/`CODEBUDDY_CONFIG_DIR`/`CODEBUDDY_DATA_ROOT` 指定配置目录；`CODEBUDDY_AUTH_TOKEN`/`CODEBUDDY_API_KEY` 注入令牌；`CODEBUDDY_BASE_URL` 指定端点；`CODEBUDDY_CODE_PATH` 指定 CLI 二进制。
+- 接通路径（按成本排序）：
+  - A（推荐，对口 CodeBuddy/Pachat 模式）：用 WorkBuddy 自带 CLI 跑一次 `/login` 浏览器授权，token 落 CLI 用户目录；之后复用 CodeBuddy 三通道适配器（CLI/ACP/SDK），只换 node/js/配置目录。需用户配合完成一次登录。
+  - B：从壳 DB/keyblob 提取明文 token，用 `CODEBUDDY_AUTH_TOKEN` 注入；成本高、易碎、涉敏感凭据，不优先。
+  - C：桌面端起 `--serve` 本地 HTTP/ACP，军团走端口对接；需验证壳是否开放外部连接。**2026-12-04 实测排除**：WB 相关进程当前监听端口（主壳 61090/61080/51659/51658/51656/39140、18488、node 61113）根路径全 404 内部 IPC；8974（workbuddy-cua）是静态文件服务（`file not found: index.html`）；39099 文档引擎；51660 非 HTTP。壳未开放标准 agent HTTP/ACP 路由。
+  - D：CDP 驱动桌面对话窗（同 Trae/Loomy），最重最稳。
+- 红线：鉴权未通前，不把 workbuddy 腿接进主链，否则全 fail；当前保持旧 8003 桥关闭状态。
+
+### 2026-12-04 深夜五：WB CLI 鉴权实测收口
+
+- 配置目录实测矩阵（sandbox 包 `dist/codebuddy-lite-wb.mjs` 与壳解包 mjs 两条入口结果一致）：
+  - 默认目录 / `CODEBUDDY_HOME=~/.codebuddy`：报 `Authentication required`。
+  - `CODEBUDDY_HOME=~/.workbuddy`：短问偶发回「在的」，但一旦真实出活请求（要三句正文 / 带模型）仍报 `Authentication required`。结论：壳内加密 vault（`~/.workbuddy/security/<uuid>/data` + 根 `keyblob`）CLI 子进程解不开，**不能静默复用壳登录态**。
+- 同源对照：CodeBuddy 品牌入口（sandbox 包 `bin/codebuddy`）读 `~/.codebuddy/security` 凭据可解锁，`hy4flash-free` 三句正文正常产出；WB 品牌（lite-wb）入口只认 WB 凭据条目，同一 vault 不互通。
+- 官方非交互认证（docs/codebuddy.ai IAM / env-vars）：
+  - `CODEBUDDY_API_KEY`：模型接口调用密钥，`-p` 非交互模式始终使用；中国版须另设 `CODEBUDDY_INTERNET_ENVIRONMENT=internal`。
+  - `CODEBUDDY_AUTH_TOKEN`：WorkBuddy Code 平台认证令牌，用于所有平台接口调用。
+  - API Key 获取：中国版 https://copilot.tencent.com/profile/ ；CLI 无独立 login/logout/whoami 子命令，交互登录走 TUI 内 `/login` 斜杠命令。
+- 接通剩余两条合规路径：① 用户从官网拿 API Key（或平台 token）提供，env 注入免浏览器；② 拉起 CLI TUI 内 `/login`，用户浏览器完成一次 OAuth 授权落 token。路径 B（壳 DB/keyblob 提取明文 token）成本高、易碎、涉敏感凭据，不做。
