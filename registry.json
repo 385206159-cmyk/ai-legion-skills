@@ -29,6 +29,14 @@
       "read_when": "安装验活官方 @bytedance/doubao-cli、本地常驻扫码台自动换码登录、核验免费档对话与模型、评估官方 CLI 作为豆包备用后端",
       "keywords": ["豆包CLI", "doubao-cli", "官方CLI", "扫码登录", "扫码台", "备用后端", "登录验活", "豆包通道"],
       "always_core": false
+    },
+    {
+      "name": "h3-digital-human",
+      "path": "skills/h3-digital-human",
+      "entry": "SKILL.md",
+      "read_when": "用本地 MiniMax H3 做音频驱动口播数字人：一张照片+一段人声出竖版口播片；或嫌 MuseTalk/LongCat 嘴假、嫌数字人有 AI 味、要批量出门店老板出镜片",
+      "keywords": ["数字人", "口播", "H3", "海螺", "音驱动", "口型", "数字人克隆", "AI主播", "虚拟代言人", "MuseTalk", "LongCat", "超分"],
+      "always_core": false
     }
   ],
   "install": {
