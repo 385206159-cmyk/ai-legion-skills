@@ -69,6 +69,20 @@ registry.json                    # 机器可读清单
 - `docs/06-被否路线与教训.md` — 做不通的路线、被否决的创作方式、流程教训、能力边界
 - `docs/07-ruflo调研与吸收清单.md` — ruflo/claude-flow 真机评估、4 个可吸收机制、三步计划
 
-机器可读清单 `registry.json` 已补齐到 17 个 skill（v1.2.0，2026-12-07）。
+机器可读清单 `registry.json` 已补齐到 20 个 skill（v1.3.0，2026-12-07）。
+
+---
+
+## 销售逻辑层（marketing-engine，2026-12-07 新增）
+
+军团原本强在"能出片"，弱在"片子为什么能让人掏钱"。`skills/marketing-engine/` 补的是这一层：客户原话（VOC）→ 角度钩子 → 卖点排序 → 异议与成交 → 漏斗诊断 → 平台合规。
+
+- 入口：`skills/marketing-engine/SKILL.md`（含 9 条路由表 + 与制作层技能的分工边界 + 红线）
+- 共用事实底座：`.agents/product-marketing.md`（四条业务线、ICP、客户原话、口径、证据白名单、竞品位置）
+- 国内平台红线与触发词替换：`skills/marketing-engine/references/cn-platform-rules.md`
+- 上游：`coreyhaines31/marketingskills`（MIT，53 个技能）+ `robpalmer99/claude-code-copywriting-skills`（CC-BY-4.0，8 个直复营销技能），原样保留在 `vendor/`，署名见 `NOTICE.md`
+
+用法一句话：**任何视频/图片/文案/私信话术，先跑 "一句钩子 + 三条卖点 + 一条证据"，再交制作层**。
+
 
 体积说明：仓库工作区约 1.7 GB，其中 `skills/promo-film/template` 的 node_modules 与素材、`vendor/` 的第三方二进制、`_work/` 与 `out/` 中间产物均已由 `.gitignore` 排除，入库只含代码、脚本、话题/人物 JSON 与文档（约 1.2 MB）。大素材在本地 `F:\Comfy-Desktop\...\output\` 与 CDN。

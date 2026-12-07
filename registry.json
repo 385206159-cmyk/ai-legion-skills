@@ -1,6 +1,6 @@
 {
   "name": "ai-legion-capability-core",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "updated": "2026-12-07",
   "core": "CORE.md",
   "agent_entry": "AGENTS.md",
@@ -387,6 +387,36 @@
         "竞品站",
         "RAG",
         "整站"
+      ],
+      "always_core": false
+    },
+    {
+      "name": "marketing-engine",
+      "path": "skills/marketing-engine",
+      "entry": "SKILL.md",
+      "read_when": "出视频/图片/文案/私信话术之前要先定钩子与成交逻辑，或客户嫌贵/要联系方式/问案例/页面不出单/怕平台限流；要挖客户原话、出角度卡、定报价结构、做异议话术、诊断漏斗转化",
+      "keywords": [
+        "营销",
+        "销售",
+        "钩子",
+        "角度",
+        "卖点",
+        "转化",
+        "异议",
+        "成交",
+        "话术",
+        "VOC",
+        "客户原话",
+        "报价结构",
+        "offer",
+        "pricing",
+        "cro",
+        "落地页",
+        "漏斗",
+        "合规",
+        "限流词",
+        "ad-creative",
+        "copywriting"
       ],
       "always_core": false
     }
