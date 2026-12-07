@@ -142,6 +142,31 @@ $env:HYPERFRAMES_BROWSER_PATH = "C:\Program Files\Google\Chrome\Application\chro
 ```
 实测：补上该变量后，1920×1080 / 15s / 450 帧 `-q high --fps 30` 用 36.7s 渲完（`setup 3.5s · capture 23.3s · encode 6.2s`，6 workers，hardware gpu）。**排查顺序固定为：先设这个变量，再去怀疑项目**，别在 HTML/字体/GSAP 上耗时间。
 
+### 渲染坑：片子渲出来了，但每一幕都是「静止画面」（已实测踩过）
+
+现象：渲染正常结束、mp4 时长/帧数都对，但抽帧一看幕内完全不动（数字不动、字不逐个入、只有硬切在跳）。日志里有一行：
+
+```
+[sub_timeline_readiness_timeout] Sub-composition timelines did not become ready within 45000ms (still unregistered: main)
+setup 49.0s · capture 30.6s
+```
+
+根因：自写 `<script>` 里有一处 **JS 语法错误**（本例是 `split(/(<br\s*\/?>/i)` 少一个右括号），脚本整段没执行到 `window.__timelines['main'] = tl`，渲染器等 45s 后放弃，退回「静态首帧」路径。`setup` 时间暴涨到 45s+、成片体积明显偏小（15s 片从 10.5MB 掉到 1.4MB）都是同一个信号。
+
+排查顺序（固定）：
+
+1. 抽脚本用 node 验语法，**不要靠肉眼**：
+   ```powershell
+   python -c "import re,pathlib;h=pathlib.Path('index.html').read_text(encoding='utf-8');b=re.findall(r'<script>([\s\S]*?)</script>',h);pathlib.Path('chk.js').write_text(b[-1],encoding='utf-8')"
+   & 'F:\软件\nodejs\node.exe' --check chk.js
+   ```
+2. 看 `setup` 秒数：正常 3—5s；>40s 基本就是这条。
+3. 修完重渲，`setup` 回落 + 体积翻倍即修复。
+
+配套两条硬规矩：
+- **不要用 `onUpdate` 做数字滚动**（`tl.to(obj, {onUpdate: ...})`）。渲染器逐帧 `seek` 默认 `suppressEvents:true`，`onUpdate` 不触发，成片里数字永远停在 0。要跳数字就放静态文本 + `back.out` scale 入场，或直接用真值。
+- 每写完一段自写动效脚本，渲染前先 `node --check`；这比渲完再抽帧便宜得多。
+
 ## 质量门
 
 - 时长误差 ≤ 0.1s；分辨率 1080×1920；帧率 30fps；有音频时必须是 48kHz 立体声或明确标注单声道。
