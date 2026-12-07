@@ -1,0 +1,78 @@
+{
+  "version": 2,
+  "note": "人物库。每个话题挑 2 人（A=当事人，B=对面的人），逐条轮换，避免同脸连播。down=低头看手机，up=抬头对镜头/对坐的人。",
+  "cast": [
+    {
+      "id": "chen",
+      "name": "陈",
+      "label": "陈 · 五金厂老板",
+      "age": 45,
+      "gender": "m",
+      "voice": "zh-CN-YunjianNeural",
+      "rate": "-4%",
+      "pitch": "-3Hz",
+      "img": { "down": "chen_768.png", "up": "chen_up_768.png" },
+      "fit": ["制造", "软件定制", "B2B"]
+    },
+    {
+      "id": "lin",
+      "name": "林",
+      "label": "小林 · 公司员工",
+      "age": 27,
+      "gender": "f",
+      "voice": "zh-CN-XiaoyiNeural",
+      "rate": "-2%",
+      "pitch": "+2Hz",
+      "img": { "down": "xiaolin_768.png", "up": "xiaolin2_768.png" },
+      "fit": ["通用", "教培", "外贸"]
+    },
+    {
+      "id": "zhou",
+      "name": "周",
+      "label": "周姐 · 街边店主",
+      "age": 42,
+      "gender": "f",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-3%",
+      "pitch": "-1Hz",
+      "img": { "down": "zhou_768.png", "up": "zhou_up_768.png" },
+      "fit": ["餐饮", "零售", "装修", "生活服务"]
+    },
+    {
+      "id": "wu",
+      "name": "吴",
+      "label": "老吴 · 外贸业务员",
+      "age": 35,
+      "gender": "m",
+      "voice": "zh-CN-YunxiNeural",
+      "rate": "-2%",
+      "pitch": "0Hz",
+      "img": { "down": "wu_768.png", "up": "wu_up_768.png" },
+      "fit": ["外贸", "软件定制", "物流"]
+    },
+    {
+      "id": "li",
+      "name": "李",
+      "label": "李总 · 建材装修老板",
+      "age": 52,
+      "gender": "m",
+      "voice": "zh-CN-YunyangNeural",
+      "rate": "-5%",
+      "pitch": "-4Hz",
+      "img": { "down": "li_768.png", "up": "li_up_768.png" },
+      "fit": ["装修", "建材", "制造", "工程"]
+    },
+    {
+      "id": "sun",
+      "name": "孙",
+      "label": "小孙 · 诊所运营",
+      "age": 28,
+      "gender": "f",
+      "voice": "zh-CN-XiaochenNeural",
+      "rate": "-2%",
+      "pitch": "+1Hz",
+      "img": { "down": "sun_768.png", "up": "sun_up_768.png" },
+      "fit": ["医疗", "口腔医美", "服务"]
+    }
+  ]
+}

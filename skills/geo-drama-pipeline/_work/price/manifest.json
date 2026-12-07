@@ -1,0 +1,99 @@
+{
+  "slug": "price",
+  "title": "客户拿着别人的报价单来压价",
+  "totalFrames": 1198,
+  "seconds": 39.93,
+  "clips": [
+    {
+      "n": 1,
+      "who": "陈",
+      "line": "客户把别人的报价单直接甩我脸上，三千八。",
+      "image": "chen_768.png",
+      "audio": "n1.mp3",
+      "sec": 5.16,
+      "length": 141,
+      "trim": 5.31,
+      "seed": 201,
+      "prefix": "drama3/price/n1",
+      "visual": "looking down at a black phone in his hand, frowning slightly, speaking to himself"
+    },
+    {
+      "n": 2,
+      "who": "林",
+      "line": "我们报八千。",
+      "image": "xiaolin2_768.png",
+      "audio": "n2.mp3",
+      "sec": 1.968,
+      "length": 73,
+      "trim": 2.118,
+      "seed": 202,
+      "prefix": "drama3/price/n2",
+      "visual": "looking up from the desk at the colleague, speaking a short flat sentence"
+    },
+    {
+      "n": 3,
+      "who": "陈",
+      "line": "我这价，一分都没多要。",
+      "image": "chen_768.png",
+      "audio": "n3.mp3",
+      "sec": 3.384,
+      "length": 107,
+      "trim": 3.534,
+      "seed": 203,
+      "prefix": "drama3/price/n3",
+      "visual": "sitting upright, looking at the camera straight on, speaking steadily"
+    },
+    {
+      "n": 4,
+      "who": "林",
+      "line": "他不是嫌贵，他是看不出差在哪。",
+      "image": "xiaolin2_768.png",
+      "audio": "n4.mp3",
+      "sec": 3.672,
+      "length": 107,
+      "trim": 3.822,
+      "seed": 204,
+      "prefix": "drama3/price/n4",
+      "visual": "leaning slightly forward, speaking with clear emphasis"
+    },
+    {
+      "n": 5,
+      "who": "陈",
+      "line": "那怎么让他看出来？",
+      "image": "chen_up_768.png",
+      "audio": "n5.mp3",
+      "sec": 2.544,
+      "length": 90,
+      "trim": 2.694,
+      "seed": 205,
+      "prefix": "drama3/price/n5",
+      "visual": "head turned toward the colleague, slight tilt, questioning skeptical expression"
+    },
+    {
+      "n": 6,
+      "who": "林",
+      "line": "把交付摊开：谁写内容，谁盯结果，出不来怎么办。",
+      "image": "xiaolin2_768.png",
+      "audio": "n6.mp3",
+      "sec": 5.28,
+      "length": 141,
+      "trim": 5.43,
+      "seed": 206,
+      "prefix": "drama3/price/n6",
+      "visual": "sitting upright, small natural nods, speaking patiently and steadily"
+    },
+    {
+      "n": 7,
+      "who": "陈",
+      "line": "想看我们怎么摊？评论区打报价。",
+      "image": "chen_768.png",
+      "audio": "n7.mp3",
+      "sec": 4.344,
+      "length": 124,
+      "trim": 4.494,
+      "seed": 207,
+      "prefix": "drama3/price/n7",
+      "visual": "looking straight into the camera, calm confident closing tone"
+    }
+  ]
+}

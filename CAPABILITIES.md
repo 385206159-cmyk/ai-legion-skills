@@ -276,3 +276,64 @@ HyperFrames 的成品前缀是 `HF-`，mix 的是 `REEL-`，看目录名就能�
 - 客户机需装过 Chrome / Chromium / Edge 任一；都没有时抛中文错并提示「另存 mp4 → 上传」。
 - 每次拆片起一次浏览器，约多 4 秒；`browser_profile` 常驻，cookie 可复用。
 - 「像不像」的节奏差仍由素材量决定（门店 10 组机位 vs 原片慢调 vlog 1.4 镜/10s），本轮未解决。
+
+## 十、逐梦三件套出成片（2026-12-05 实跑）
+
+| 项 | 值 |
+|---|---|
+| 状态 | 已接入，已出真片，量片已跑，**不过 5 项已如实记录** |
+| 封装 skill | `F:\cc\products\ai-legion-skills\skills\zm-film-produce\`（`SKILL.md` + `scripts\{gen_bed,mix_sfx,mix_sfx_duck}.py`）<br>同步副本：`...\Profile 3\...\.user_skills\zm-film-produce\` |
+| 上游工具 | `C:\Users\李宜晋\.agents\skills\zm-promo-freedom\tools\`（new_video / zm_film_check / zm_sfx_synth / zm_au / zm_check …） |
+| 渲染环境 | `C:\Users\李宜晋\zm-work\zm-promo-freedom\remotion\node_modules`（185 包 + chrome-headless-shell）；新片建 junction 复用，不必重装 |
+| 许可红线 | 可自用/给客户商用；**禁止转载、再分发、打包进其他产品/课程、出售、公开发布修改版、用于训练 AI**。故军团侧只做编排层，不复制作者源码 |
+| 首支成片 | `C:\Users\李宜晋\zm-work\zm-promo-freedom\films\youxin_ai_site\out\佑心宁容_建站获客_30s_1080p.mp4`（16.46MB / 1920×1080 / 30fps / 900 帧 / 30.1s / mean −13.0dB） |
+| 量片口径 | `zm_film_check.py --film <mp4> --nobgm <纯音效wav> --beats beats.json --mood 中` |
+
+**三条最容易踩的**：
+1. `--nobgm` 必须给**纯音效版**（不是静音版），否则"音效比音乐高 dB"全判 0。
+2. 音效时间写成 `帧号/30 − 1/30` 对齐切点帧；按"感觉"写会偏 0.1s 出窗口，量片判"画面 ±2 帧内没有硬的一下"。
+3. `<Sequence>` 内 `useCurrentFrame()` 返回局部帧，按全局拍号写的 `at` 会全错位 → 改用自写条件渲染组件，子组件统一取全局帧。
+
+**别搞混**：`promo-film` 是镜头卡+验收方法库（写什么），`zm-film-produce` 是可执行的出片流水线（怎么渲出来），`hyperframes-video` 是 9:16 HTML 动画另一条路线。
+
+## 十一、数字人讲解版（全屏→圆形PIP）（2026-12-05 实跑）
+
+| 项 | 值 |
+|---|---|
+| 状态 | 已接入，已出真片，qc 机检全过，抽帧人工目检过 |
+| 封装 skill | `F:\cc\products\ai-legion-skills\skills\dh-explainer\`（`SKILL.md` + `scripts\dh_pipeline.py` 11 段stage + `templates\DhExplain.tsx.tpl` + `examples\`）<br>同步副本：Profile 3 / Profile 2 `.user_skills\dh-explainer\`、`C:\Users\李宜晋\Doubao\skills\dh-explainer\` |
+| 版式 | 1920×1080 / 24fps / 720 帧 / 30.000s；0–7.5s 数字人全屏 + 左侧主张卡；180 帧起左下圆形 PIP（直径 256，圆心≈(200,852)，露出原帧 73%）；底部 54px 衬线字幕，关键词青色 #35D0E0 |
+| 首支成片 | `...\films\youxin_ai_site\out\佑心宁容_建站获客_30s_数字人讲解版_1080p.mp4`（21,759,741 B / −15.2 LUFS / TP −1.6 dBFS / 语音频带相关 r=0.982） |
+| 语音 | edge-tts `zh-CN-YunjianNeural`，rate +2% / pitch −3Hz，8 句 29.292s（703 帧） |
+| 数字人 | 本地 ComfyUI RealVisXL 768 方图锚图 + H3 8 条片段，全片同 seed 771206；H3 音轨全丢 |
+| 机检口径 | 时长±0.05s / 帧数=时长×fps / 响度 −17…−14 LUFS / TP ≤ −1.0 / **语音频带 300–3000Hz 包络相关 r ≥ 0.90** |
+
+**四个必须知道的**：
+1. **sidechaincompress 会吞人声**：同一路 `[vo]` 同时接 main 与 sidechain 时，输出只剩底乐，成片与配音相关 r=−0.04，但耳朵听着"有音乐"。正确链：`[0:a]volume=0.30` + 人声独立 `amix`。
+2. **H3 会重绘锚图的脸**：不同 seed 的 8 条不是同一张脸，全片必须同 seed。
+3. **开场淡出会露出底层主片旧字幕**：全屏→PIP 必须硬切（`if(f>=introEnd) return null`，opacity 固定 1）。
+4. **口播超长先砍字再提速率**：8 句 −4% 时 35.7s > 30s；单句超 124 帧（5s）必须拆句。
+
+**别搞混**：`h3-digital-human` 是单条数字人片段的生成与验收（怎么让这张脸说话），`dh-explainer` 是把它编排进一条已有成片的版式流水线（怎么让讲解和主片同屏），`zm-film-produce` 是没有人物出镜的节奏床/音效/渲染线。
+
+## 十二、抖音账号拆解（输入账号 → 报告）（2026-12-05 实跑）
+
+| 项 | 值 |
+|---|---|
+| 状态 | 已接入，端到端跑通：19 条作品 / 250 条评论 / 6 条完整转写，产出 Markdown + HTML 两份报告 |
+| 封装 skill | `F:\cc\products\ai-legion-skills\skills\douyin-account-audit\`（`SKILL.md` + `scripts\dy_collect.py` + `scripts\dy_asr.py` + `scripts\dy_analyze.py`） |
+| 首个样本 | 会偷懒的程序员阿语（ai_coder_wang，9,332 粉）：最高单条 8,941 赞 / 7,305 藏（藏/赞 0.82） |
+| 交付物 | `C:\Users\李宜晋\Doubao\chats\2026-10-27\new-chat\会偷懒的程序员阿语_账号拆解报告.md` / `.html` |
+| 链路 | 主页/作品/短链 → 拦 `aweme/post` 出作品清单 → 拦 `comment/list` 后复用签名分页翻评论 → `play_addr`+cookie 直链下载 → SenseVoice+VAD 转写（长段切 ≤6s 保时间点）→ 规则化拆解出报告 |
+| 关键实测 | ①`yt-dlp` 现要求登录态（Fresh cookies），下载必须走 `play_addr` + `Cookie` + `Referer`；②首屏评论只发 `count=5`，复用带 `a_bogus` 的 URL 改 `count=50&cursor=N` 用页面 fetch 翻页有效；③作品页作者区 `[data-e2e="user-info"] a[href*=/user/]` 可直接读 href，比 click 稳 |
+| 死路（勿重试） | 抖音号直连 `douyin.com/user/<抖音号>`（空壳页）、`iesdouyin/share/video` SSR 取作者、免登录搜索页、免登录拦 `aweme/detail` |
+| 边界 | 未登录：评论只能到首屏附近（本机翻到 50–100 条）；抖音号必须换成主页分享链接；爆款判定为相对口径（赞 ≥ max(中位×2,300)） |
+
+**能力定位**：这是"内容侧对标研究"的入口，不做发布与投放。拆完对标号 → 出选题与二创脚本 → 交给 `local-biz-video`（实拍成交片）或 `dh-explainer`（数字人讲解版）落地。
+
+### 12.1 行业版（2026-12-05）
+
+单号拆解之上加行业层：`--industry <行业>` + 3–5 个同行链接 → 行业爆款公式、选题清单、可直接开拍的制作单。
+- 行业档案 `industries.json`：装企/建材家居/美业/教培/餐饮/汽修/农资/通用，字段 core_pain / hook_material / topics / forbidden / cta / checklist（指向 local-biz-video 分行业清单）。
+- 脚本 `scripts/dy_industry.py`、入口 `run_industry.ps1`。
+- 首次实跑：装企 3 号（宝坻装修小刘 2.0万粉、大背头老吴 1.0万粉、南康电工吴师傅 3,910 粉），59 条作品、3 条爆款；结论：同行爆款 126s 中位、3/3 结尾无承接，留资是空位。

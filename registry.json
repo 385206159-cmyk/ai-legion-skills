@@ -1,7 +1,7 @@
 {
   "name": "ai-legion-capability-core",
   "version": "1.1.0",
-  "updated": "2026-12-03",
+  "updated": "2026-12-05",
   "core": "CORE.md",
   "agent_entry": "AGENTS.md",
   "short_prompt": "prompts/core_injection.md",
@@ -11,7 +11,16 @@
       "path": "skills/capability-producer",
       "entry": "SKILL.md",
       "read_when": "任务要求生产或改造提示词、智能体、Skill、工作流、AI工作台、能力母体",
-      "keywords": ["提示词", "智能体", "Skill", "Skills", "技能封装", "工作流", "工作台", "能力生产"],
+      "keywords": [
+        "提示词",
+        "智能体",
+        "Skill",
+        "Skills",
+        "技能封装",
+        "工作流",
+        "工作台",
+        "能力生产"
+      ],
       "always_core": true
     },
     {
@@ -19,7 +28,16 @@
       "path": "skills/hyperframes-video",
       "entry": "SKILL.md",
       "read_when": "要做可复现的 9:16 HTML 动画短视频、企业获客片、屏幕录屏/后台演示、批量出片",
-      "keywords": ["视频", "短视频", "HyperFrames", "HTML视频", "获客片", "渲染", "MP4", "分镜"],
+      "keywords": [
+        "视频",
+        "短视频",
+        "HyperFrames",
+        "HTML视频",
+        "获客片",
+        "渲染",
+        "MP4",
+        "分镜"
+      ],
       "always_core": false
     },
     {
@@ -27,7 +45,16 @@
       "path": "skills/doubao-cli-official",
       "entry": "SKILL.md",
       "read_when": "安装验活官方 @bytedance/doubao-cli、本地常驻扫码台自动换码登录、核验免费档对话与模型、评估官方 CLI 作为豆包备用后端",
-      "keywords": ["豆包CLI", "doubao-cli", "官方CLI", "扫码登录", "扫码台", "备用后端", "登录验活", "豆包通道"],
+      "keywords": [
+        "豆包CLI",
+        "doubao-cli",
+        "官方CLI",
+        "扫码登录",
+        "扫码台",
+        "备用后端",
+        "登录验活",
+        "豆包通道"
+      ],
       "always_core": false
     },
     {
@@ -35,7 +62,134 @@
       "path": "skills/h3-digital-human",
       "entry": "SKILL.md",
       "read_when": "用本地 MiniMax H3 做音频驱动口播数字人：一张照片+一段人声出竖版口播片；或嫌 MuseTalk/LongCat 嘴假、嫌数字人有 AI 味、要批量出门店老板出镜片",
-      "keywords": ["数字人", "口播", "H3", "海螺", "音驱动", "口型", "数字人克隆", "AI主播", "虚拟代言人", "MuseTalk", "LongCat", "超分"],
+      "keywords": [
+        "数字人",
+        "口播",
+        "H3",
+        "海螺",
+        "音驱动",
+        "口型",
+        "数字人克隆",
+        "AI主播",
+        "虚拟代言人",
+        "MuseTalk",
+        "LongCat",
+        "超分"
+      ],
+      "always_core": false
+    },
+    {
+      "name": "promo-film",
+      "path": "skills/promo-film",
+      "entry": "SKILL.md",
+      "read_when": "做商业产品/门店宣传片：要电影感镜头、按音乐卡点、配拟音、逐帧验收，或要把一句话需求变成真片（Remotion 代码渲染 / 本机零积分 ffmpeg+H3 / 单文件 HTML 动画）",
+      "keywords": [
+        "宣传片",
+        "广告片",
+        "镜头卡",
+        "运镜",
+        "卡点",
+        "BPM",
+        "音效",
+        "拟音",
+        "商业片",
+        "产品片",
+        "门店片",
+        "Remotion",
+        "分镜",
+        "节奏"
+      ],
+      "always_core": false
+    },
+    {
+      "name": "zm-film-produce",
+      "path": "skills/zm-film-produce",
+      "entry": "SKILL.md",
+      "read_when": "要做一条真成片（宣传片/获客片/产品片，16:9 或竖版）：走逐梦三件套 Remotion 路线，含建工程、写七幕、产节奏床与音效、对齐切点、量片出报告",
+      "keywords": [
+        "逐梦",
+        "zmcutskill",
+        "zm-promo-freedom",
+        "Remotion",
+        "成片",
+        "宣传片",
+        "获客片",
+        "量片",
+        "卡点",
+        "音效",
+        "节奏床",
+        "同步点",
+        "渲染"
+      ],
+      "always_core": false
+    },
+    {
+      "name": "local-biz-video",
+      "path": "skills/local-biz-video",
+      "entry": "SKILL.md",
+      "read_when": "要做本地实体店/工厂/门店的成交型短视频；客户嫌片子空、没人下单；需要分行业拍摄清单与爆款成交逻辑",
+      "keywords": [
+        "本地生意",
+        "实体店",
+        "工厂",
+        "门店",
+        "短视频",
+        "成交",
+        "信任",
+        "实拍",
+        "爆款",
+        "拍摄清单",
+        "建材",
+        "美业",
+        "教培",
+        "餐饮",
+        "装修"
+      ],
+      "always_core": false
+    },
+    {
+      "name": "dh-explainer",
+      "path": "skills/dh-explainer",
+      "entry": "SKILL.md",
+      "read_when": "要把一条没有口播人声的成片升级成「数字人全屏讲解→缩成圆形PIP→主片继续走」的讲解版",
+      "keywords": [
+        "数字人",
+        "口播",
+        "讲解版",
+        "画中画",
+        "PIP",
+        "TTS",
+        "配音",
+        "H3",
+        "edge-tts",
+        "Remotion",
+        "数字人小窗"
+      ],
+      "always_core": false
+    },
+    {
+      "name": "douyin-account-audit",
+      "path": "skills/douyin-account-audit",
+      "entry": "SKILL.md",
+      "read_when": "按行业找对标并出制作包：给定行业（装企/建材/美业/教培/餐饮/汽修/农资）+ 3–5 个同行链接，聚合爆款公式、选题清单与可直接开拍的制作单；或单号拆解出账号报告",
+      "keywords": [
+        "抖音",
+        "账号拆解",
+        "对标账号",
+        "爆款拆解",
+        "口播金句",
+        "评论需求",
+        "选题",
+        "二创脚本",
+        "账号诊断",
+        "douyin",
+        "ASR",
+        "转写",
+        "行业对标",
+        "行业爆款",
+        "制作包",
+        "装企"
+      ],
       "always_core": false
     }
   ],
