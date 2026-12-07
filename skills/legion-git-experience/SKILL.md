@@ -7,6 +7,13 @@ description: 从军团成员（军团1–6/老板）的 git 提交记录里自�
 
 一句话：**不在聊天里讲经验，把经验变成 commit 和规则文件。**
 
+## 与 legion-git-learning 的分工（别重复造）
+
+- **本 skill = 机械层**：把全军团提交扫一遍 → 归集 → 归纳成军规 → 产出每人一份反馈。全程可脚本重跑，不需要 agent 读正文。
+- **`legion-git-learning` = 判定/落地层**：agent 读正文、按"可落到物/有出处/可验证"三条判据决定哪些真正改代码并实测。
+- 顺序：先跑本 skill 拿候选与军规 → 再按 `legion-git-learning` 判据挑 ≤8 条真落地 → 落地后 commit `learn:`。
+- 本 skill 的 `<成员>.md` 就是"反馈给军团成员"那一层，`legion-git-learning` 不重复生成。
+
 ## 什么时候跑
 
 - **开工前**：读 `F:\cc\products\ai-legion\legion\team\feedback\RULES.md` 前 6 条，当作本次动手的硬约束。
