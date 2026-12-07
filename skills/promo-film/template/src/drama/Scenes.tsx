@@ -9,6 +9,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
+import { SHOTS } from './timeline';
 import type { CardData } from './timeline';
 
 export const C = {
@@ -114,7 +115,7 @@ export const Host: React.FC<{
             position: 'absolute',
             left: 96,
             right: 150,
-            top: 1496,
+            top: 1440,
             fontFamily: HEI,
             fontSize: 26,
             lineHeight: 1.6,
@@ -128,8 +129,9 @@ export const Host: React.FC<{
       ) : null}
 
       {/* 十一段进度 */}
-      <div style={{ position: 'absolute', left: 96, bottom: 170, display: 'flex', gap: 9 }}>
-        {Array.from({ length: 11 }).map((_, i) => (
+      {/* 底距 330：抖音/TikTok 底部 300–484px 被文案与导航覆盖，压到 170 会被吃掉（来源见 legion-git-learning/SOURCES.md §安全区） */}
+      <div style={{ position: 'absolute', left: 96, bottom: 330, display: cta ? 'none' : 'flex', gap: 9 }}>
+        {Array.from({ length: SHOTS.length }).map((_, i) => (
           <span
             key={i}
             style={{
@@ -145,14 +147,15 @@ export const Host: React.FC<{
         style={{
           position: 'absolute',
           right: 96,
-          bottom: 156,
+          bottom: 330,
+          display: cta ? 'none' : 'block',
           fontFamily: HEI,
           fontSize: 24,
           color: C.dim,
           letterSpacing: 2,
         }}
       >
-        {String(idx + 1).padStart(2, '0')} / 11
+        {String(idx + 1).padStart(2, '0')} / {String(SHOTS.length).padStart(2, '0')}
       </div>
 
       {cta ? (
@@ -160,14 +163,14 @@ export const Host: React.FC<{
           style={{
             position: 'absolute',
             left: 96,
-            top: 1520,
+            top: 1420,
             opacity: ctaIn,
             transform: `translateY(${interpolate(ctaIn, [0, 1], [24, 0])}px)`,
           }}
         >
           <div
             style={{
-              width: 888,
+              width: 820,
               height: 132,
               borderRadius: 66,
               background: C.accent,
@@ -523,7 +526,7 @@ export const Days: React.FC<{ data?: CardData }> = ({ data }) => {
       <div
         style={{
           position: 'absolute',
-          bottom: 260,
+          bottom: 340,
           fontFamily: HEI,
           fontSize: 24,
           color: C.dim,
