@@ -18,10 +18,12 @@ LEAD = 0.15
 CARD_LEN = {"phone": 96, "form": 105, "days": 78}
 
 # 镜头类型 -> H3 提示词。两种机位：低头看手机 / 抬头说话。
+# 2026-12-07 按 legion4 的头动铁律（commit 3a908f9，6% 脸宽门禁）改：明确写「头别动」，
+# 原来写的 "small natural head movement" 会放任 H3 点头/摇头，实测我们自己的片子已到 5.88% 脸宽，逼近红线。
 VISUAL = {
-    "down": "looking down at a black phone in hand, brow slightly furrowed, speaking low to themselves",
-    "up": "looking up at the person across the desk, speaking one short flat sentence, small natural head movement",
-    "cam": "looking straight into the camera, calm steady tone, minimal head movement",
+    "down": "looking down at a black phone in hand, brow slightly furrowed, speaking low to themselves, head held still, no nodding",
+    "up": "looking up at the person across the desk, speaking one short flat sentence, head held still, no nodding, no shaking, no head tilt",
+    "cam": "looking straight into the camera, calm steady tone, head held still, no nodding, minimal head movement",
 }
 
 CAST = {}

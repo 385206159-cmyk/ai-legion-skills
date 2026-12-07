@@ -191,6 +191,27 @@
         "装企"
       ],
       "always_core": false
+    },
+    {
+      "name": "legion-git-learning",
+      "path": "skills/legion-git-learning",
+      "entry": "SKILL.md",
+      "read_when": "开工前要读军团成员提交、把别人的经验变成自己的能力、或要把经验反馈回仓库时；用户说「从 git 学经验」「能力要持续提升」「反馈给军团成员」",
+      "keywords": [
+        "git",
+        "提交",
+        "经验",
+        "学习",
+        "沉淀",
+        "能力提升",
+        "军团成员",
+        "反馈",
+        "learn",
+        "commit",
+        "复盘",
+        "演进"
+      ],
+      "always_core": true
     }
   ],
   "install": {
