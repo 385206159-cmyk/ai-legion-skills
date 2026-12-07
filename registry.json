@@ -347,6 +347,27 @@
         "豆包通道"
       ],
       "always_core": false
+    },
+    {
+      "name": "scrapling",
+      "path": "skills/scrapling",
+      "entry": "SKILL.md",
+      "read_when": "要抓网页/整站/竞品站/被 Cloudflare 挡的页面，web_fetch 抓不下来，或要把客户官网抓成 Markdown 当知识库时",
+      "keywords": [
+        "抓取",
+        "爬虫",
+        "采集",
+        "scrape",
+        "crawl",
+        "Scrapling",
+        "反爬",
+        "Cloudflare",
+        "Markdown",
+        "竞品站",
+        "RAG",
+        "整站"
+      ],
+      "always_core": false
     }
   ],
   "install": {
