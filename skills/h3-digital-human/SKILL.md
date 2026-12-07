@@ -313,3 +313,81 @@ TTS **不适合**：第一人称的"老板自己说话"。原因不是音质，�
 **为什么"跟声音不搭"**：口型只跟嘴，头部却在按自己的节奏点——同一段里嘴与头各走一套运动，人眼会把这种不一致读成"假"。禁掉头动后，表情只剩眼神/嘴角，反而更像真人在镜头前说话。
 
 **量测方法（零依赖）**：抽帧 → 取首帧头部区域（x 0.30~0.70、y 0.18~0.58）做模板 → `cv2.matchTemplate` 逐帧求偏移 → 换算成占脸宽百分比。不依赖 MediaPipe（0.10.35 已无 `mp.solutions`，tasks API 需另下 .task 模型）。
+
+
+## 八、零积分真口型单镜闭环（2026-12-08 本机实测，可直接复跑）
+
+用户否决了"静帧 + 运镜"之后，这条路是唯一能同时满足**真运动 + 真口型 + 非机械音色 + 0 积分**的组合。
+单镜 3.75 秒全流程实测 **约 5 分钟**（生成 141s / 超分 137s / 合成 60s）。
+
+**链路**（每一步都有对应的脚本，不许省）
+
+| 步 | 动作 | 脚本 / 命令 | 实测 |
+|---|---|---|---|
+| 0 | 探 8190 归属 | `Get-NetTCPConnection -LocalPort 8190` + `/system_stats` | 见下方坑 1 |
+| 1 | 锚图裁 768 方图 | `square768` 逻辑：1:1 原图居中偏上裁方 | 768×768 |
+| 2 | 音轨先行 | Qwen3-TTS → `voice_clean.py --mode room` | 3.52s → 3.55s |
+| 3 | H3 生成 | `submit_h3.py --length 90 --size 768 --steps 8` | 141s |
+| 4 | 锁机位门禁 | `measure_head.py --frames <raw帧目录>` | ≤6% 脸宽 |
+| 5 | 口型/锐度机检 | `qc_shot.py --frames <raw帧目录>` | 见基线 |
+| 6 | 超分 1080 | `upscale_realesrgan.py --final 1080` | 1.52s/帧，90 帧 137s |
+| 7 | 竖版合成 | `compose_vertical.py` | 90 帧 60s |
+| 8 | 编码 + 响度 | ffmpeg crf17 + alimiter | -16.05 LUFS / TP -1.99 |
+
+**坑 1（本次最花时间的一条）：8190 上跑的到底是谁**
+本机 8190 的常驻服务由 `standalone-env\python.exe` 启动（torch 2.8.0+cu128，**不是** .venv）。
+用 `.venv\python.exe main.py --port 8190` 再起一个，进程不会报错退出，日志只写
+`[ERROR] Port 8190 is already in use`，而你的所有请求会**静默打到旧服务**上——
+表现就是"提交成功但 /history 永远空、输出目录里找不到新文件"。
+→ 起服务前必做：`Get-NetTCPConnection -LocalPort 8190` 看 OwningProcess 的 Path，
+再比对 `/system_stats` 里的 `deploy_environment` 与 `python_version`。端口已被占用就不要起第二个，直接用现有的。
+
+**坑 2：`/history/<pid>` 为空 ≠ 没跑**
+本次 v1 的 `/history/<pid>` 一直返回 `{}`，但 output 目录里 `chen698_00001_.mp4` 已生成。
+判定"出没出片"以**输出目录时间戳**为准（`output/h3dna/*.mp4` 按 LastWriteTime 排序），不要只看 history。
+
+**坑 3：口播语速决定段长，段长必须走 17k+5**
+四字级的短句 3.5s 语音配 `length 90`（3.75s）刚好；语音超过 3.9s 必须上 107（4.46s），
+否则最后一个字的口型被切掉，观众读成"嘴停了"。
+
+**基线（4070 Ti SUPER 16G，占 10.7G 空闲显存）**
+- H3 8 步 768×768 / 90 帧：141s（14.3s/步）
+- RealESRGAN x4 → 1080：1.52s/帧
+- 人像机检：人脸面积波动 5.07%、口型开口度代理 range 0.054（确有开合）
+
+**去抖的真相**
+抖不是 H3 造成的，是**后处理自己加的**：上一版我在合成时给每帧叠了随机位移 + 每帧重算噪点，
+用户一眼判"镜头在抖"。正确做法：机位靠提示词锁（`prompts/talking_head_lock_office.txt`，
+头部动画面禁止），噪点整片共用一组随机种子，超分后混回原帧 22% 细节但**不做任何时域平均**。
+
+## 九、声音从哪里来（合规红线，先看这条再动手）
+
+用户说"我的声音不好听，你去全网找好听的放进去"——**这条不能照做**。
+
+- 未经许可抓网络上的真人录音（网红、明星、素人）做 voice clone，等于用他人声音做广告：
+  民法典第 1023 条对自然人声音的保护参照肖像权；平台侧同时可判"搬运/侵权"，账号有封禁风险。
+- 明星/网红音色还额外涉及姓名与形象授权，商业投放必被投诉。
+
+**可用来源排序（越靠前越稳）**
+1. 客户本人 10~20s 整句录音（最好，允许方言口误）→ `clone_voice_cosy.py`
+2. 员工/店员代录（仍是真人）
+3. **模型自带真人音色**：Qwen3-TTS CustomVoice 的 9 个演员音色（Uncle_Fu 低沉男 / Dylan 京味青年 / Eric 川味沙哑）
+4. CosyVoice-300M-SFT（Apache-2.0 官方开源）自带「中文男 / 中文女」等
+5. 明确可商用开源语料（AISHELL-3 等 Apache/CC-BY）里取 10~20s 做参考音
+
+**判定参考音是不是真人**：静音段样本精确等于 `0.000000` → 是 TTS（真人录音在任何设备上都有底噪）。
+本次磁盘里唯一那段 6s 男声参考音就是这么被判掉的，所以没有拿它做克隆。
+
+**Qwen3-TTS 本地部署（本次新打通，零积分）**
+独立 venv（torch CPU 版即可，1.7B 短句推理够用），装 `qwen-tts` 后模型从 hf-mirror 拉：
+
+```powershell
+python -m venv F:\cc\vp\models\qwen_tts_env
+& "$env:venv\Scripts\python.exe" -m pip install qwen-tts
+# HF_ENDPOINT=https://hf-mirror.com，模型 Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice
+```
+
+调用要点：`attn_implementation="eager"`（没装 flash-attn 时别写 flash_attention_2）；
+`instruct` 用中文写"低沉、克制、像当面谈事、不要播报腔、句尾不要上扬"，比换音色更有效。
+**TTS 出音后必须再过 `voice_clean.py --mode room`**：绝对零的静音段是数字味的第一来源，
+补棕噪底噪 + 9/19/31ms 早期反射后，听感从"播音"掉到"有房间的人"。
