@@ -1,7 +1,7 @@
 {
   "name": "ai-legion-capability-core",
-  "version": "1.1.0",
-  "updated": "2026-12-05",
+  "version": "1.2.0",
+  "updated": "2026-12-07",
   "core": "CORE.md",
   "agent_entry": "AGENTS.md",
   "short_prompt": "prompts/core_injection.md",
@@ -24,36 +24,61 @@
       "always_core": true
     },
     {
-      "name": "hyperframes-video",
-      "path": "skills/hyperframes-video",
+      "name": "legion-git-learning",
+      "path": "skills/legion-git-learning",
       "entry": "SKILL.md",
-      "read_when": "要做可复现的 9:16 HTML 动画短视频、企业获客片、屏幕录屏/后台演示、批量出片",
+      "read_when": "开工前要读军团成员提交、把别人的经验变成自己的能力、或要把经验反馈回仓库时",
       "keywords": [
-        "视频",
-        "短视频",
-        "HyperFrames",
-        "HTML视频",
-        "获客片",
-        "渲染",
-        "MP4",
-        "分镜"
+        "git",
+        "提交",
+        "经验",
+        "学习",
+        "沉淀",
+        "能力提升",
+        "军团成员",
+        "反馈",
+        "learn",
+        "commit",
+        "复盘",
+        "演进"
+      ],
+      "always_core": true
+    },
+    {
+      "name": "legion-git-experience",
+      "path": "skills/legion-git-experience",
+      "entry": "SKILL.md",
+      "read_when": "每次开工前复习已知坑、交付前把本批踩坑固化成规则、或定期做全军团经验复盘时",
+      "keywords": [
+        "军团经验",
+        "提交记录",
+        "军规",
+        "已知坑",
+        "harvest",
+        "反馈文档",
+        "经验回流",
+        "LESSONS"
       ],
       "always_core": false
     },
     {
-      "name": "doubao-cli-official",
-      "path": "skills/doubao-cli-official",
+      "name": "geo-drama-pipeline",
+      "path": "skills/geo-drama-pipeline",
       "entry": "SKILL.md",
-      "read_when": "安装验活官方 @bytedance/doubao-cli、本地常驻扫码台自动换码登录、核验免费档对话与模型、评估官方 CLI 作为豆包备用后端",
+      "read_when": "要做佑心宁容 GEO/SEO 获客剧情节：话题卡进去、36-40秒带人物出镜的成片出来；或要再出一条同类型获客片",
       "keywords": [
-        "豆包CLI",
-        "doubao-cli",
-        "官方CLI",
-        "扫码登录",
-        "扫码台",
-        "备用后端",
-        "登录验活",
-        "豆包通道"
+        "剧情片",
+        "获客片",
+        "GEO",
+        "SEO",
+        "佑心宁容",
+        "话题卡",
+        "台词",
+        "H3",
+        "数字人",
+        "Remotion",
+        "卡片层",
+        "批量出片"
       ],
       "always_core": false
     },
@@ -61,7 +86,7 @@
       "name": "h3-digital-human",
       "path": "skills/h3-digital-human",
       "entry": "SKILL.md",
-      "read_when": "用本地 MiniMax H3 做音频驱动口播数字人：一张照片+一段人声出竖版口播片；或嫌 MuseTalk/LongCat 嘴假、嫌数字人有 AI 味、要批量出门店老板出镜片",
+      "read_when": "用本地 MiniMax H3 做音频驱动口播数字人：一张照片+一段人声出竖版口播片；或嫌 MuseTalk/LongCat 嘴假、嫌数字人有 AI 味",
       "keywords": [
         "数字人",
         "口播",
@@ -82,7 +107,7 @@
       "name": "promo-film",
       "path": "skills/promo-film",
       "entry": "SKILL.md",
-      "read_when": "做商业产品/门店宣传片：要电影感镜头、按音乐卡点、配拟音、逐帧验收，或要把一句话需求变成真片（Remotion 代码渲染 / 本机零积分 ffmpeg+H3 / 单文件 HTML 动画）",
+      "read_when": "做商业产品/门店宣传片：电影感镜头、按音乐卡点、配拟音、逐帧验收；或要把一句话需求变成真片",
       "keywords": [
         "宣传片",
         "广告片",
@@ -102,10 +127,67 @@
       "always_core": false
     },
     {
+      "name": "codecut-studio",
+      "path": "skills/codecut-studio",
+      "entry": "SKILL.md",
+      "read_when": "要用代码可视化剪辑台做竖版短视频：一个工程一个文件夹、video.json 为唯一事实源，改 JSON 即改片，要版本回滚/多工程并行",
+      "keywords": [
+        "CodeCut",
+        "代码剪辑",
+        "视频剪辑台",
+        "video.json",
+        "时间线",
+        "版本",
+        "撤销",
+        "并行渲染",
+        "HyperFrames",
+        "竖版",
+        "批量"
+      ],
+      "always_core": false
+    },
+    {
+      "name": "hyperframes-video",
+      "path": "skills/hyperframes-video",
+      "entry": "SKILL.md",
+      "read_when": "要做可复现的 9:16 HTML 动画短视频、企业获客片、屏幕录屏/后台演示、批量出片",
+      "keywords": [
+        "视频",
+        "短视频",
+        "HyperFrames",
+        "HTML视频",
+        "获客片",
+        "渲染",
+        "MP4",
+        "分镜"
+      ],
+      "always_core": false
+    },
+    {
+      "name": "vibe-motion-remotion",
+      "path": "skills/vibe-motion-remotion",
+      "entry": "SKILL.md",
+      "read_when": "口播片需要专业感 B 面动效：界面演示、排名进度、地球航线、作品墙、客户 logo 动效、扫光金句",
+      "keywords": [
+        "动效",
+        "Vibe Motion",
+        "Remotion",
+        "Three.js",
+        "界面演示",
+        "排名进度",
+        "地球航线",
+        "作品墙",
+        "logo动效",
+        "B面",
+        "透明片段"
+      ],
+      "always_core": false
+    },
+    {
       "name": "zm-film-produce",
       "path": "skills/zm-film-produce",
       "entry": "SKILL.md",
-      "read_when": "要做一条真成片（宣传片/获客片/产品片，16:9 或竖版）：走逐梦三件套 Remotion 路线，含建工程、写七幕、产节奏床与音效、对齐切点、量片出报告",
+      "read_when": "要做一条真成片（宣传片/获客片/产品片，16:9 或竖版）：走逐梦三件套 Remotion 路线",
       "keywords": [
         "逐梦",
         "zmcutskill",
@@ -148,6 +230,45 @@
       "always_core": false
     },
     {
+      "name": "biz-video-viral",
+      "path": "skills/biz-video-viral",
+      "entry": "SKILL.md",
+      "read_when": "本地实体/工厂/服务商题材出片前要过四道闸（客户诉求点→爆款骨架→文案卡→验收），再交给出片链",
+      "keywords": [
+        "爆款",
+        "实体",
+        "工厂",
+        "服务商",
+        "诉求点",
+        "爆款骨架",
+        "文案卡",
+        "四道闸",
+        "数字人",
+        "真料图"
+      ],
+      "always_core": false
+    },
+    {
+      "name": "real-person-hook",
+      "path": "skills/real-person-hook",
+      "entry": "SKILL.md",
+      "read_when": "要真人出镜、老板出镜获客、把口播稿拍成 30-45 秒片子；嫌片子像广告/没人看完",
+      "keywords": [
+        "真人出镜",
+        "口播",
+        "老板出镜",
+        "钩子",
+        "拍摄指令卡",
+        "景别",
+        "机位",
+        "光位",
+        "收音",
+        "完播",
+        "获客"
+      ],
+      "always_core": false
+    },
+    {
       "name": "dh-explainer",
       "path": "skills/dh-explainer",
       "entry": "SKILL.md",
@@ -171,7 +292,7 @@
       "name": "douyin-account-audit",
       "path": "skills/douyin-account-audit",
       "entry": "SKILL.md",
-      "read_when": "按行业找对标并出制作包：给定行业（装企/建材/美业/教培/餐饮/汽修/农资）+ 3–5 个同行链接，聚合爆款公式、选题清单与可直接开拍的制作单；或单号拆解出账号报告",
+      "read_when": "按行业找对标并出制作包：给定行业 + 3–5 个同行链接，聚合爆款公式、选题清单与可直接开拍的制作单；或单号拆解出账号报告",
       "keywords": [
         "抖音",
         "账号拆解",
@@ -193,25 +314,39 @@
       "always_core": false
     },
     {
-      "name": "legion-git-learning",
-      "path": "skills/legion-git-learning",
+      "name": "anti-ai-slop",
+      "path": "skills/anti-ai-slop",
       "entry": "SKILL.md",
-      "read_when": "开工前要读军团成员提交、把别人的经验变成自己的能力、或要把经验反馈回仓库时；用户说「从 git 学经验」「能力要持续提升」「反馈给军团成员」",
+      "read_when": "新建/修改页面、海报、落地页、APP 界面，或觉得界面丑/土/像模板、要求审版式时",
       "keywords": [
-        "git",
-        "提交",
-        "经验",
-        "学习",
-        "沉淀",
-        "能力提升",
-        "军团成员",
-        "反馈",
-        "learn",
-        "commit",
-        "复盘",
-        "演进"
+        "反AI味",
+        "版式",
+        "排版",
+        "sloplint",
+        "Hallmark",
+        "落地页",
+        "海报",
+        "页面体检",
+        "模板感"
       ],
-      "always_core": true
+      "always_core": false
+    },
+    {
+      "name": "doubao-cli-official",
+      "path": "skills/doubao-cli-official",
+      "entry": "SKILL.md",
+      "read_when": "安装验活官方 @bytedance/doubao-cli、本地常驻扫码台自动换码登录、核验免费档对话与模型、评估官方 CLI 作为豆包备用后端",
+      "keywords": [
+        "豆包CLI",
+        "doubao-cli",
+        "官方CLI",
+        "扫码登录",
+        "扫码台",
+        "备用后端",
+        "登录验活",
+        "豆包通道"
+      ],
+      "always_core": false
     }
   ],
   "install": {
