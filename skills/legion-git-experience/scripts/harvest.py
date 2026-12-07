@@ -83,6 +83,8 @@ RULES = [
      "素材按片型配位建档：先定模板位（张数/比例/用途），缺位不硬凑，缺就报缺。"),
     (("tmix", "去抖", "电平", "响度", "调色", "稳像"),
      "画面/声音参数一次只动一个变量，动完抽帧+测电平；一次改四样等于没改。"),
+    (("worktree", "detached", "HEAD:", "同一 checkout", "执行线", "非快进", "fast-forward"),
+     "多条执行线共用同一 checkout 时：改前先看 status，提交/推送走独立 worktree 隔离；detached HEAD 必须 push HEAD:<branch>，推分支名会把旧 master 推上去并被判非快进。"),
 ]
 FALLBACK_RULE = "同类改动先翻一遍历史提交里的处理方式再动手，修完把结论写回军规，别只写聊天。"
 
