@@ -1,6 +1,6 @@
 {
   "name": "ai-legion-capability-core",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "updated": "2026-12-07",
   "core": "CORE.md",
   "agent_entry": "AGENTS.md",
@@ -22,6 +22,27 @@
         "能力生产"
       ],
       "always_core": true
+    },
+    {
+      "name": "brand-film-motion",
+      "path": "skills/brand-film-motion",
+      "entry": "SKILL.md",
+      "read_when": "要做 15 秒代码驱动的品牌片/能力展示片：要求每帧都在动、产品在画面里工作；或嫌片子在动效上像模板",
+      "keywords": [
+        "品牌片",
+        "动效密度",
+        "GSAP",
+        "相机层",
+        "camera move",
+        "tween",
+        "code-brand-film",
+        "15秒",
+        "栗噔噔",
+        "品牌宣传",
+        "能力展示",
+        "竖版改造"
+      ],
+      "always_core": false
     },
     {
       "name": "legion-git-learning",

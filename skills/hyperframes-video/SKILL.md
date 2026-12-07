@@ -130,6 +130,18 @@ $env:HYPERFRAMES_BROWSER_PATH = "C:\Program Files\Google\Chrome\Application\chro
 ```
 不要依赖 `hyperframes browser ensure` 下载；本机下载 `chrome-headless-shell` 会失败，系统 Chrome 可用。
 
+### 渲染坑：卡在 `Checking browser` 转圈（已实测复现 2 次）
+
+现象：`hyperframes render` 起手就停在 `Checking browser`，日志持续刷同一行，`-o` 指定的 mp4 永不出现，stderr 空。等 10 分钟也不会自己恢复。
+
+根因：CLI 默认走 "browser ensure"，去拉 `chrome-headless-shell`；本机代理下该下载恒为 0 字节，进程死等。**不是项目、不是 HTML、不是字体的问题**。
+
+修法（一行）：渲染前设环境变量指向系统 Chrome，再跑：
+```powershell
+$env:HYPERFRAMES_BROWSER_PATH = "C:\Program Files\Google\Chrome\Application\chrome.exe"
+```
+实测：补上该变量后，1920×1080 / 15s / 450 帧 `-q high --fps 30` 用 36.7s 渲完（`setup 3.5s · capture 23.3s · encode 6.2s`，6 workers，hardware gpu）。**排查顺序固定为：先设这个变量，再去怀疑项目**，别在 HTML/字体/GSAP 上耗时间。
+
 ## 质量门
 
 - 时长误差 ≤ 0.1s；分辨率 1080×1920；帧率 30fps；有音频时必须是 48kHz 立体声或明确标注单声道。
