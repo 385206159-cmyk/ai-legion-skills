@@ -391,3 +391,31 @@ python -m venv F:\cc\vp\models\qwen_tts_env
 `instruct` 用中文写"低沉、克制、像当面谈事、不要播报腔、句尾不要上扬"，比换音色更有效。
 **TTS 出音后必须再过 `voice_clean.py --mode room`**：绝对零的静音段是数字味的第一来源，
 补棕噪底噪 + 9/19/31ms 早期反射后，听感从"播音"掉到"有房间的人"。
+
+## 十、机位硬锁：门禁过不去时的唯一正解（`scripts/lock_camera.py`）
+
+现象：H3 就算提示词写死"头部完全静止"，纵向仍漂 6.8%~8.1% 脸宽；但帧间抖只有 1.4~2.0px。
+**抖和漂是两件事**——帧间抖小说明不是手抖，是整段慢漂（模型把"说话时人会轻微前后移"演出来了）。
+
+试过且无效的：
+- `vidstab` 两遍（`smoothing=30`）：它只压高频抖动，慢漂被当成"运镜"保留，25px 一点没变。
+- 提示词锁头 + 换种子（v3 seed 771209 / v4 seed 771211）：纵 8.14% / 横 7.82%，全 FAIL。
+
+正解：**绝对补偿**。逐帧 `matchTemplate` 求头部相对第 1 帧的偏移，再用固定取景窗把每帧平移回去。
+实测 v3：纵漂 8.14% → **0.98%**，横漂 2.28% → **0.65%**，帧间抖 1.50px → **0.57px**，GATE PASS。
+代价是裁掉 6.8% 边再缩放回 768，靠后面 RealESRGAN 超分补回清晰度。
+
+```powershell
+& $vpy scripts\lock_camera.py --in <raw帧目录> --out <rawlock目录> --size 768
+& $vpy scripts\measure_head.py --frames <rawlock目录>   # 必须 PASS 再往下走
+```
+
+三个必踩的坑：
+1. **补偿方向**：`y0 = 中心 + dy`（取景窗跟着头走）。写成 `- dy` 会让漂移翻倍（24px → 55px），
+   而且看起来"像做了处理"，最容易误判成脚本没用。
+2. **取景窗必须正方形**：宽高各自裁再缩放会把脸压扁（756×716 → 768×768 直接变形）。
+3. **ffmpeg 滤镜参数里不能写绝对 Windows 路径**：`vidstabdetect=result=F:\...` 的盘符冒号会被
+   当成选项分隔符吃掉，报 `No option name near ...`。先 `Set-Location` 到目标目录，用相对文件名。
+
+流水线顺序（缺一不可）：
+`raw → lock_camera → measure_head PASS → upscale_realesrgan → compose_vertical`
