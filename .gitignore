@@ -1,0 +1,38 @@
+# 依赖与缓存
+node_modules/
+**/node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.cache/
+**/.remotion/
+
+# 生成物与中间产物
+_work/
+**/_work/
+out/
+**/out/
+public/
+build/
+dist/
+
+# 大素材（视频/音频/压缩包不入库，走本地路径或 CDN）
+vendor/
+*.zip
+*.7z
+*.rar
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.aiff
+*.psd
+*.blend
+
+# 系统与编辑器
+Thumbs.db
+.DS_Store
+desktop.ini
+.vscode/
+.idea/
