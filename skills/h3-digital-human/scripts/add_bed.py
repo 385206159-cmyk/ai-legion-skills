@@ -9,8 +9,9 @@ import soundfile as sf
 
 SR = 48000
 B = r"F:\cc\products\_dsh_home\out\duanju_s1\film"
-src = os.path.join(B, "master2.wav")
-dst = os.path.join(B, "master3.wav")
+import sys
+src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(B, "master2.wav")
+dst = sys.argv[2] if len(sys.argv) > 2 else os.path.join(B, "master3.wav")
 
 vo, sr = sf.read(src, dtype="float32")
 assert sr == SR
@@ -49,4 +50,5 @@ sf.write(dst, mix, SR)
 print("bed done", len(mix) / SR, "s  rms_vo=%.1f dB bed=%.1f dB" % (
     20 * np.log10(np.sqrt((vo ** 2).mean()) + 1e-9),
     20 * np.log10(np.sqrt((bed ** 2).mean()) + 1e-9)))
+
 

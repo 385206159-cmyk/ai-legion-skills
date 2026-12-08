@@ -59,6 +59,7 @@ def main():
     ap.add_argument("--frames", required=True)
     ap.add_argument("--mode", choices=["person", "blank"], default="person")
     ap.add_argument("--sub", default="")
+    ap.add_argument("--tag", default="")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
@@ -79,6 +80,16 @@ def main():
             alpha = int(255 * i / 6)
         elif i > n - 7:
             alpha = int(255 * max(0, n - i) / 7)
+        if a.tag:
+            lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            dt = ImageDraw.Draw(lay)
+            ft = ImageFont.truetype(FONT, 36)
+            tw = dt.textbbox((0, 0), a.tag, font=ft)[2]
+            tx = (W - tw) // 2
+            dt.text((tx, 108), a.tag, font=ft, fill=(198, 164, 106, alpha))
+            dt.line([(tx - 26, 168), (tx + tw + 26, 168)],
+                    fill=(90, 96, 104, int(alpha * 0.8)), width=1)
+            canvas = Image.alpha_composite(canvas.convert("RGBA"), lay).convert("RGB")
         draw_img_text(canvas, a.sub, alpha).save(os.path.join(a.out, "f_%04d.png" % (i + 1)))
     print("composed", n, a.out)
 
