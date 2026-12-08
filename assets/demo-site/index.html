@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>永通管件 · 不锈钢管件制造</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<nav>
+  <div class="brand"><span class="dot"></span>YONGTONG PIPEFITTING</div>
+  <ul><li>产品</li><li>工艺</li><li>检验</li><li>关于</li></ul>
+  <div class="cta">索取样品册</div>
+</nav>
+
+<div class="hero" id="hero">
+  <div class="grid" id="grid"></div>
+  <div class="glow g1" id="g1"></div>
+  <div class="glow g2" id="g2"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <h1>二十二年<br>只做一件<em>管件</em></h1>
+      <p class="sub">从毛坯到成品，一条线自己走完。DN15–DN600 不锈钢对焊、螺纹、承插，出厂附带光谱与压力报告。</p>
+      <div class="metrics">
+        <div class="m"><b>22 年</b><span>建厂至今</span></div>
+        <div class="m"><b>3 台</b><span>光谱检测</span></div>
+        <div class="m"><b>±0.05</b><span>mm 公差</span></div>
+      </div>
+    </div>
+    <div class="panel" id="panel">
+      <h4>本批出厂记录</h4>
+      <div class="row"><span>材质</span><b>316L</b></div>
+      <div class="row"><span>规格</span><b>DN50 × 3.0</b></div>
+      <div class="row"><span>光谱</span><b>已过 · 3/3</b></div>
+      <div class="row"><span>打压</span><b>1.6 MPa 保压 5 分</b></div>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+  </div>
+</div>
+
+<section id="s1">
+  <div class="wrap">
+    <div class="kicker">WHY US</div>
+    <h2>客户最常问的三件事</h2>
+    <p class="lead">不问产能，不问规模。真正下单之前，采购只关心这三件。</p>
+    <div class="cards">
+      <div class="card" id="c0"><div class="shine"></div><div class="num">01</div><h5>材质能不能对上</h5>
+        <p>每批附带光谱报告与炉号，和质保书一一对应，不靠嘴说。</p></div>
+      <div class="card" id="c1"><div class="shine"></div><div class="num">02</div><h5>尺寸会不会飘</h5>
+        <p>三坐标抽检 + 通止规全检，公差 ±0.05mm，图纸与实物同源。</p></div>
+      <div class="card" id="c2"><div class="shine"></div><div class="num">03</div><h5>交期会不会拖</h5>
+        <p>常规规格备坯，7–12 个工作日发货；非标先打样，确认再排产。</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="sticky-wrap" id="sw">
+  <div class="sticky">
+    <div class="wrap" style="position:relative;width:100%">
+            <div class="big">
+        <span><i id="t1">一根管子</i></span>
+        <span><i id="t2">走完二十二年</i></span>
+        <span><i id="t3" style="color:#c8a462">才有这份报告</i></span>
+      </div>
+      <div class="list">
+        <div class="li" id="l0"><b>下料</b>激光切管，端面垂直度 0.2mm</div>
+        <div class="li" id="l1"><b>成型</b>冷推 + 固溶，晶间腐蚀按 GB/T 4334</div>
+        <div class="li" id="l2"><b>检验</b>光谱、硬度、水压，三份报告随货</div>
+        <div class="li" id="l3"><b>出厂</b>逐件打标炉号与规格，可追溯</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">永通管件 · 富阳区 · 支持来图打样｜本页为演示页，数据示意</div>
+</footer>
+
+<script>
+const H = () => window.scrollY;
+function setVars(){
+  const y = H();
+  const p = y / Math.max(1, document.body.scrollHeight - innerHeight);
+  document.getElementById('grid').style.setProperty('--g', (-y*0.12)+'px');
+  document.getElementById('g1').style.setProperty('--g2', (y*0.18)+'px');
+  document.getElementById('g2').style.setProperty('--g3', (-y*0.10)+'px');
+  document.getElementById('panel').style.setProperty('--p', (-y*0.06)+'px');
+  const bar = Math.min(100, Math.max(0, (y/ innerHeight*3)*100));
+  document.getElementById('bar').style.setProperty('--w', bar.toFixed(1)+'%');
+
+  // 三张卡：进入视口后依次抬升
+  ['c0','c1','c2'].forEach((id,i)=>{
+    const el = document.getElementById(id);
+    const r = el.getBoundingClientRect();
+    const k = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight*0.55)));
+    const e = i*0.10;
+    const v = Math.min(1, Math.max(0, (k - e) / (1 - e)));
+    el.style.setProperty('--lift', (-26*v).toFixed(1)+'px');
+    el.style.setProperty('--sc', (0.96 + 0.04*v).toFixed(3));
+    el.classList.toggle('on', v > 0.75);
+    el.querySelector('.shine').style.setProperty('--mo', (v*0.9).toFixed(2));
+  });
+
+  // 大字上推 + 列表依次出现
+  const sw = document.getElementById('sw');
+  const sp = Math.min(1, Math.max(0, (-sw.getBoundingClientRect().top) / (innerHeight*0.8)));
+    ['t1','t2','t3'].forEach((id,i)=>{
+    const v = Math.min(1, Math.max(0, (sp - i*0.18)/0.55));
+    const el = document.getElementById(id);
+    el.style.setProperty('--ty', ((1-v)*30).toFixed(1)+'px');
+    el.style.setProperty('--op', v.toFixed(2));
+  });
+  ['l0','l1','l2','l3'].forEach((id,i)=>{
+    const v = Math.min(1, Math.max(0, (sp - 0.1 - i*0.18)/0.5));
+    const el = document.getElementById(id);
+    el.style.setProperty('--o', v.toFixed(2));
+    el.style.setProperty('--tx', ((1-v)*40).toFixed(1)+'px');
+  });
+}
+window.addEventListener('scroll', setVars, {passive:true});
+addEventListener('resize', setVars);
+setVars();
+window.__setScroll = (y) => { window.scrollTo(0, y); setVars(); return window.scrollY; };
+window.__hoverCard = (i, mx, my) => {
+  ['c0','c1','c2'].forEach((id,k)=>{
+    const el = document.getElementById(id);
+    el.style.setProperty('--mx', (k===i? mx:50)+'%');
+    el.style.setProperty('--my', (k===i? my:0)+'%');
+    el.querySelector('.shine').style.setProperty('--mo', k===i? 1: Math.max(0, 0.7-Math.abs(k-i)*0.2));
+  });
+};
+</script>
+</body>
+</html>
+
+
