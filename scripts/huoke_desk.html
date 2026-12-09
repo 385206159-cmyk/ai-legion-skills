@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>获客工作台</title>
+<style>
+  :root{--bg:#faf8f4;--ink:#14352c;--gold:#8a6a3c;--line:#e2ddd2;--a:#b3261e;--b:#8a6a3c;--mute:#6b665c}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+  h1{font-size:21px;margin:0 0 2px}
+  .sub{color:var(--mute);font-size:13px;margin-bottom:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+  textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:9px;padding:10px;
+    font:15px/1.6 inherit;color:var(--ink);resize:vertical}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 14px;font-size:14px;
+    color:var(--ink);font-family:inherit;cursor:pointer}
+  button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  input[type=number]{width:64px;border:1px solid var(--line);border-radius:8px;padding:7px 8px;font:14px inherit}
+  .kv{display:flex;gap:8px;font-size:14px;margin:4px 0}
+  .kv b{color:var(--gold);font-weight:600;min-width:76px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .tag{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:2px 7px;background:#f6f3ec}
+  .note{font-size:13px;color:var(--b);background:#fbf6ec;border-left:3px solid var(--gold);
+    padding:8px 10px;border-radius:6px;margin-top:10px}
+  .tier{font-size:12px;font-weight:700;padding:2px 7px;border-radius:6px;color:#fff}
+  .tierA{background:var(--a)}.tierB{background:var(--b)}
+  .txt{font-size:14px;white-space:pre-wrap;word-break:break-word;border-left:3px solid var(--line);
+    padding-left:10px;margin:6px 0}
+  .mute{color:var(--mute);font-size:13px}
+  .empty{color:var(--mute);text-align:center;padding:26px 0;font-size:14px}
+  .foot{color:var(--mute);font-size:12px;line-height:1.8;margin-top:18px}
+  .pill{display:inline-block;font-size:12px;background:#eef3f1;color:#14352c;border-radius:999px;padding:2px 9px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>获客工作台</h1>
+  <div class="sub">说一句你要找什么人，它自己配词、建任务、去评论区捞，把带原话的线索摆到你面前。</div>
+
+  <div class="card">
+    <textarea id="ask" placeholder="例：帮我找富阳做餐饮没生意的门店老板 / 找做机械加工的厂 / 帮我找需要买家具的人"></textarea>
+    <div class="row">
+      <button class="primary" id="btnParse">先理解一下</button>
+      <span class="mute">每个词最多进</span><input type="number" id="maxv" value="2" min="1" max="5"><span class="mute">个作品</span>
+      <label class="mute"><input type="checkbox" id="dry"> 只试跑不入库</label>
+    </div>
+    <div id="parsed"></div>
+  </div>
+
+  <div class="card">
+    <div class="row" style="margin:0 0 8px"><b>任务</b><button id="btnRefresh" style="margin-left:auto">刷新</button></div>
+    <div id="tasks" class="empty">还没有任务</div>
+  </div>
+
+  <div class="card">
+    <div class="row" style="margin:0 0 8px">
+      <b>线索</b>
+      <button id="btnA" class="primary" style="padding:5px 10px">A 级</button>
+      <button id="btnB" style="padding:5px 10px">B 级</button>
+      <label class="mute" style="font-size:12px"><input type="checkbox" id="bizOnly" checked> 只看本行业<span id="bizTag"></span></label>
+      <button id="btnRefreshLeads" style="margin-left:auto">刷新</button>
+    </div>
+    <div id="leads" class="empty">按 A 级看看</div>
+  </div>
+
+  <div class="foot">
+    口径：A=真有需求、B=值得人工看一眼。<b>不报总价、不留联系方式、不承诺排名</b>；买家端口径（买家具的人）实测产出低，默认走商家端。
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let CUR = null;
+let LAST_PACK = '';
+
+function esc(s){ return String(s||'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+async function api(path, body){
+  const opt = body ? {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)} : {};
+  const r = await fetch(path, opt);
+  return r.json();
+}
+
+async function parse(){
+  const text = $('ask').value.trim();
+  if(!text){ $('ask').focus(); return; }
+  $('btnParse').disabled = true;
+  try{
+    const r = await api('/api/huoke/nl_parse', {text});
+    CUR = r;
+    if(!r.ok){ $('parsed').innerHTML = '<div class="note">没理解：'+esc(r.err||'')+'</div>'; return; }
+    LAST_PACK = r.pack_id || '';
+    $('bizTag').textContent = LAST_PACK ? '（'+LAST_PACK+'）' : '';
+    loadLeads('A');
+    const sideTxt = r.side === 'seller' ? '商家端（找有店/有厂、线上没客的人）' : '买家端（找想买的人）';
+    $('parsed').innerHTML =
+      '<div class="kv"><b>行业</b><span>'+esc(r.industry)+' <span class="pill">'+esc(r.pack_id)+'</span></span></div>'+
+      '<div class="kv"><b>找谁</b><span>'+esc(sideTxt)+'</span></div>'+
+      '<div class="kv"><b>判断依据</b><span class="mute">'+esc(r.side_reason||'')+'</span></div>'+
+      '<div class="tags">'+(r.keywords||[]).map(k=>'<span class="tag">'+esc(k)+'</span>').join('')+'</div>'+
+      (r.note ? '<div class="note">'+esc(r.note)+'</div>' : '')+
+      '<div class="row"><button class="primary" id="btnRun">就按这个开捞</button>'+
+      '<span class="mute">跑完约 3-8 分钟，回来点刷新看线索</span></div>';
+    $('btnRun').onclick = run;
+  } finally { $('btnParse').disabled = false; }
+}
+
+async function run(){
+  if(!CUR || !CUR.pack_id) return;
+  $('btnRun').disabled = true;
+  $('btnRun').textContent = '已启动，后台在跑…';
+  try{
+    const r = await api('/api/huoke/nl_run', {pack: CUR.pack_id, max_videos: parseInt($('maxv').value||2,10), dry: $('dry').checked});
+    const extra = r.task_id ? (' task='+r.task_id) : '';
+    $('parsed').insertAdjacentHTML('beforeend', '<div class="note">'+(r.ok?'已启动采集'+esc(extra)+'，日志 '+esc(r.log||''):'启动失败：'+esc(r.err||''))+'</div>');
+    loadTasks();
+  } finally { $('btnRun').disabled = false; $('btnRun').textContent = '就按这个开捞'; }
+}
+
+async function loadTasks(){
+  const r = await api('/api/huoke/tasks?limit=6');
+  const rows = (r.rows||[]).slice(0,6);
+  if(!rows.length){ $('tasks').className='empty'; $('tasks').textContent='还没有任务'; return; }
+  $('tasks').className='';
+  $('tasks').innerHTML = rows.map(x=>{
+    const st = x.status==='运行中' ? '<span class="pill">运行中</span>' : esc(x.status);
+    return '<div style="padding:6px 0;border-bottom:1px dashed var(--line)">'+
+      '<div style="font-size:14px"><b>#'+x.id+'</b> '+esc(x.title)+' '+st+'</div>'+
+      '<div class="mute">阶段 '+esc(x.stage||'-')+'｜A '+x.got_a+' B '+x.got_b+(x.msg?'｜'+esc(String(x.msg).slice(0,80)):'')+'</div></div>';
+  }).join('');
+}
+
+async function loadLeads(tier){
+  $('btnA').className = tier==='A' ? 'primary' : '';
+  $('btnB').className = tier==='B' ? 'primary' : '';
+  $('btnA').style.padding='5px 10px'; $('btnB').style.padding='5px 10px';
+  const biz = ($('bizOnly').checked && LAST_PACK) ? ('&biz='+encodeURIComponent(LAST_PACK)) : '';
+  const r = await api('/api/huoke/leads?limit=20&tier='+tier+biz);
+  const rows = r.rows || r.leads || [];
+  if(!rows.length){ $('leads').className='empty'; $('leads').textContent = LAST_PACK && $('bizOnly').checked ? ('本行业（'+LAST_PACK+'）暂时没有'+tier+'级线索') : '这个等级暂时没有线索'; return; }
+  $('leads').className='';
+  $('leads').innerHTML = rows.map(x=>{
+    const t = x.tier==='A' ? 'tierA' : 'tierB';
+    return '<div style="padding:9px 0;border-bottom:1px dashed var(--line)">'+
+      '<div class="row" style="margin:0 0 4px"><span class="tier '+t+'">'+esc(x.tier)+'</span>'+
+      '<span class="mute">'+esc(x.nickname||'')+(x.ip_region?' · '+esc(x.ip_region):'')+
+      (x.biz_line?' · '+esc(x.biz_line):'')+
+      (x.status?' · '+esc(x.status):'')+(x.dm_state?' / '+esc(x.dm_state):'')+'</span></div>'+
+      '<div class="txt">'+esc(String(x.text||'').slice(0,240))+'</div></div>';
+  }).join('');
+}
+
+$('btnParse').onclick = parse;
+$('ask').addEventListener('keydown', e=>{ if(e.key==='Enter' && (e.ctrlKey||e.metaKey)){ e.preventDefault(); parse(); }});
+$('btnRefresh').onclick = loadTasks;
+$('btnRefreshLeads').onclick = ()=>loadLeads('A');
+$('btnA').onclick = ()=>loadLeads('A');
+$('btnB').onclick = ()=>loadLeads('B');
+loadTasks(); loadLeads('A');
+setInterval(()=>{ loadTasks(); }, 20000);
+</script>
+</body>
+</html>

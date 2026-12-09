@@ -9,6 +9,7 @@
 """
 import json
 import os
+import re
 import sqlite3
 import sys
 
@@ -37,6 +38,15 @@ def main():
     data = json.load(open(src, encoding="utf-8"))
 
     words = (pack.get("intent_strong") or [], pack.get("intent_medium") or [], pack.get("intent_exclude") or [])
+    # speaker_noise：昵称即同行/卖课/资料号，评论一律不入库（与 collect_pack.js 双保险）
+    _snp = pack.get("speaker_noise") or ""
+    snp_re = re.compile(_snp) if _snp else None
+    dropped = 0
+    if snp_re:
+        for item in data.get("videos") or []:
+            kept = [h for h in (item.get("hits") or []) if not snp_re.search(h.get("nickname") or "")]
+            dropped += len(item.get("hits") or []) - len(kept)
+            item["hits"] = kept
     huoke_core.init()
 
     if "--dry" in sys.argv:
@@ -58,7 +68,8 @@ def main():
     tot = {"new": 0, "a": 0, "b": 0, "skipped": 0, "videos": 0}
     for item in data.get("videos") or []:
         res = huoke_core.add_comments(item["video"], item["hits"], words=words,
-                                     project=pack.get("name") or "", keyword=item.get("keyword") or "")
+                                     project=pack.get("name") or "", keyword=item.get("keyword") or "",
+                                     biz_line=pid)
         tot["videos"] += 1
         for k in ("new", "a", "b", "skipped"):
             tot[k] += int((res or {}).get(k) or 0)
@@ -73,8 +84,7 @@ def main():
         try:
             cur = c.cursor()
             for vid in vids:
-                cur.execute("UPDATE c_leads SET biz_line=? WHERE video_id=? AND (biz_line IS NULL OR biz_line='')",
-                            (pid, vid))
+                cur.execute("UPDATE c_leads SET biz_line=? WHERE video_id=?", (pid, vid))
                 tagged += cur.rowcount
             c.commit()
         finally:
@@ -84,7 +94,8 @@ def main():
         huoke_core.task_finish(task_id, "完成",
                                "videos=%d new=%d A=%d B=%d" % (tot["videos"], tot["new"], tot["a"], tot["b"]))
 
-    print("TOTAL", json.dumps(tot, ensure_ascii=False), "tagged=%d" % tagged, "pack=%s" % pid)
+    print("TOTAL", json.dumps(tot, ensure_ascii=False), "tagged=%d" % tagged,
+          "dropped_speaker=%d" % dropped, "pack=%s" % pid)
     return 0
 
 

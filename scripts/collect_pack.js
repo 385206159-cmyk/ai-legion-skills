@@ -39,7 +39,9 @@ function heat(t) {
   const CORE = new RegExp(pack.core);
   const NEED = new RegExp(pack.need);
   const NOISE = new RegExp(pack.noise);
-  const EXCL = new RegExp((pack.intent_exclude || []).join('|'));
+  const EXCL = new RegExp((pack.intent_exclude || []).join('|') || 'a^');
+  // speaker_noise：昵称本身就是同行/卖课的（做资料分发、招生、代运营），其评论一律不要
+  const SNP = new RegExp(pack.speaker_noise || 'a^');
 
   const b = await chromium.connectOverCDP('http://127.0.0.1:' + (process.env.CDP_PORT || '9223'));
   const ctx = b.contexts()[0];
@@ -117,7 +119,8 @@ function heat(t) {
             return { cid: v.id + '_' + uid + '_' + text.length, text, nickname: nick, user_id: uid, user_link: link, likes: 0, replies: 0, region, created };
           }).filter(Boolean);
 
-          const hits = parsed.filter(p => NEED.test(p.text) && !EXCL.test(p.text) && !NOISE.test(p.nickname));
+          const hits = parsed.filter(p => NEED.test(p.text) && !EXCL.test(p.text)
+            && !NOISE.test(p.nickname) && !SNP.test(p.nickname));
           log.push(`video ${v.id} comments=${parsed.length} need=${hits.length} title=${v.t.slice(0, 36)}`);
           rec.hits += hits.length;
           if (hits.length) {
@@ -143,5 +146,17 @@ function heat(t) {
   fs.writeFileSync(f, JSON.stringify(out, null, 1), 'utf8');
   console.log(log.join('\n'));
   console.log('WROTE ' + f + ' videos=' + out.videos.length + ' hits=' + out.kw.reduce((s, r) => s + r.hits, 0));
+
+  // 收尾：通知工作台（8912）自动入库并结束任务；服务不在就跑完就退出，结果留在 json 里可手动 ingest
+  if (!dry) {
+    try {
+      const tid = parseInt(process.env.DESK_TASK || '0', 10);
+      const r = await fetch('http://127.0.0.1:8912/api/huoke/ingest', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pack: pack.id, task_id: tid })
+      });
+      console.log('INGEST ' + (await r.text()).slice(0, 300));
+    } catch (e) { console.log('INGEST SKIP ' + String(e).slice(0, 120)); }
+  }
   process.exit(0);
 })();
