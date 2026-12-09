@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+  @font-face { font-family: 'HFSC'; src: url('assets/fonts/HFSC.ttf') format('truetype'); }
+  :root { --ground:#0b0b0c; --ink:#f4f2ee; --red:#c8231f; --yellow:#ffe45c; --grey:#8b8b8b; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--ground); }
+  #root { position:relative; width:1080px; height:1920px; overflow:hidden; background:var(--ground);
+          font-family:'HFSC', sans-serif; color:var(--ink); }
+  .seg { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-start;
+         padding:400px 88px 0; gap:26px; }
+  .kicker { font-size:34px; color:var(--grey); letter-spacing:.08em; }
+  .huge { font-size:170px; line-height:1.02; letter-spacing:-.04em; }
+  .big { font-size:104px; line-height:1.08; letter-spacing:-.03em; }
+  .mid { font-size:56px; line-height:1.3; color:#d9d6d0; }
+  .mark { color:var(--yellow); }
+  .bar { width:96px; height:12px; background:var(--red); }
+  .sub { position:absolute; left:0; right:0; bottom:150px; padding:0 88px;
+         font-size:40px; color:#cfccc6; line-height:1.45; }
+  .sub b { color:var(--yellow); font-weight:400; }
+  .rows { display:flex; flex-direction:column; gap:34px; margin-top:22px; }
+  .row { display:flex; align-items:baseline; justify-content:space-between;
+         border-bottom:2px solid #232326; padding-bottom:24px; }
+  .row .n { font-size:52px; }
+  .row .p { font-size:52px; color:var(--yellow); }
+  .win { margin-top:18px; background:#f7f6f4; border-radius:26px; overflow:hidden;
+         box-shadow:0 30px 80px rgba(0,0,0,.55); }
+  .win .top { height:76px; background:#e7e5e1; display:flex; align-items:center; gap:14px; padding:0 28px; }
+  .dot { width:16px; height:16px; border-radius:50%; background:#c2bfb8; }
+  .url { margin-left:18px; font-size:28px; color:#55524c; }
+  .win .body { padding:40px 40px 54px; color:#16151a; }
+  .win.site .body { padding:0; height:540px; position:relative; overflow:hidden; background:#fff; }
+  .shot { position:absolute; top:0; left:0; width:940px; display:block; }
+  .tagline { margin-top:30px; font-size:36px; color:var(--grey); letter-spacing:.04em; }
+  .win .line { font-size:46px; line-height:1.7; }
+  .win .line em { font-style:normal; color:#9a9791; }
+  .two { display:flex; gap:34px; margin-top:26px; }
+  .col { flex:1; border-radius:24px; padding:40px 34px; }
+  .col.a { background:#17171a; color:#a5a29b; }
+  .col.b { background:var(--yellow); color:#141310; }
+  .col h3 { font-size:52px; font-weight:400; margin-bottom:24px; }
+  .col li { font-size:38px; line-height:1.75; list-style:none; }
+  .price { display:flex; flex-direction:column; gap:14px; margin-top:10px; }
+  .price .p1 { font-size:120px; line-height:1.05; }
+  .price .p2 { font-size:46px; color:#c9c6c0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="30"
+     data-width="1080" data-height="1920">
+
+  <section id="s1" class="seg clip" data-start="0" data-duration="5" data-track-index="0">
+    <div class="kicker">杭州 · 做网站三年</div>
+    <div class="big">客户第一句<br />还是这句</div>
+    <div class="huge"><span class="mark">多少钱</span>？</div>
+  </section>
+
+  <section id="s2" class="seg clip" data-start="5" data-duration="5" data-track-index="0">
+    <div class="kicker">三样东西</div>
+    <div class="rows">
+      <div class="row"><span class="n">企业官网</span><span class="p">6800 起</span></div>
+      <div class="row"><span class="n">标准站 · 5 栏目</span><span class="p">1.28 万</span></div>
+      <div class="row"><span class="n">小程序</span><span class="p">3000 起</span></div>
+    </div>
+  </section>
+
+  <section id="s3" class="seg clip" data-start="10" data-duration="5" data-track-index="0">
+    <div class="kicker">这是我们自己在跑的站</div>
+    <div class="win site">
+      <div class="top"><i class="dot"></i><i class="dot"></i><i class="dot"></i>
+        <span class="url">youxinshop.com</span></div>
+      <div class="body">
+        <img id="shot1" class="shot" src="assets/site/shop.jpg" alt="" />
+      </div>
+    </div>
+    <div class="tagline">真的在卖，不是效果图</div>
+  </section>
+
+  <section id="s4" class="seg clip" data-start="15" data-duration="5" data-track-index="0">
+    <div class="kicker">差的不在价格</div>
+    <div class="two">
+      <div class="col a">
+        <h3>模板站</h3>
+        <ul><li>改不动</li><li>千站一面</li><li>数据不在自己手里</li></ul>
+      </div>
+      <div class="col b">
+        <h3>自己写</h3>
+        <ul><li>改得动</li><li>一次成型</li><li>代码交给你</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="s5" class="seg clip" data-start="20" data-duration="5" data-track-index="0">
+    <div class="kicker">工期</div>
+    <div class="price">
+      <div class="p1"><span class="mark">7–12</span> 个工作日</div>
+      <div class="p2">备案约 7 天，另算</div>
+    </div>
+    <div class="bar"></div>
+  </section>
+
+  <section id="s6" class="seg clip" data-start="25" data-duration="5" data-track-index="0">
+    <div class="kicker">杭州 · 只做真站</div>
+    <div class="big" style="font-size:86px">youxinshop.com</div>
+    <div class="mid">报价就是上面那三行，没别的费用</div>
+  </section>
+
+  <div class="sub clip" id="sub" data-start="0" data-duration="30" data-track-index="1">
+    <span id="sub-t"></span>
+  </div>
+</div>
+
+<script>
+  const tl = gsap.timeline({ paused: true });
+  const S = [0, 5, 10, 15, 20, 25];
+  const subs = [
+    '做网站报多少钱，直接说吧',
+    '三样：官网 6800、标准站 1.28 万、小程序 3000',
+    '站是我们自己做的，正在卖货',
+    '模板站第二年还想改，就改不动了',
+    '七到十二个工作日上线',
+    'youxinshop.com'
+  ];
+  for (let i = 0; i < 6; i++) {
+    tl.fromTo('#s' + (i + 1), { opacity: 0, y: 34, filter: 'blur(10px)' },
+      { opacity: 1, y: 0, filter: 'blur(0px)', duration: .26, ease: 'power4.out' }, S[i]);
+    tl.fromTo('#s' + (i + 1) + ' .kicker',
+      { opacity: 0 }, { opacity: 1, duration: .2 }, S[i] + .12);
+    tl.to('#s' + (i + 1), { opacity: 0, duration: .12, ease: 'power2.in' }, S[i] + 4.85);
+  }
+  tl.fromTo('#shot1', { y: 0 }, { y: -1010, duration: 4.2, ease: 'none' }, 10.7);
+  window.__timelines['main'] = tl;
+  tl.seek(0);
+
+  const st = document.getElementById('sub-t');
+  function tick(t) {
+    const i = Math.min(5, Math.max(0, Math.floor(t / 5)));
+    st.textContent = subs[i];
+  }
+  gsap.ticker.add(() => { tick(tl.time()); });
+  st.textContent = subs[0];
+</script>
+</body>
+</html>
