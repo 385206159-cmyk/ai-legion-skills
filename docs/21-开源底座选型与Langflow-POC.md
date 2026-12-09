@@ -390,6 +390,29 @@
   `GIT_SSH_COMMAND="\"C:\Windows\System32\OpenSSH\ssh.exe\" -i \"F:\项目\codeup-link\id_rsa\" -o UserKnownHostsFile=\"<USERPROFILE>\.ssh\known_hosts\" -o StrictHostKeyChecking=accept-new -o IdentitiesOnly=yes"`
 - 验证：`git ls-remote codeup main` 远端 HEAD = 本地 HEAD（3954cf5）。GitHub origin 按约定不主动推。
 
+### 8.13 最小流程端到端对话验证（2026-12-09，已跑通）
+
+**结论**：Langflow 画布内最小流程（Chat Input → Agent → Chat Output，模板 Simple Agent，flow id `bc612ade-c471-4253-80e3-e735280c43cf`）经后端 run 接口端到端对话验证通过；两次复跑均 HTTP 200，回包正确。
+- 首跑 1.95s，回包 `1+1=2`；复跑 2.54s，回包 `1+1等于2。`；usage input 1471 / output 8 tokens。
+- 直连对照（排除底座问题）：裸 httpx 打智谱 v4 `/chat/completions` 200；`langchain_openai.ChatOpenAI(base_url=v4, model=glm-4-flash).invoke(...)` 0.95s 回包正常。底层模型链路无问题。
+
+**卡点 1：provider_ssrf 安全闸（服务端凭据禁发自定义端点）**
+- 现象：run 500，`Refusing to send a server-provisioned API credential to the non-default endpoint 'open.bigmodel.cn' ... Set an explicit API key to use a custom endpoint.`
+- 根因：`.env` 里曾写 `OPENAI_COMPATIBLE_API_KEY`，启动时被注入进程 `os.environ`；组件解析出的 key 值命中环境变量判定（`is_env_sourced_credential` 按值比对 `os.environ.values()`），被判为"环境来源凭据"，按 1.14 安全策略只允许发往 provider 默认端点。
+- 解法：① `.env` 移除注入环境的端点/key（凭据只保留在后端库变量表，不再进进程环境）；② `.env` 加白名单 `LANGFLOW_PROVIDER_CREDENTIAL_ALLOWED_HOSTS=open.bigmodel.cn` 双保险；③ 重启 Langflow 进程（仅重启自起的后台服务，不重启 Windows、不影响现役 8898/8911/8920）。
+
+**卡点 2：OpenAI Compatible 扩展强制补 `/v1` 后缀，与智谱 `/v4` 路径冲突**
+- 现象：安全闸过后 run 500，`Error code: 404 ... path: '/v4/v1/chat/completions'`。
+- 根因：独立扩展包 `lfx_openai_compatible` 的 `extension.json` 给 Base URL 声明了 `"base_url_suffix": "/v1"`；实例化时（`lfx/base/models/unified_models/instantiation.py` 88–93）若 base_url 不以 `/v1` 结尾，就自动追加 `/v1`。该扩展假定 base 是"不含版本段的根"，专为 OpenRouter/Together/Groq/vLLM 这类端点设计。
+- 对照实测：base=`.../api/paas/v4` → 路径 `/v4/v1/chat/completions`；base=`.../api/paas` → 路径 `/v1/chat/completions`；裸 httpx 直连 v4 `/chat/completions` 200，而 `/v1/chat/completions` 404（智谱无 `/v1` 别名）。
+- 绕行方案（已采用）：不用 OpenAI Compatible provider，改用内置 **OpenAI** provider。其凭据变量为 `OPENAI_API_KEY` / `OPENAI_BASE_URL`，实例化分支（instantiation.py 439–446）只取库变量设 `base_url`，**不做后缀追加**。后端落库这两条变量后，把 flow 节点 model 改为 `provider=OpenAI, name=glm-4-flash`，端到端即通。
+
+**复跑脚本（E:\langflow）**：`add_openai_vars.py`（落库 OPENAI_BASE_URL/OPENAI_API_KEY）、`update_flow_and_run.py`（改节点 provider 并跑流程）、`run_flow.py`（x-api-key 复跑）、`test_chatopenai.py`（ChatOpenAI 直连对照）、`test_zhipu_paths.py`（v4 与 /v1 路径对照）、`probe_baseurl.py`（base_url 拼接二分）。
+
+**遗留**
+- 模型下拉可见项（5 个）与后端 `/api/v1/models` 发现的 19 个不一致，疑似 Agent 选择器只列 decision 模型或前端分组/分页截断，原因未定位；可手填模型名绕过。
+- 单节点直连基线已测；单节点 → 多节点串行 → 多 Agent 接力的分层累积延迟尚未测。
+
 ## 九、建议的下一步（按顺序）
 
 1. **本机试点 Dify（首选成熟成品）**：docker compose 起社区版 → 配 OpenAI 兼容端点（线上模型）→ 建几个岗位应用/Agent → 跑一条综合任务（分派 + 知识库检索 + 产物回传）→ 对照第四节映射表列功能缺口；重点看群聊/接力形态与现有军团的差距。
