@@ -25,3 +25,8 @@
 
 ## 排除项
 - CodeBuddy 付费官方 API（`CODEBUDDY_OFFICIAL_API_KEY` / claude-opus-4.6）按要求不接入、不调用。
+
+## 本机 git 推送坑（codeup）
+- 现象：`git push codeup` 报 `Host key verification failed`，但命令行 `ssh -T git@codeup.aliyun.com` 正常。
+- 根因：shell `HOME` 为空，Git 派生 SSH 按乱码路径推断 `~/.ssh`，读不到私钥与 known_hosts。
+- 解法：推送时显式 `GIT_SSH_COMMAND`（ssh 全路径 + `-i` 私钥 + `-o UserKnownHostsFile=` + `accept-new` + `IdentitiesOnly=yes`）。详见选型文档 8.12 节。

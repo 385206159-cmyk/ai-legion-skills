@@ -383,6 +383,13 @@
 
 **复跑脚本**（E:\langflow）：`auth_probe.py`（provider/变量探测）、`list_vars.py`（变量回读）、`add_zhipu.py`（落库）、`list_models.py`（模型清单）、`validate_zhipu.py`（带 key 校验）。
 
+**git 推送本机环境坑（已解）**
+- 现象：`git push codeup` 报 `Host key verification failed`；命令行 `ssh -T git@codeup.aliyun.com` 却能 `Welcome to Codeup, 李宜晋!`。
+- 根因：当前 shell `HOME` 环境变量为空，Git 派生的 SSH 按乱码路径推断 `~/.ssh`，读不到 config 里的 IdentityFile，也校验不了 known_hosts；System32 OpenSSH 手动走 USERPROFILE 定位所以正常。
+- 解法：推送前用显式 `GIT_SSH_COMMAND` 指定 ssh 全路径、私钥与 known_hosts：
+  `GIT_SSH_COMMAND="\"C:\Windows\System32\OpenSSH\ssh.exe\" -i \"F:\项目\codeup-link\id_rsa\" -o UserKnownHostsFile=\"<USERPROFILE>\.ssh\known_hosts\" -o StrictHostKeyChecking=accept-new -o IdentitiesOnly=yes"`
+- 验证：`git ls-remote codeup main` 远端 HEAD = 本地 HEAD（3954cf5）。GitHub origin 按约定不主动推。
+
 ## 九、建议的下一步（按顺序）
 
 1. **本机试点 Dify（首选成熟成品）**：docker compose 起社区版 → 配 OpenAI 兼容端点（线上模型）→ 建几个岗位应用/Agent → 跑一条综合任务（分派 + 知识库检索 + 产物回传）→ 对照第四节映射表列功能缺口；重点看群聊/接力形态与现有军团的差距。
