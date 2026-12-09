@@ -68,7 +68,27 @@ description: 用 HyperFrames 官方 CLI 把一条参考视频拆成结构化数�
     '...\structure.json' '...\<项目名>' --segments segs.json
 ```
 
-`segs.json` 就是字符串数组：`["钩子","清单","实操一","实操二","对比","收割"]`。段名按内容改（实测那条对标片 206s 处是四格风格对比，默认名"踩坑"不准，改成"对比"才对）。
+`segs.json` 就是字符串数组：`["开场","讲结构","讲代码","装工具","四种风格","改画幅"]`。段名按内容定（默认名按位置起的，基本都要改）。
+
+### 段名怎么来：先跑 OCR 候选，别硬接 LLM
+
+```powershell
+& 'F:\AI漫剧生产线\工具\py311\python.exe' 'F:\cc\products\_dsh_home\tools\segment_label.py' `
+    '...\structure.json' '<原片.mp4>' '...\label_candidates.json' '...\segments.json'
+```
+
+每段均匀抽 5 帧，用 `rapidocr_onnxruntime`（本机已装）读屏上文字，输出 `candidates`（带 hits/面积/是否字幕）。
+然后从候选里挑一个词写进 `segs.json`，再 `--segments` 重跑。
+
+为什么走 OCR 不走模型：调研过 Chapter-Llama（CVPR'25，要微调 Llama + captioner）、ARC-Chapter、dsh-video-localmodel/minuta（要 ollama + qwen3-vl 约 4G）、TextTiling（要 nltk + ASR 文本）、Loups（模板匹配 + OCR）。
+结论：这类教程视频的**章节名本来就写在屏幕上**，OCR 一步到位，不需要模型、也不需要 ASR（抖音音视频分流，常常拿不到音轨）。一次 6 段约 40 秒。
+
+OCR 命名四条清洗规则（不加会读出一堆源码）：
+
+1. 过滤我们自己的角标/段落卡文本（`S\d+ x-x`、`x-x·N镜`、右上角两位数字开头的卡）。
+2. 含 `<>={}[]|\`` 的判为代码行，丢弃；长度 >16 字判为长句/口播，丢弃。
+3. 底部 `sy>0.80` 且字高 <7.5% 画高 → 标 `sub`（字幕），不进最终标题。
+4. 同一行水平相邻的大字要合并（竖排/断行的"应用|场景"），否则标题被切碎。
 
 生成后先跑 `hyperframes check .`，0 error 再渲。
 
