@@ -59,7 +59,16 @@ description: 用 HyperFrames 官方 CLI 把一条参考视频拆成结构化数�
     'F:\cc\products\_dsh_home\out\ref\<名>\structure.json' 'F:\cc\products\_dsh_home\hf\<项目名>'
 ```
 
-一次生成：a-roll 铺原片、每个镜头起头一个时间码角标（`S01 0.00-2.23`，`data-layout-allow-overlap` 防误报）、每 30 秒一个段落卡占位、字体已内置到 `assets/fonts/HFSC.ttf`、根节点带 `data-no-timeline`（省掉 45 秒轮询）。
+一次生成：a-roll 铺原片、碎切合并（<0.5s 并入前镜）、**六段骨架**（边界吸附到真实镜头起点、段长 ≥15s）、每镜起头一个角标（`S01 0.00-2.23`，带 `data-layout-allow-overlap`）、每段起点一张段落卡（黑底红条黄字，写 段号/段名/起止秒/镜头数）、字体内置 `assets/fonts/HFSC.ttf`、根节点 `data-no-timeline`（省掉 45 秒轮询）。
+
+改段名不用碰 HTML，改 `segments.json` 的 `names` 再重跑：
+
+```powershell
+& 'F:\AI漫剧生产线\工具\py311\python.exe' 'F:\cc\products\_dsh_home\tools\ref_to_project.py' `
+    '...\structure.json' '...\<项目名>' --segments segs.json
+```
+
+`segs.json` 就是字符串数组：`["钩子","清单","实操一","实操二","对比","收割"]`。段名按内容改（实测那条对标片 206s 处是四格风格对比，默认名"踩坑"不准，改成"对比"才对）。
 
 生成后先跑 `hyperframes check .`，0 error 再渲。
 
