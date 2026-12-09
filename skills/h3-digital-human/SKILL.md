@@ -127,6 +127,10 @@ $tv = 'F:\cc\vp\models\tts_venv\Scripts\python.exe'
 - RealESRGAN 直接出 → 皮肤塑料感，必须混回原细节。
 - 显存只剩 84MB 时硬跑 → 模型全量换页，35 分钟一条。
 - `ffmpeg -vsync` 在新版已废，用 `-fps_mode passthrough`。
+- **超分必须用 ComfyUI 的 `.venv\python.exe`**：`F:\AI漫剧生产线\工具\py311\python.exe` 没有 CUDA torch，
+  脚本会静默 `device cpu` 跑 73 秒/帧（124 帧 = 2.5 小时），看起来"在跑"其实是纯 CPU。跑前先看输出的 `device` 行。
+- **显存不够时挪 A 机**（`a-machine-compute`，RTX 3060 12G / 192.168.3.100）：A 机只有 LongCat-Avatar 一条线，
+  **没有 H3 权重**，所以「H3 生成」这一步挪不过去；能挪的只有超分这类小显存任务（其实本机 16G 单独跑超分只占约 2G，没必要挪）。
 
 ## 与别家路线的差别（别再往回走）
 - **闪剪**：真人视频 + 改嘴，需 30～120 秒训练视频，1～6 小时克隆。不做照片驱动。
