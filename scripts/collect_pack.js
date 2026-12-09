@@ -104,17 +104,32 @@ function heat(t) {
             if (link.startsWith('//')) link = 'https:' + link;
             const rest = t.slice(1).filter(s => !FIX.test(s) && !s.includes('分享'));
             let region = '', created = '';
+            const isTime = s => /^(刚刚|\d+分钟前|\d+小时前|今天|昨天|\d+天前|\d+周前|\d+月前|\d+年前|\d{2}-\d{2}|\d{4}-\d{2}-\d{2})/.test((s || '').trim());
             const idx = rest.findIndex(s => /·/.test(s) && /(前|刚刚|昨天|今天|\d{2}-\d{2})/.test(s));
             let bodyLines = rest;
             if (idx >= 0) {
-              const tm = rest[idx];
-              const m = tm.match(/^(.*?)·(.+)$/);
-              created = (m && m[1] || '').trim();
-              region = (m && m[2] || '').trim();
-              bodyLines = rest.slice(0, idx);
+              // 抖音两处格式都有：「时间·地区」与「地区·时间」，按 isTime 判谁是谁
+              const parts = rest[idx].split('·').map(s => s.trim());
+              const a = parts[0] || '', b = parts.slice(1).join('·').trim();
+              if (isTime(a) && !isTime(b)) { created = a; region = b; }
+              else if (isTime(b) && !isTime(a)) { created = b; region = a; }
+              else { created = a; region = b; }
+              bodyLines = rest.filter((_, i) => i !== idx);
+            } else {
+              // 兜底：时间常常是单独一行（无·），此前没识别，导致「3年前」混进正文
+              const ti = rest.findIndex(s => isTime(s) && /(前|刚刚|昨天|今天|\d{2}-\d{2})/.test(s));
+              if (ti >= 0) { created = rest[ti].trim(); bodyLines = rest.filter((_, i) => i !== ti); }
             }
             const text = bodyLines.join(' ').replace(/\s+/g, ' ').trim();
             if (!text || text.length < 2) return null;
+            // 时效过滤：只收最近 6 个月内的评论。"2年前/3年前/4年前"是老线索，捞上来早凉了（2026-12-09 实测发现）
+            if (/年前/.test(created)) return null;
+            const mo = created.match(/^(\d+)月前$/);
+            if (mo && parseInt(mo[1], 10) > 6) return null;
+            if (/^\d{4}-\d{2}-\d{2}/.test(created)) {
+              const d = new Date(created.replace(/-/g, '/'));
+              if (d.getTime() < Date.now() - 180 * 864e5) return null;
+            }
             const uid = (link.match(/\/user\/([A-Za-z0-9_\-]+)/) || [])[1] || nick;
             return { cid: v.id + '_' + uid + '_' + text.length, text, nickname: nick, user_id: uid, user_link: link, likes: 0, replies: 0, region, created };
           }).filter(Boolean);
