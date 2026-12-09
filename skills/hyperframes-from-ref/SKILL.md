@@ -52,7 +52,18 @@ description: 用 HyperFrames 官方 CLI 把一条参考视频拆成结构化数�
 打开 `structure.json` 和 `frames/*.jpg`，逐段记四件事：这段是什么（钩子/演示/字幕/对比/踩坑/收割）、画面怎么排、字多大、色温多少。
 切点秒数就是你 composition 里每个 clip 的 `data-start / data-duration`。
 
-## 三、出工程
+## 三、出工程（自动，推荐）
+
+```powershell
+& 'F:\AI漫剧生产线\工具\py311\python.exe' 'F:\cc\products\_dsh_home\tools\ref_to_project.py' `
+    'F:\cc\products\_dsh_home\out\ref\<名>\structure.json' 'F:\cc\products\_dsh_home\hf\<项目名>'
+```
+
+一次生成：a-roll 铺原片、每个镜头起头一个时间码角标（`S01 0.00-2.23`，`data-layout-allow-overlap` 防误报）、每 30 秒一个段落卡占位、字体已内置到 `assets/fonts/HFSC.ttf`、根节点带 `data-no-timeline`（省掉 45 秒轮询）。
+
+生成后先跑 `hyperframes check .`，0 error 再渲。
+
+### 手动路线（要自己控制版式时）
 
 ```powershell
 $env:HYPERFRAMES_BROWSER_PATH='C:\Program Files\Google\Chrome\Application\chrome.exe'
