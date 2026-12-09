@@ -13,6 +13,7 @@
 5. 带凭据校验免费模型：`validate_zhipu.py`。
 6. 免费档延迟探针：`test_zhipu_free.py`；全量网关探活：`probe_all.py`。
 7. 端到端最小流程：`add_openai_vars.py`（落库 `OPENAI_BASE_URL` / `OPENAI_API_KEY`）；`test_chatopenai.py`（ChatOpenAI 直连对照）；`test_zhipu_paths.py`（v4 与 `/v1` 路径对照）；`probe_baseurl.py`（base_url 拼接二分）；`list_flows.py`（列流程）。
+8. 分层延迟：`latency_tiers.py`（裸 HTTP / 单节点 / 双节点串行 / N 跳接力链，结果 `latency_tiers.json`）。
 
 ## 端到端验证结论（2026-12-09）
 最小流程 Simple Agent（Chat Input → Agent → Chat Output）后端 run 接口两次复跑均 HTTP 200，回包正确（1.95s / 2.54s）。直连对照：裸 httpx 打 v4 `/chat/completions` 200；ChatOpenAI(base_url=v4) invoke 0.95s 回包正常。
