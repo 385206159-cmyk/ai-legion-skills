@@ -66,10 +66,10 @@ cd 'F:\cc\products\_dsh_home\hf'
 ## 四、渲染与校验
 
 ```powershell
-& '<node>\node.exe' 'node_modules\hyperframes\bin\hyperframes.mjs' render . -o renders\out.mp4 -q draft -w 1
+& '<node>\node.exe' 'node_modules\hyperframes\bin\hyperframes.mjs' render . -o renders\out.mp4 -q draft -w 1 --fps <原片fps>
 ```
 
-`-w 1` 比 auto 稳（每个 worker 一个 Chrome，约 256MB）。
+`-w 1` 比 auto 稳（每个 worker 一个 Chrome，约 256MB）。`--fps` 必须写原片的（本机实测：原片 24fps，不写会按默认 30 渲，帧率对不上）。
 校验：ffprobe 看宽高/时长/fps 与原片一致；`measure look` 对比色温差。
 
 ## 已知坑
