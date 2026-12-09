@@ -37,6 +37,19 @@ def main():
     pack = (sys.argv[1].strip() if len(sys.argv) > 1 and sys.argv[1].strip() else ROTATION[today.weekday()])
     stamp = today.strftime("%Y%m%d")
 
+    # 0) 包必须先过 JSON 体检：坏包会让采集器静默回退到模板词（2026-12-09 踩过）
+    PQ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "industry_packs", pack + ".json")
+    if not os.path.exists(PQ):
+        print("STOP=PACK_MISSING %s" % PQ)
+        return 2
+    try:
+        pk = json.load(open(PQ, encoding="utf-8"))
+        if not pk.get("keywords"):
+            raise ValueError("keywords 为空")
+    except Exception as e:
+        print("STOP=PACK_BROKEN %s %s" % (pack, str(e)[:120]))
+        return 2
+
     # 1) 探活
     try:
         req("/api/huoke/health")
