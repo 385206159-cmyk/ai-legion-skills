@@ -99,9 +99,11 @@ def label_segment(mp4, start, end, tmpdir, W, H):
             if rec:
                 rec['hits'] += 1
                 rec['area'] = max(rec['area'], round(it['area']))
+                rec['h_ratio'] = max(rec['h_ratio'], round(it['h_ratio'], 3))
                 rec['sub'] = rec['sub'] and it['sub']
             else:
                 cand[key] = {'text': key, 'hits': 1, 'area': round(it['area']),
+                             'h_ratio': round(it['h_ratio'], 3),
                              'at': round(t, 2), 'sub': it['sub'],
                              'sy': round(it['sy'], 3)}
     out = sorted(cand.values(), key=lambda d: (d['hits'], d['area']), reverse=True)
