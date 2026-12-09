@@ -42,8 +42,13 @@ def _leads_by_biz(biz, tier, lim):
         sql += " ORDER BY id DESC LIMIT ?"
         args.append(lim)
         rows = [dict(r) for r in c.execute(sql, args).fetchall()]
-        tot = c.execute("SELECT COUNT(*) FROM c_leads WHERE biz_line=?", (biz,)).fetchone()[0]
-        return {"ok": True, "rows": rows, "total": tot, "biz": biz}
+        tq = "SELECT COUNT(*) FROM c_leads WHERE biz_line=?"
+        ta = [biz]
+        if tier:
+            tq += " AND tier=?"
+            ta.append(tier)
+        tot = c.execute(tq, ta).fetchone()[0]
+        return {"ok": True, "rows": rows, "total": tot, "biz": biz, "tier": tier}
     finally:
         c.close()
 
