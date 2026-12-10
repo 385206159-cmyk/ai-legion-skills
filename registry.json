@@ -24,6 +24,33 @@
       "always_core": true
     },
     {
+      "name": "a-machine-compute",
+      "path": "skills/a-machine-compute",
+      "entry": "SKILL.md",
+      "read_when": "要用 A 机（DESKTOP-N58VTC3 / 192.168.3.100 的 RTX 3060 第二台 ComfyUI）出片、远程投命令、拉起或重启它的 ComfyUI、铺模型、提交 LongCat 数字人工作流",
+      "keywords": [
+        "A机",
+        "A 机",
+        "192.168.3.100",
+        "DESKTOP-N58VTC3",
+        "第二台机器",
+        "第二算力",
+        "_acmd",
+        "cmd_",
+        "远程投递",
+        "ComfyUI 8188",
+        "LongCat",
+        "LongCat-Avatar",
+        "数字人",
+        "wav2vec2",
+        "fp8_e4m3fn",
+        "block swap",
+        "双机出片",
+        "算力接入"
+      ],
+      "always_core": false
+    },
+    {
       "name": "brand-film-motion",
       "path": "skills/brand-film-motion",
       "entry": "SKILL.md",

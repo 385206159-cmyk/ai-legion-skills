@@ -1,0 +1,100 @@
+{
+  "name": "ComfyUI 工作流怎么拿：四类渠道与三个坑（63 秒配音版）",
+  "slug": "yxnr-comfyui-channels-63s",
+  "duration": 63.14,
+  "brand": { "name": "佑心宁容", "site": "youxindev.cn" },
+  "scenes": [
+    {
+      "type": "hook",
+      "start": 0,
+      "duration": 7.11,
+      "kicker": "ComfyUI · 本地部署",
+      "title": "工作流\n别急着买",
+      "sub": "官方就有 · 四类渠道 · 三个坑",
+      "subtitle": "官方就有，别急着买"
+    },
+    {
+      "type": "chapter",
+      "start": 7.105,
+      "duration": 5.36,
+      "title": "去哪拿",
+      "items": [
+        { "no": "一", "title": "软件内置", "note": "零下载", "tone": "green" },
+        { "no": "二", "title": "国内平台", "note": "访问稳", "tone": "green" },
+        { "no": "三", "title": "海外社区", "note": "最全要核许可", "tone": "gold" },
+        { "no": "四", "title": "短视频社群", "note": "只当线索", "tone": "gold" }
+      ]
+    },
+    {
+      "type": "bullets",
+      "start": 12.467,
+      "duration": 10.81,
+      "kicker": "官方渠道",
+      "title": "先把内置的吃透",
+      "items": [
+        { "title": "模板面板", "note": "快速开始 / 节点基础 / 热门，按视频·图像·音频·3D 分类" },
+        { "title": "ComfyUI_examples", "note": "官方示例仓库，图自带元数据，拖进画布就还原整套工作流" },
+        { "title": "为什么先它", "note": "版本与插件对得上，不会一导入就一片红" }
+      ],
+      "subtitle": "模板面板 + 官方示例仓库"
+    },
+    {
+      "type": "chapter",
+      "start": 23.276,
+      "duration": 7.88,
+      "kicker": "坑一 · 新手九成卡这",
+      "title": "模型路径\n对不上",
+      "items": [
+        { "no": "1", "title": "UNETLoader 找不到主模型", "note": "diffusion_models 还是 checkpoints？", "tone": "red" },
+        { "no": "2", "title": "CLIPLoader 找不到编码器", "note": "文件名要一字不差", "tone": "red" },
+        { "no": "3", "title": "VAELoader 找不到 VAE", "note": "列表能刷出来才算放对", "tone": "red" }
+      ]
+    },
+    {
+      "type": "chapter",
+      "start": 31.151,
+      "duration": 10.48,
+      "kicker": "坑二 · 静默错位",
+      "title": "端口\n被别人占着",
+      "items": [
+        { "no": "1", "title": "8190 常被旧实例占住", "note": "新服务根本没接活", "tone": "red" },
+        { "no": "2", "title": "history 空不代表没跑", "note": "任务进了别的实例", "tone": "red" },
+        { "no": "3", "title": "只认输出目录时间戳", "note": "文件没更新，就是没跑到你这条", "tone": "green" }
+      ]
+    },
+    {
+      "type": "chapter",
+      "start": 41.628,
+      "duration": 9.49,
+      "kicker": "坑三 · 最贵的一个",
+      "title": "CUDA 掉了\n悄悄回 CPU",
+      "items": [
+        { "no": "1", "title": "初始化失败不报错", "note": "日志一行，滚上去就看不见", "tone": "red" },
+        { "no": "2", "title": "慢十倍，画质不变", "note": "所以你只会怀疑显卡", "tone": "red" },
+        { "no": "3", "title": "先看是不是真在 GPU 上", "note": "nvidia-smi 有没有占用", "tone": "green" }
+      ]
+    },
+    {
+      "type": "chapter",
+      "start": 51.121,
+      "duration": 6.52,
+      "title": "存之前，过三条",
+      "items": [
+        { "no": "一", "title": "近三个月更新过", "note": "旧版节点缺失、加速失效", "tone": "green" },
+        { "no": "二", "title": "自己跑通过一次", "note": "没跑通的不算你的", "tone": "green" },
+        { "no": "三", "title": "内嵌模型许可看清", "note": "工作流免费≠能商用", "tone": "gold" }
+      ]
+    },
+    {
+      "type": "end",
+      "start": 57.642,
+      "duration": 5.5,
+      "kicker": "本地部署 · 一条一条跑通",
+      "title": "收藏夹不等于产能",
+      "cta": "跑通一条，再存第二条。",
+      "brand": "佑心宁容",
+      "site": "youxindev.cn",
+      "subtitle": "跑通一条，再存第二条"
+    }
+  ]
+}

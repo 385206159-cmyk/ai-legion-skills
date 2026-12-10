@@ -74,10 +74,13 @@ def scene_shell(scene: dict[str, Any], index: int, total: int, body: str) -> str
     caption = scene.get("caption", "")
     kind = str(scene.get("type", "bullets"))
     caption_html = f'<div class="caption anim">{esc(caption)}</div>' if caption else ""
+    subtitle = scene.get("subtitle", "")
+    subtitle_html = f'<div class="subtitle anim">{esc(subtitle)}</div>' if subtitle else ""
     return f'''  <div class="scene clip" id="scene-{index}" data-kind="{esc(kind)}" data-start="{fmt(start)}" data-duration="{fmt(duration)}" data-track-index="0">
     <div class="scene-bg"></div>
     <div class="scene-body">{body}</div>
     {caption_html}
+    {subtitle_html}
     <div class="scene-index">{index:02d} / {total:02d}</div>
   </div>'''
 
@@ -389,6 +392,8 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .scene-title.over-image { text-shadow: 0 2px 20px rgba(0,0,0,.65); }
 .sub { margin-top: 20px; font-size: 30px; line-height: 1.5; color: var(--muted); }
 .caption { position: absolute; z-index: 30; left: 120px; right: 120px; bottom: 300px; padding: 14px 18px 14px 24px; border-left: 3px solid var(--gold); background: linear-gradient(90deg, rgba(7,8,10,.82), rgba(7,8,10,.25)); font-size: 32px; line-height: 1.45; color: var(--ink); }
+.subtitle { position: absolute; z-index: 31; left: 0; right: 0; bottom: 150px; margin: 0 auto; width: fit-content; max-width: 880px; padding: 12px 26px; border-radius: 12px; background: rgba(0,0,0,.66); font-size: 40px; line-height: 1.34; font-weight: 700; letter-spacing: .01em; color: #fff; text-align: center; }
+.scene[data-kind="chapter"] .subtitle { display: none; }
 
 .hook { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-start; padding-top: 30px; }
 .hook-title { font-size: 92px; line-height: 1.14; font-weight: 900; letter-spacing: -.045em; color: var(--ink); }

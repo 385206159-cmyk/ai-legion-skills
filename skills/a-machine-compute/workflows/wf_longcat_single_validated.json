@@ -1,0 +1,247 @@
+{
+ "1": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "tearoom_gaze_bust.png"
+  }
+ },
+ "2": {
+  "class_type": "ImageResizeKJv2",
+  "inputs": {
+   "image": [
+    "1",
+    0
+   ],
+   "width": 240,
+   "height": 416,
+   "upscale_method": "lanczos",
+   "keep_proportion": "crop",
+   "pad_color": "0, 0, 0",
+   "crop_position": "center",
+   "divisible_by": 16,
+   "device": "cpu"
+  }
+ },
+ "3": {
+  "class_type": "WanVideoVAELoader",
+  "inputs": {
+   "model_name": "Wan2_1_VAE_bf16.safetensors",
+   "precision": "bf16",
+   "use_cpu_cache": false,
+   "verbose": false
+  }
+ },
+ "4": {
+  "class_type": "WanVideoEncode",
+  "inputs": {
+   "vae": [
+    "3",
+    0
+   ],
+   "image": [
+    "2",
+    0
+   ],
+   "enable_vae_tiling": false,
+   "tile_x": 272,
+   "tile_y": 272,
+   "tile_stride_x": 144,
+   "tile_stride_y": 128
+  }
+ },
+ "5": {
+  "class_type": "WanVideoTextEncodeCached",
+  "inputs": {
+   "model_name": "umt5-xxl-enc-fp8_e4m3fn.safetensors",
+   "precision": "bf16",
+   "positive_prompt": "A young Chinese man sits facing the camera in a softly lit tea room, speaking calmly to the lens. Locked-off static camera, no zoom, no push-in, no dolly. Only lips, jaw and eyes move; head completely still. Photorealistic, 85mm portrait lens, natural window light, shallow depth of field.",
+   "negative_prompt": "static, blurred, subtitles, worst quality, low quality, JPEG artifacts, deformed face, disfigured, extra fingers, distorted mouth, flicker, overexposed, bright tones, camera movement, zoom, dolly, head shake, nodding",
+   "quantization": "fp8_e4m3fn",
+   "use_disk_cache": true,
+   "device": "gpu"
+  }
+ },
+ "6": {
+  "class_type": "WanVideoBlockSwap",
+  "inputs": {
+   "blocks_to_swap": 25,
+   "offload_img_emb": false,
+   "offload_txt_emb": false,
+   "use_non_blocking": false,
+   "prefetch_blocks": 1,
+   "block_swap_debug": false
+  }
+ },
+ "7": {
+  "class_type": "WanVideoLoraSelect",
+  "inputs": {
+   "lora": "LongCat\\LongCat_distill_lora_rank128_bf16.safetensors",
+   "strength": 0.9,
+   "low_mem_load": false,
+   "merge_loras": false
+  }
+ },
+ "8": {
+  "class_type": "WanVideoModelLoader",
+  "inputs": {
+   "model": "LongCat-Avatar-single_fp8_e4m3fn_scaled_mixed_KJ.safetensors",
+   "base_precision": "bf16",
+   "quantization": "fp8_e4m3fn_scaled",
+   "load_device": "offload_device",
+   "attention_mode": "sdpa",
+   "block_swap_args": [
+    "6",
+    0
+   ],
+   "lora": [
+    "7",
+    0
+   ],
+   "rms_norm_function": "default"
+  }
+ },
+ "9": {
+  "class_type": "Wav2VecModelLoader",
+  "inputs": {
+   "model": "wav2vec2-chinese-base_fp16.safetensors",
+   "base_precision": "fp16",
+   "load_device": "main_device"
+  }
+ },
+ "10": {
+  "class_type": "LoadAudio",
+  "inputs": {
+   "audio": "healer_19s.wav"
+  }
+ },
+ "11": {
+  "class_type": "TrimAudioDuration",
+  "inputs": {
+   "audio": [
+    "10",
+    0
+   ],
+   "start_index": 0.0,
+   "duration": 4.0
+  }
+ },
+ "12": {
+  "class_type": "MultiTalkWav2VecEmbeds",
+  "inputs": {
+   "wav2vec_model": [
+    "9",
+    0
+   ],
+   "audio_1": [
+    "11",
+    0
+   ],
+   "normalize_loudness": true,
+   "num_frames": 1000,
+   "fps": 32.0,
+   "audio_scale": 1.0,
+   "audio_cfg_scale": 2.0,
+   "multi_audio_type": "para",
+   "add_noise_floor": true,
+   "smooth_transients": true
+  }
+ },
+ "13": {
+  "class_type": "WanVideoLongCatAvatarExtendEmbeds",
+  "inputs": {
+   "prev_latents": [
+    "4",
+    0
+   ],
+   "audio_embeds": [
+    "12",
+    0
+   ],
+   "num_frames": 49,
+   "overlap": 1,
+   "frames_processed": 0,
+   "if_not_enough_audio": "pad_with_start",
+   "ref_frame_index": 10,
+   "ref_mask_frame_range": 3,
+   "ref_latent": [
+    "4",
+    0
+   ]
+  }
+ },
+ "14": {
+  "class_type": "WanVideoSchedulerv2",
+  "inputs": {
+   "scheduler": "longcat_distill_euler",
+   "steps": 12,
+   "shift": 12.0,
+   "start_step": 0,
+   "end_step": -1
+  }
+ },
+ "15": {
+  "class_type": "WanVideoSamplerv2",
+  "inputs": {
+   "model": [
+    "8",
+    0
+   ],
+   "image_embeds": [
+    "13",
+    0
+   ],
+   "cfg": 1.0,
+   "seed": 771206,
+   "force_offload": true,
+   "scheduler": [
+    "14",
+    0
+   ],
+   "text_embeds": [
+    "5",
+    0
+   ]
+  }
+ },
+ "16": {
+  "class_type": "WanVideoDecode",
+  "inputs": {
+   "vae": [
+    "3",
+    0
+   ],
+   "samples": [
+    "15",
+    0
+   ],
+   "enable_vae_tiling": false,
+   "tile_x": 272,
+   "tile_y": 272,
+   "tile_stride_x": 144,
+   "tile_stride_y": 128
+  }
+ },
+ "17": {
+  "class_type": "VHS_VideoCombine",
+  "inputs": {
+   "images": [
+    "16",
+    0
+   ],
+   "frame_rate": 16,
+   "loop_count": 0,
+   "filename_prefix": "LongCatA_v3",
+   "format": "video/h264-mp4",
+   "pix_fmt": "yuv420p",
+   "crf": 19,
+   "save_metadata": true,
+   "trim_to_audio": false,
+   "pingpong": false,
+   "save_output": true,
+   "audio": [
+    "11",
+    0
+   ]
+  }
+ }
+}

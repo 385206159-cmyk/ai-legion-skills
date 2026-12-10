@@ -76,7 +76,16 @@ description: 用 HyperFrames 把脚本 JSON 生成可复现的 9:16 HTML 动画�
 - `tone` 只上在注上：`green` 正向 / `gold` 中性提醒 / `red` 踩坑；正文永远白字，这是"只准一个强调色"的纪律
 - `items` 最多 4 条，多了必须拆两屏；每条 `note` 控制在 16 字内
 - 样板：`examples/章节卡_12s.json`（标题卡 + 4 条目录 + 3 条避坑，12 秒，已实测渲染）
-- 完整 85 秒清单型科普脚本：`examples/ComfyUI三个坑_85s.json`（hook + 目录 + 3 个坑 + 验收线 + end，配 `caption` 即口播稿）
+- 完整 85 秒清单型脚本：`examples/ComfyUI三个坑_85s.json`（hook + 目录 + 3 个坑 + 验收线 + end，配 `caption` 即口播稿）
+- **带配音的成片样板**：`examples/ComfyUI工作流怎么拿_63s.json`——`subtitle` 字段 + `voice_direct.py` 导出的 offsets 直接回写 `start/duration`，一套动作出 63 秒有声片
+
+### `subtitle`（底中字幕，任何幕可用）
+
+`caption` 是左侧"引文条"（信息卡语气），`subtitle` 是底中黑底白字幕（口播片语气）。二者互斥：要念给人听的用 `subtitle`。
+
+- 最大 880px 宽、40px 粗体，一屏 ≤ 14 字最稳，超了换行会压到画面下缘
+- 字幕写"要点"而不是逐字复述台词：念的和看的一样，观众会走神
+- `chapter` 幕自动隐藏字幕（标题卡自己就是信息），不要在 chapter 上再挂 `subtitle`
 
 **注意**：`chapter` 幕的页码用的是 `#7a7a7a`（纯黑底上对比度 4.6:1）。别把页码调暗回去——`check` 的 contrast 会直接报 `contrast_aa_failure`。
 
@@ -199,7 +208,7 @@ setup 49.0s · capture 30.6s
 - 当前单文件 9 场景会报 `nested_structure_needs_subcomposition` 和 `timeline_track_too_dense`，这是 Studio 可编辑性提示，不影响渲染；超过 12 场景再拆 `compositions/` 子合成。
 - 音频元素必须带 `id="main-audio"`；没有 id 时 HyperFrames 会静默丢弃音轨（已踩过）。
 - 第 0 帧就要有字：短视频封面取第一帧。首场 `start` 设 0（别留 lead 空档），且首场 `.anim` 不做渐入（构建脚本已对 `start<=0.02` 的场景直接 `set` 可见）。
-- 成片必须量响度：`ffmpeg -af loudnorm=...:print_format=json -f null -` 读 `input_i`，不达标就 `-c:v copy` 只重编音频到 -16 LUFS / TP -1.5；别直接发原始渲染（实测会低到 -22.9 LUFS，手机外放发虚）。
+- 成片必须量响度：`ffmpeg -af loudnorm=...:print_format=json -f null -` 读 `input_i`，不达标就 `-c:v copy` 只重编音频；别直接发原始渲染（实测会低到 -22.9 LUFS，手机外放发虚）。**目标值按投放平台定**：抖音/视频号走 **-14 LUFS / TP ≤ -1.5**（实测抖音归一在 -12~-12.2，给 -14 留余量，且不炸音）；纯站内播放/长视频库可 -16。
 
 ## 素材：本地 SDXL 出图（ComfyUI 起不来时的等价通道）
 

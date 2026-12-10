@@ -29,7 +29,19 @@ import json
 import subprocess
 from pathlib import Path
 
-EDGE = Path(r"C:\Users\李宜晋\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Scripts\edge-tts.exe")
+def _resolve_edge() -> Path:
+    """edge-tts 可执行文件：环境变量 → 常见 pip 安装位置。沙箱路径会随 bases 版本号失效，故不写死。"""
+    import os
+    cands = [os.environ.get("EDGE_TTS_EXE", ""),
+             r"E:\py311\Scripts\edge-tts.exe",
+             r"C:\Users\李宜晋\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Scripts\edge-tts.exe"]
+    for c in cands:
+        if c and Path(c).exists():
+            return Path(c)
+    raise RuntimeError("edge-tts.exe not found; set EDGE_TTS_EXE or pip install edge-tts")
+
+
+EDGE = _resolve_edge()
 FFMPEG = Path(r"C:\Tools\ffmpeg\bin\ffmpeg.exe")
 FFPROBE = Path(r"C:\Tools\ffmpeg\bin\ffprobe.exe")
 SR = "48000"
