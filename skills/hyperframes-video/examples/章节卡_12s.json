@@ -1,0 +1,40 @@
+{
+  "name": "章节卡样板：工作流从哪来",
+  "slug": "hf-chapter-demo",
+  "duration": 12,
+  "brand": { "name": "佑心宁容", "site": "youxindev.cn" },
+  "scenes": [
+    {
+      "type": "chapter",
+      "start": 0,
+      "duration": 4,
+      "kicker": "本地部署 · ComfyUI",
+      "title": "工作流\n别再买教程了",
+      "note": "4 类渠道 + 3 条避坑，一次讲清",
+      "tone": "green"
+    },
+    {
+      "type": "chapter",
+      "start": 4,
+      "duration": 5,
+      "title": "去哪拿工作流",
+      "items": [
+        { "no": "一", "title": "软件内置官方渠道", "note": "新手首选，零额外下载", "tone": "green" },
+        { "no": "二", "title": "国内中文平台", "note": "不用折腾网络，访问稳定", "tone": "green" },
+        { "no": "三", "title": "海外专业社区", "note": "前沿资源最全", "tone": "green" },
+        { "no": "四", "title": "短视频与社群", "note": "能问到人，但要挑人", "tone": "gold" }
+      ]
+    },
+    {
+      "type": "chapter",
+      "start": 9,
+      "duration": 3,
+      "title": "避坑三条",
+      "items": [
+        { "no": "一", "title": "只用近三个月更新的工作流", "note": "旧版本节点缺失、加速失效", "tone": "red" },
+        { "no": "二", "title": "稳定工作流 + 加速类 LoRA", "note": "不稳定就别谈产能", "tone": "red" },
+        { "no": "三", "title": "红色节点 = 缺插件", "note": "按弹窗装节点包即可", "tone": "red" }
+      ]
+    }
+  ]
+}

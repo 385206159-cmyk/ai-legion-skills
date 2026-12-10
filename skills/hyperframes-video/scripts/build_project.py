@@ -72,8 +72,9 @@ def scene_shell(scene: dict[str, Any], index: int, total: int, body: str) -> str
     start = num(scene.get("start"))
     duration = num(scene.get("duration"), 4.0)
     caption = scene.get("caption", "")
+    kind = str(scene.get("type", "bullets"))
     caption_html = f'<div class="caption anim">{esc(caption)}</div>' if caption else ""
-    return f'''  <div class="scene clip" id="scene-{index}" data-start="{fmt(start)}" data-duration="{fmt(duration)}" data-track-index="0">
+    return f'''  <div class="scene clip" id="scene-{index}" data-kind="{esc(kind)}" data-start="{fmt(start)}" data-duration="{fmt(duration)}" data-track-index="0">
     <div class="scene-bg"></div>
     <div class="scene-body">{body}</div>
     {caption_html}
@@ -250,6 +251,47 @@ def scene_quote(scene: dict[str, Any]) -> str:
     </div>'''
 
 
+def scene_chapter(scene: dict[str, Any]) -> str:
+    """章节卡 / 目录卡：黑底 + 白粗体大标题 + 一行彩色注 + 可选编号目录。
+
+    对标"本地部署工作流获取渠道"那类教程片的标题页：
+    一屏只讲一件事，标题用最大字，卖点/提醒用一句话压在最下面，颜色只上在注上。
+    """
+    kicker = scene.get("kicker", "")
+    title = scene.get("title", "")
+    sub = scene.get("sub", "")
+    note = scene.get("note", "")
+    tone = str(scene.get("tone", "green"))
+    items = scene.get("items", []) or []
+    kicker_html = f'<div class="chapter-kicker anim">{esc(kicker)}</div>' if kicker else ""
+    sub_html = f'<div class="chapter-sub anim">{esc(sub)}</div>' if sub else ""
+    note_html = f'<div class="chapter-note anim tone-{esc(tone)}">{esc(note)}</div>' if note else ""
+    rows = []
+    for i, item in enumerate(items, 1):
+        if isinstance(item, str):
+            item = {"title": item}
+        no = str(item.get("no", i))
+        name = item.get("title", item.get("name", ""))
+        tip = item.get("note", item.get("tip", ""))
+        item_tone = str(item.get("tone", tone))
+        tip_html = f'<div class="ci-note tone-{esc(item_tone)}">{esc(tip)}</div>' if tip else ""
+        rows.append(
+            f'''      <div class="chapter-item anim">
+        <div class="ci-no">{esc(no)}</div>
+        <div class="ci-main"><div class="ci-name">{esc(name)}</div>{tip_html}</div>
+      </div>'''
+        )
+    items_html = f'<div class="chapter-items">\n{chr(10).join(rows)}\n    </div>' if rows else ""
+    return f'''<div class="chapter">
+      {kicker_html}
+      <h1 class="chapter-title anim">{text_html(title)}</h1>
+      <div class="chapter-rule anim"></div>
+      {sub_html}
+      {items_html}
+      {note_html}
+    </div>'''
+
+
 def scene_end(scene: dict[str, Any], brand: dict[str, Any]) -> str:
     name = scene.get("brand", brand.get("name", "佑心宁容"))
     site = scene.get("site", brand.get("site", "youxindev.cn"))
@@ -283,6 +325,8 @@ def build_scene(scene: dict[str, Any], index: int, total: int, project: Path, br
         body = scene_image(scene, project)
     elif kind == "quote":
         body = scene_quote(scene)
+    elif kind == "chapter":
+        body = scene_chapter(scene)
     elif kind == "end":
         body = scene_end(scene, brand)
     else:
@@ -424,6 +468,28 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .end-brand { margin-top: 56px; display: flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 700; }
 .end-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--gold); }
 .end-site { margin-left: 8px; font-size: 28px; font-weight: 400; color: var(--muted); }
+
+/* chapter：黑底标题卡 / 目录卡（对标教程片章节页，一屏只讲一件事） */
+.scene[data-kind="chapter"] { background: #000; }
+.scene[data-kind="chapter"] .scene-bg { display: none; }
+.scene[data-kind="chapter"] .scene-index { color: #7a7a7a; }
+/* 章节卡不叠字幕：口播走音轨，卡面只留标题/目录，避免条目被字幕压住 */
+.scene[data-kind="chapter"] .caption { display: none; }
+.chapter { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center; }
+.chapter-kicker { margin-bottom: 26px; font-size: 28px; letter-spacing: .22em; color: #8a8a8a; }
+.chapter-title { font-size: 104px; line-height: 1.08; font-weight: 900; letter-spacing: -.045em; color: #fff; text-wrap: balance; }
+.chapter-rule { width: 120px; height: 12px; margin-top: 34px; background: var(--red); }
+.chapter-sub { margin-top: 26px; font-size: 34px; line-height: 1.45; color: #b5b5b5; }
+.chapter-items { margin-top: 52px; display: flex; flex-direction: column; }
+.chapter-item { display: flex; gap: 28px; padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+.chapter-item:last-child { border-bottom: none; }
+.ci-no { flex: 0 0 62px; padding-top: 6px; font-size: 34px; font-weight: 900; color: var(--gold); }
+.ci-name { font-size: 46px; line-height: 1.22; font-weight: 800; color: #fff; }
+.ci-note { margin-top: 8px; font-size: 28px; line-height: 1.35; }
+.chapter-note { margin-top: 56px; font-size: 32px; line-height: 1.42; }
+.tone-green { color: var(--green); }
+.tone-gold { color: var(--gold); }
+.tone-red { color: var(--red); }
 '''
 
 JS = r'''

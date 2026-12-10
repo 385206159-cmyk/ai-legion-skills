@@ -56,9 +56,30 @@ description: 用 HyperFrames 把脚本 JSON 生成可复现的 9:16 HTML 动画�
 | `split` | 旧 vs 新、前 vs 后 | `left/right{kicker,value,title,lines}` |
 | `image` | 工厂/现场/截图全屏 | `image` `image_caption` |
 | `quote` | 一句判断/老板观点 | `quote` `by` |
+| `chapter` | 黑底标题卡 / 目录卡（教程片章节页） | `title` `kicker` `note` `tone` `items[{no,title,note,tone}]` |
 | `end` | 品牌+CTA | `title` `cta` `brand` `site` |
 
-## 工序
+## 章节卡 / 目录卡（`chapter`）
+
+教程类、清单类片子靠它分章：**黑底 + 白粗体大标题 + 红线 + 一行彩色注**，一屏只讲一件事。对标"本地部署工作流获取渠道"那类横屏教程的标题页，已移植成 9:16。
+
+```json
+{ "type": "chapter", "start": 4, "duration": 5, "kicker": "坑一 · 昨天刚踩",
+  "title": "模型路径\n对不上", "note": "拿到别人的工作流，先核对这三个加载器", "tone": "green",
+  "items": [
+    { "no": "1", "title": "UNETLoader 找不到主模型", "note": "子目录放错", "tone": "red" },
+    { "no": "2", "title": "CLIPLoader 找不到文本编码器", "note": "文件名一字不差", "tone": "red" }
+  ] }
+```
+
+- `title` 里用 `\n` 断行，8—10 字一行最稳（104px 字号，840px 内容宽）
+- `tone` 只上在注上：`green` 正向 / `gold` 中性提醒 / `red` 踩坑；正文永远白字，这是"只准一个强调色"的纪律
+- `items` 最多 4 条，多了必须拆两屏；每条 `note` 控制在 16 字内
+- 样板：`examples/章节卡_12s.json`（标题卡 + 4 条目录 + 3 条避坑，12 秒，已实测渲染）
+- 完整 85 秒清单型科普脚本：`examples/ComfyUI三个坑_85s.json`（hook + 目录 + 3 个坑 + 验收线 + end，配 `caption` 即口播稿）
+
+**注意**：`chapter` 幕的页码用的是 `#7a7a7a`（纯黑底上对比度 4.6:1）。别把页码调暗回去——`check` 的 contrast 会直接报 `contrast_aa_failure`。
+
 
 1. **写脚本 JSON。** 先定钩子、代价、证据、机制、反转、动作；不要先堆画面。
 2. **建项目。** 在技能目录执行：

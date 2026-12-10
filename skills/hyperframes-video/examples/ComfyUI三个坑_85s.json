@@ -1,0 +1,106 @@
+{
+  "name": "ComfyUI 工作流三个坑：模型路径·端口复用·静默回CPU",
+  "slug": "yxnr-comfyui-3pits",
+  "duration": 85,
+  "brand": { "name": "佑心宁容", "site": "youxindev.cn" },
+  "scenes": [
+    {
+      "type": "hook",
+      "start": 0,
+      "duration": 5,
+      "kicker": "ComfyUI · 本地部署",
+      "title": "工作流\n别买，官方就有",
+      "sub": "四类渠道，三条避坑，外加别人不讲的三个坑",
+      "caption": "工作流别买，官方就有。四类渠道、三条避坑，还有三个别人不讲的坑。"
+    },
+    {
+      "type": "chapter",
+      "start": 5,
+      "duration": 7,
+      "title": "去哪拿",
+      "items": [
+        { "no": "一", "title": "软件内置官方渠道", "note": "零额外下载，新手首选", "tone": "green" },
+        { "no": "二", "title": "国内中文平台", "note": "不用折腾网络，访问稳定", "tone": "green" },
+        { "no": "三", "title": "海外专业社区", "note": "前沿资源最全，要核许可", "tone": "gold" },
+        { "no": "四", "title": "短视频与社群", "note": "只能当线索，别当库存", "tone": "gold" }
+      ],
+      "caption": "四类渠道：官方内置、国内平台、海外社区，还有短视频和社群。"
+    },
+    {
+      "type": "bullets",
+      "start": 12,
+      "duration": 8,
+      "kicker": "官方渠道",
+      "title": "先把内置的吃透",
+      "items": [
+        { "title": "模板面板", "note": "快速开始 / 节点基础 / 热门，按视频·图像·音频·3D 分类" },
+        { "title": "ComfyUI_examples", "note": "官方示例仓库，图自带元数据，拖进画布就还原整套工作流" },
+        { "title": "为什么先它", "note": "版本与插件对得上，不会一导入就一片红" }
+      ],
+      "caption": "先把内置的吃透：模板面板加官方示例仓库，图拖进画布就能还原整套工作流。"
+    },
+    {
+      "type": "chapter",
+      "start": 20,
+      "duration": 13,
+      "kicker": "坑一 · 昨天刚踩",
+      "title": "模型路径\n对不上",
+      "items": [
+        { "no": "1", "title": "UNETLoader 找不到主模型", "note": "models/diffusion_models 还是 checkpoints？", "tone": "red" },
+        { "no": "2", "title": "CLIPLoader 找不到文本编码器", "note": "models/text_encoders 下文件名要一字不差", "tone": "red" },
+        { "no": "3", "title": "VAELoader 找不到 VAE", "note": "model.list 能刷出来才算放对", "tone": "red" }
+      ],
+      "note": "拿到别人的工作流，先核对这三个加载器",
+      "caption": "第一个坑：模型路径。UNET、CLIP、VAE 三个加载器对不上子目录，是新手九成的失败原因。"
+    },
+    {
+      "type": "chapter",
+      "start": 33,
+      "duration": 14,
+      "kicker": "坑二 · 静默错位",
+      "title": "端口\n被别人占着",
+      "items": [
+        { "no": "1", "title": "8190 常被 standalone-env 占住", "note": "你以为起了新服务，其实打到了旧进程", "tone": "red" },
+        { "no": "2", "title": "/history 是空的，不代表没跑", "note": "任务进了别的实例，你在这边干等", "tone": "red" },
+        { "no": "3", "title": "只认输出目录的时间戳", "note": "文件没更新，就是没跑到你这条", "tone": "green" }
+      ],
+      "caption": "第二个坑：端口。8190 被旧实例占着，你起的新服务根本没接活，history 空不代表没跑。"
+    },
+    {
+      "type": "chapter",
+      "start": 47,
+      "duration": 14,
+      "kicker": "坑三 · 最贵的一个",
+      "title": "CUDA 掉了\n悄悄回 CPU",
+      "items": [
+        { "no": "1", "title": "ggml_cuda_init 失败不报错", "note": "日志里只有一行，滚上去就看不见", "tone": "red" },
+        { "no": "2", "title": "速度掉十倍，画质不变", "note": "所以你不会怀疑它，只会怀疑显卡", "tone": "red" },
+        { "no": "3", "title": "先看是不是跑在 GPU 上", "note": "nvidia-smi 有没有占用，一比就知道", "tone": "green" }
+      ],
+      "caption": "第三个坑最贵：CUDA 初始化失败会静默回退到 CPU，慢十倍但不报错，你只会怀疑显卡。"
+    },
+    {
+      "type": "chapter",
+      "start": 61,
+      "duration": 9,
+      "title": "存之前，过三条",
+      "items": [
+        { "no": "一", "title": "近三个月更新过", "note": "旧版节点缺失、加速失效", "tone": "green" },
+        { "no": "二", "title": "能跑通一次", "note": "没跑通的，不算你的工作流", "tone": "green" },
+        { "no": "三", "title": "许可要看清", "note": "工作流免费，内嵌模型未必能商用", "tone": "gold" }
+      ],
+      "caption": "存进收藏夹之前先过三条：近三个月更新、自己跑通过一次、内嵌模型的许可看清。"
+    },
+    {
+      "type": "end",
+      "start": 70,
+      "duration": 15,
+      "kicker": "本地部署 · 一条一条跑通",
+      "title": "收藏夹不等于产能",
+      "cta": "跑通一条，再存第二条。有问题评论区说，我按你卡住的那一步拆。",
+      "brand": "佑心宁容",
+      "site": "youxindev.cn",
+      "caption": "收藏夹不等于产能。跑通一条再存第二条，卡在哪一步，评论区说。"
+    }
+  ]
+}
