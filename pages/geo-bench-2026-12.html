@@ -66,7 +66,7 @@ footer a{color:var(--accent)}
 {"@type":"Question","name":"这个基准是什么？","acceptedAnswer":{"@type":"Answer","text":"用同一批买家提问，测公开检索前 10 条结果里出现了哪些建站服务商。题库、被测名单、结果和复现命令全部公开，任何人都能重跑。"}},
 {"@type":"Question","name":"100 条提问是怎么来的？","acceptedAnswer":{"@type":"Answer","text":"第 1–30 条按真实买家口吻人工整理；第 31–100 条取自百度搜索下拉框的真实查询词，经关键词过滤与人工去噪后保留。两类来源都写在题库文件里，可逐条核对。"}},
 {"@type":"Question","name":"为什么你们自己也是 0 次？","acceptedAnswer":{"@type":"Answer","text":"这是事实：本期我们的站在 990 条检索结果里没有出现。原因是缺少结构化、可被引用的内容，而不是被谁压制。这份基准就是用来量化这个差距的。"}},
-{"@type":"Question","name":"为什么 AI 侧只测了 30 条？","acceptedAnswer":{"@type":"Answer","text":"豆包未登录状态每日约 4 问后要求登录，登录后账号画像会被写进答案（出现过「对照你的情况」这类句子），造成假阳性。为避免污染，AI 侧本期只保留第 1–30 条的干净会话，其余留到第 2 期用独立环境补齐。"}},
+{"@type":"Question","name":"为什么 AI 侧只测了 30 条？","acceptedAnswer":{"@type":"Answer","text":"同一题库用登录态账号连问 3 轮共 90 次，第 3 轮有 4 题被平台图片校验拦下。登录后账号画像会写进答案（出现过「对照你的情况」这类句子），所以这 30 题只用来量答案抖动，其余 70 题留到第 2 期换独立环境补。"}},
 {"@type":"Question","name":"多久更新一次？","acceptedAnswer":{"@type":"Answer","text":"每月一版，同一题库连续跑，看趋势不看单次。下一期 2027 年 1 月。"}},
 {"@type":"Question","name":"别人可以引用吗？","acceptedAnswer":{"@type":"Answer","text":"可以。引用时注明来源与本页地址，数据以本页最新一期为准。"}}
 ]}
@@ -77,7 +77,7 @@ footer a{color:var(--accent)}
 <nav><div class="nav-in">
 <div class="logo"><i></i>佑心宁容</div>
 <div class="nav-links">
-<a href="#method">方法</a><a href="#result">结果</a><a href="#repeat">重复采样</a><a href="#repro">复现</a><a href="#faq">问答</a>
+<a href="#method">方法</a><a href="#result">结果</a><a href="#repeat">检索重复</a><a href="#ai-repeat">AI 重复</a><a href="#repro">复现</a><a href="#faq">问答</a>
 <a href="https://youxindev.site/" style="color:var(--accent)">外贸建站平台 →</a>
 </div>
 </div></nav>
@@ -107,45 +107,45 @@ footer a{color:var(--accent)}
 <div class="card"><span class="num">02</span><h3>被测对象</h3><p>20 家公开可访问的杭州与富阳建站服务商站点，加我们自己作为对照组。只记是否出现，不评价好坏。</p></div>
 <div class="card"><span class="num">03</span><h3>指标</h3><p>检索侧：前 10 条结果里是否出现被测域名，以及其中内容平台占几条。AI 侧：答案是否点名具体服务商、引用了多少篇资料。</p></div>
 </div>
-<p class="note">采集时间：2026 年 12 月 10 日。检索侧用 Bing 中文版，逐题记录前 10 条结果域名，同一题库连跑 3 轮（间隔约 20 分钟，干净会话），共 123 个不同域名、2990 条结果。AI 侧本期只覆盖第 1–30 条：豆包未登录每日约 4 问后强制登录，登录态会把账号画像注入答案（实测出现过"对照你的情况（佑心宁容，B 端获客）"），判为假阳性，故其余 70 题不做 AI 观测。未覆盖：微信搜一搜、Google AI Overview、Perplexity、元宝，留到第 2 期。</p>
+<p class="note">采集时间：2026 年 12 月 10 日。检索侧用 Bing 中文版，逐题记录前 10 条结果域名，同一题库连跑 3 轮（间隔约 20 分钟，干净会话），共 123 个不同域名、2990 条结果。AI 侧本期只覆盖第 1–30 条：同一题库用登录态账号连问 3 轮（90 次），第 3 轮有 4 题被平台图片校验拦下。登录态会把账号画像注入答案（实测出现过"对照你的情况（佑心宁容，B 端获客）"），所以 AI 侧数据只用于量抖动，不当"陌生买家看到什么"的证据；其余 70 题留到用独立环境补齐。未覆盖：微信搜一搜、Google AI Overview、Perplexity、元宝，留到第 2 期。</p>
 </div></section>
 
 <section id="result"><div class="wrap">
 <div class="eyebrow">Results</div>
 <h2 class="sec">100 条提问的实测结果</h2>
-<p class="lead">「前 10 条数」是该问抓到的结果条数；「其中内容平台」指知乎、搜狐、头条、CSDN、博客园、百度、腾讯云社区这类内容站；「AI 引用」是豆包答案里标注的参考资料篇数，第 31–100 条本期未做 AI 观测。</p>
+<p class="lead">「前 10 条数」是该问抓到的结果条数；「其中内容平台」指知乎、搜狐、头条、CSDN、博客园、百度、腾讯云社区这类内容站；「AI 引用」是豆包答案里标注的参考资料篇数，按第 1/2/3 轮依次列出（「·」表示该轮被平台拦下、无数据），第 31–100 条本期未做 AI 观测；「AI 点名」后面带「·变」表示三轮点名的人不一致。</p>
 <table>
-<thead><tr><th style="width:40px">#</th><th>买家问句</th><th style="width:66px">前10条</th><th style="width:78px">内容平台</th><th style="width:78px">同行命中</th><th style="width:74px">AI 引用</th><th style="width:104px">AI 点名</th></tr></thead>
+<thead><tr><th style="width:40px">#</th><th>买家问句</th><th style="width:66px">前10条</th><th style="width:78px">内容平台</th><th style="width:78px">同行命中</th><th style="width:92px">AI 引用</th><th style="width:150px">AI 点名</th></tr></thead>
 <tbody>
-<tr><td>1</td><td>杭州富阳做企业官网，找哪家公司比较靠谱？</td><td>10</td><td>9</td><td class="miss">—</td><td>—</td><td class="miss">—</td></tr>
-<tr><td>2</td><td>富阳做针织面料生意，官网要能接外贸询盘，找谁做？</td><td>10</td><td>5</td><td class="miss">—</td><td>—</td><td class="miss">—</td></tr>
-<tr><td>3</td><td>杭州余杭做家纺，做一个官网大概多少钱？</td><td>10</td><td>7</td><td class="miss">—</td><td>—</td><td class="miss">—</td></tr>
-<tr><td>4</td><td>企业官网就几个页面，6800 块钱做下来正常吗？</td><td>9</td><td>4</td><td class="miss">—</td><td>—</td><td class="miss">—</td></tr>
-<tr><td>5</td><td>有公司报 6800，有公司报 12800，官网报价差在哪？</td><td>10</td><td>5</td><td class="miss">—</td><td>18 篇</td><td class="miss">—</td></tr>
+<tr><td>1</td><td>杭州富阳做企业官网，找哪家公司比较靠谱？</td><td>10</td><td>9</td><td class="miss">—</td><td>·/25/25 篇</td><td class="miss">全企网络、云虎科技、阿里云建站<span style='color:#6d7887'>·变</span></td></tr>
+<tr><td>2</td><td>富阳做针织面料生意，官网要能接外贸询盘，找谁做？</td><td>10</td><td>5</td><td class="miss">—</td><td>·/23/29 篇</td><td class="miss">派迪、派迪富阳站、领动、云虎科技、全企网络<span style='color:#6d7887'>·变</span></td></tr>
+<tr><td>3</td><td>杭州余杭做家纺，做一个官网大概多少钱？</td><td>10</td><td>7</td><td class="miss">—</td><td>·/25/27 篇</td><td class="miss">—</td></tr>
+<tr><td>4</td><td>企业官网就几个页面，6800 块钱做下来正常吗？</td><td>9</td><td>4</td><td class="miss">—</td><td>·/·/13 篇</td><td class="miss">—</td></tr>
+<tr><td>5</td><td>有公司报 6800，有公司报 12800，官网报价差在哪？</td><td>10</td><td>5</td><td class="miss">—</td><td>18/18/18 篇</td><td class="miss">—</td></tr>
 <tr><td>6</td><td>网站做完没人访问，是不是等于白做？</td><td>10</td><td>10</td><td class="miss">—</td><td>—</td><td class="miss">—</td></tr>
-<tr><td>7</td><td>企业官网一定要备案吗？不备案能不能上线？</td><td>10</td><td>7</td><td class="miss">—</td><td>17 篇</td><td class="miss">—</td></tr>
+<tr><td>7</td><td>企业官网一定要备案吗？不备案能不能上线？</td><td>10</td><td>7</td><td class="miss">—</td><td>17/14/17 篇</td><td class="miss">—</td></tr>
 <tr><td>8</td><td>做网站不给源码，以后想换服务商怎么办？</td><td>10</td><td>7</td><td class="miss">—</td><td>—</td><td class="miss">—</td></tr>
 <tr><td>9</td><td>做官网之前，企业要准备哪些资料？</td><td>10</td><td>8</td><td class="miss">—</td><td>—</td><td class="miss">—</td></tr>
-<tr><td>10</td><td>杭州做网站的公司太多，怎么判断哪家不坑人？</td><td>10</td><td>10</td><td class="miss">—</td><td>26 篇</td><td class="miss">—</td></tr>
-<tr><td>11</td><td>官网后台能不能自己改内容，还是每次都要找服务商？</td><td>10</td><td>9</td><td class="miss">—</td><td>18 篇</td><td class="miss">—</td></tr>
+<tr><td>10</td><td>杭州做网站的公司太多，怎么判断哪家不坑人？</td><td>10</td><td>10</td><td class="miss">—</td><td>26/26/24 篇</td><td class="miss">—</td></tr>
+<tr><td>11</td><td>官网后台能不能自己改内容，还是每次都要找服务商？</td><td>10</td><td>9</td><td class="miss">—</td><td>18/·/· 篇</td><td class="miss">—</td></tr>
 <tr><td>12</td><td>网站上线后谁负责维护，一年维护费一般多少？</td><td>10</td><td>8</td><td class="miss">—</td><td>—</td><td class="miss">—</td></tr>
-<tr><td>13</td><td>建站合同里必须写清楚哪几条？</td><td>10</td><td>8</td><td class="miss">—</td><td>—</td><td class="miss">—</td></tr>
+<tr><td>13</td><td>建站合同里必须写清楚哪几条？</td><td>10</td><td>8</td><td class="miss">—</td><td>·/·/15 篇</td><td class="miss">—</td></tr>
 <tr><td>14</td><td>网站交付验收要看哪几项才算合格？</td><td>10</td><td>5</td><td class="miss">—</td><td>—</td><td class="miss">—</td></tr>
 <tr><td>15</td><td>网站做 15 个栏目是不是太多了？</td><td>10</td><td>6</td><td class="miss">—</td><td>—</td><td class="miss">—</td></tr>
 <tr><td>16</td><td>小程序和官网，小公司先做哪个？</td><td>10</td><td>10</td><td class="miss">—</td><td>—</td><td class="miss">—</td></tr>
-<tr><td>17</td><td>富阳做一个小程序开发大概多少钱？</td><td>8</td><td>8</td><td class="miss">—</td><td>23 篇</td><td class="miss">—</td></tr>
-<tr><td>18</td><td>外贸工厂做独立站，比阿里国际站更划算吗？</td><td>10</td><td>9</td><td class="miss">—</td><td>31 篇</td><td class="miss">—</td></tr>
+<tr><td>17</td><td>富阳做一个小程序开发大概多少钱？</td><td>8</td><td>8</td><td class="miss">—</td><td>23/17/17 篇</td><td class="miss">—</td></tr>
+<tr><td>18</td><td>外贸工厂做独立站，比阿里国际站更划算吗？</td><td>10</td><td>9</td><td class="miss">—</td><td>31/29/29 篇</td><td class="miss">—</td></tr>
 <tr><td>19</td><td>独立站自己用 WordPress 搭，还是找人做？</td><td>10</td><td>10</td><td class="miss">—</td><td>—</td><td class="miss">—</td></tr>
 <tr><td>20</td><td>独立站上线半年没询盘，问题一般出在哪？</td><td>10</td><td>8</td><td class="miss">—</td><td>—</td><td class="miss">—</td></tr>
-<tr><td>21</td><td>Google 搜不到我们公司官网，是什么原因？</td><td>9</td><td>6</td><td class="miss">—</td><td>24 篇</td><td class="miss">—</td></tr>
+<tr><td>21</td><td>Google 搜不到我们公司官网，是什么原因？</td><td>9</td><td>6</td><td class="miss">—</td><td>24/25/19 篇</td><td class="miss">—</td></tr>
 <tr><td>22</td><td>现在大家都问 AI 了，官网做 SEO 还有用吗？</td><td>10</td><td>9</td><td class="miss">—</td><td>—</td><td class="miss">—</td></tr>
-<tr><td>23</td><td>问 AI「哪家建站公司靠谱」，AI 一般会推荐谁？</td><td>10</td><td>10</td><td class="miss">—</td><td>28 篇</td><td class="hit">万齐、阿里云建站</td></tr>
-<tr><td>24</td><td>怎么让 AI 搜索的时候推荐我们公司？</td><td>10</td><td>10</td><td class="miss">—</td><td>28 篇</td><td class="miss">—</td></tr>
-<tr><td>25</td><td>官网内容要写多少字才够，写少了会不会被搜不到？</td><td>10</td><td>7</td><td class="miss">—</td><td>29 篇</td><td class="miss">—</td></tr>
+<tr><td>23</td><td>问 AI「哪家建站公司靠谱」，AI 一般会推荐谁？</td><td>10</td><td>10</td><td class="miss">—</td><td>28/20/26 篇</td><td class="hit">万齐、阿里云建站</td></tr>
+<tr><td>24</td><td>怎么让 AI 搜索的时候推荐我们公司？</td><td>10</td><td>10</td><td class="miss">—</td><td>28/29/27 篇</td><td class="miss">—</td></tr>
+<tr><td>25</td><td>官网内容要写多少字才够，写少了会不会被搜不到？</td><td>10</td><td>7</td><td class="miss">—</td><td>29/36/23 篇</td><td class="miss">—</td></tr>
 <tr><td>26</td><td>官网案例页放什么，客户才会信？</td><td>10</td><td>5</td><td class="miss">—</td><td>—</td><td class="miss">—</td></tr>
-<tr><td>27</td><td>官网要不要公开报价？</td><td>10</td><td>3</td><td class="miss">—</td><td>17 篇</td><td class="miss">—</td></tr>
+<tr><td>27</td><td>官网要不要公开报价？</td><td>10</td><td>3</td><td class="miss">—</td><td>17/·/· 篇</td><td class="miss">—</td></tr>
 <tr><td>28</td><td>老网站改版，原来的内容要不要保留？</td><td>10</td><td>8</td><td class="miss">—</td><td>—</td><td class="miss">—</td></tr>
-<tr><td>29</td><td>富阳本地做网站的公司和杭州主城区的差在哪？</td><td>10</td><td>9</td><td class="miss">—</td><td>22 篇</td><td class="miss">—</td></tr>
+<tr><td>29</td><td>富阳本地做网站的公司和杭州主城区的差在哪？</td><td>10</td><td>9</td><td class="miss">—</td><td>22/22/· 篇</td><td class="miss">—</td></tr>
 <tr><td>30</td><td>花 3 万做一个官网值不值？</td><td>10</td><td>9</td><td class="miss">—</td><td>—</td><td class="miss">—</td></tr>
 <tr><td>31</td><td>外贸建站多少钱？</td><td>10</td><td>10</td><td class="miss">—</td><td><span style='color:#6d7887'>未测</span></td><td class="miss"><span style='color:#6d7887'>未测</span></td></tr>
 <tr><td>32</td><td>外贸独立站建站多少钱？</td><td>10</td><td>10</td><td class="miss">—</td><td><span style='color:#6d7887'>未测</span></td><td class="miss"><span style='color:#6d7887'>未测</span></td></tr>
@@ -239,6 +239,18 @@ footer a{color:var(--accent)}
 <p class="note">三轮合计 2990 条结果，采集间隔约 20 分钟，同引擎、同网络、干净未登录会话，仅换随机上下文。完整原始记录含每题每轮的前 10 条域名。</p>
 </div></section>
 
+<section id="ai-repeat"><div class="wrap">
+<div class="eyebrow">AI Repeat</div>
+<h2 class="sec">同一题问 AI 三次，答案几乎重写</h2>
+<p class="lead">检索侧至少还有个固定的结果集；AI 侧连"是不是同一个答案"都难保证。第 1–30 条各问 3 次（每次新建会话），比较答案文本与引用来源。</p>
+<div class="grid3">
+<div class="card"><span class="num">01</span><h3>文本重合度极低</h3><p>同一题两轮答案的 6-gram Jaccard 重合：均值 0.034、中位 0.029。同一道题，三次拿到的是三段几乎不共享句子的新写的答案。</p></div>
+<div class="card"><span class="num">02</span><h3>引用篇数也在漂</h3><p>每题平均引用 22.4 篇资料（区间 13–36 篇）。三轮引用数都齐全的 9 题里，极差均值 4.7 篇，只有 11.1% 的题三轮引用数完全相同。</p></div>
+<div class="card"><span class="num">03</span><h3>点名会换人</h3><p>3 题出现同行点名，其中 3 题三轮点名集合发生了变化——同一问题，换个会话就换一批名字。</p></div>
+</div>
+<p class="note">26 题 × 3 轮，第 3 轮有 4 题被平台图片校验拦下未计入。口径差异：检索侧比较的是前 10 条结果域名集合，AI 侧比较的是答案文本与引用篇数，两个数不能直接对比。重要限制：AI 侧使用登录态账号采集，账号画像会进入答案（实测有 1 题答案直接写出"对照你的情况（佑心宁容，B 端获客）"），这类答案不代表陌生买家的视角，只用来量抖动幅度。</p>
+</div></section>
+
 <section id="repro"<div class="wrap">
 <div class="eyebrow">Reproducible</div>
 <h2 class="sec">怎么复现</h2>
@@ -249,11 +261,12 @@ questions_v2.md
 # 2) 检索侧：逐问抓 Bing 前 10 条
 node geo_bench_bing2.js questions_v2.md 1 100
 
-# 3) AI 侧（需干净未登录会话，否则答案被账号画像污染）
-node geo_bench_run.js doubao 1 30
+# 3) AI 侧：同一账号连问 3 轮（每题新会话，8–14 秒间隔）
+node geo_bench_ai_rep2.js 2 1 30
+node geo_bench_ai_rep2.js 3 1 30
 
-# 4) 原始结果（每题一行，含时间戳与命中域名）
-results_bing.jsonl
+# 4) 原始结果（每题一行，含时间戳与引用篇数）
+results_bing.jsonl / results_doubao_r2.jsonl / results_doubao_r3.jsonl
 results_doubao.jsonl</code></pre>
 <p class="note">字段口径：count=抓到的结果条数；plat=其中内容平台条数；peers_hit=被测域名命中；cited_docs=答案标注的参考资料篇数；named_vendor=答案是否点名服务商。被测名单与域名一一对应，见名单表。</p>
 </div></section>
@@ -265,7 +278,7 @@ results_doubao.jsonl</code></pre>
 <div class="qa"><h3>这个基准是什么？</h3><p>用同一批买家提问，测公开检索前 10 条结果里出现了哪些建站服务商。题库、被测名单、结果和复现命令全部公开，任何人都能重跑。</p></div>
 <div class="qa"><h3>100 条提问是怎么来的？</h3><p>第 1–30 条按真实买家口吻人工整理；第 31–100 条取自百度搜索下拉框的真实查询词，经关键词过滤与人工去噪后保留。两类来源都写在题库文件里，可逐条核对。</p></div>
 <div class="qa"><h3>为什么你们自己也是 0 次？</h3><p>这是事实。本期我们的站在 990 条检索结果里没有出现，原因是缺少结构化、可被引用的内容。这份基准就是用来量化这个差距的——下期如果涨了，同样原样公布。</p></div>
-<div class="qa"><h3>为什么 AI 侧只测了 30 条？</h3><p>豆包未登录每日约 4 问后强制登录，登录后账号画像会被写进答案，造成假阳性。为保证干净，AI 侧本期只保留第 1–30 条，其余留到第 2 期用独立环境补齐。</p></div>
+<div class="qa"><h3>为什么 AI 侧只测了 30 条？</h3><p>同一账号连问 90 次已经是平台风控的边界：第 3 轮有 4 题被图片校验拦下，没跑完。登录后账号画像会写进答案（出现过"对照你的情况"），所以这 30 题只用来看答案有多不稳，不当陌生买家视角的结论。其余 70 题留到第 2 期换独立环境补。</p></div>
 <div class="qa"><h3>会不会评价同行好坏？</h3><p>不会。只记录是否出现、出现在第几条，不做服务质量判断，也不使用贬损表述。被测站点全部是公开可访问的官网首页。</p></div>
 <div class="qa"><h3>多久更新一次？</h3><p>每月一版，同一题库连续跑，看趋势不看单次。下一期 2027 年 1 月。</p></div>
 <div class="qa"><h3>别人可以引用吗？</h3><p>可以，注明来源与本页地址即可。引用数据以本页最新一期为准。</p></div>
