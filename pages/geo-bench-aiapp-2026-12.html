@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 本地化 / 私有化部署 AI 检索基准 · 60 题 × 3 轮 · 2026 年 12 月第 1 期｜佑心宁容</title>
+<meta name="description" content="60 条「大模型私有化部署、本地知识库、AI 客服、一体机、显卡配置」的真实买家问句，同一题库在公开检索连跑 3 轮，共 1797 条结果。内容平台占 54.5%，云厂商与模型厂 14.6%，开源文档 1.6%，我们自己 0 次。题库、字段、命令全部公开，可复现。">
+<link rel="canonical" href="https://youxindev.site/geo-bench-aiapp.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 本地化 / 私有化部署 AI 检索基准 · 60 题 × 3 轮">
+<meta property="og:description" content="60 条私有化部署买家问句，3 轮重复采样共 1797 条结果，同题重合度 Jaccard 0.72。">
+<style>
+:root{--bg:#0a0d12;--panel:#11161f;--line:rgba(255,255,255,.08);--txt:#eef2f7;--dim:#93a1b3;--accent:#3ee0a0;--accent2:#3aa0ff;--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:16px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(10,13,18,.78);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1120px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:24px}
+.logo{font-weight:700;letter-spacing:.4px;display:flex;align-items:center;gap:10px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent);display:inline-block}
+.nav-links{display:flex;gap:18px;margin-left:auto;font-size:14px;color:var(--dim);flex-wrap:wrap}
+.nav-links a:hover{color:var(--txt)}
+.hero{padding:88px 0 64px;border-bottom:1px solid var(--line);background:radial-gradient(760px 380px at 12% 0%,rgba(58,160,255,.13),transparent 60%),radial-gradient(660px 400px at 86% 8%,rgba(62,224,160,.12),transparent 62%)}
+.tag{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--accent);border:1px solid rgba(62,224,160,.3);background:rgba(62,224,160,.06);padding:6px 14px;border-radius:999px;margin-bottom:24px}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.24;letter-spacing:-.4px;font-weight:800}
+h1 em{font-style:normal;color:var(--accent)}
+.sub{color:var(--dim);font-size:17px;margin-top:20px;max-width:780px}
+.tldr{background:var(--panel);border:1px solid rgba(62,224,160,.28);border-radius:var(--radius);padding:26px 28px;margin-top:34px;max-width:920px}
+.tldr h2{font-size:16px;color:var(--accent);margin-bottom:12px;letter-spacing:1px}
+.tldr p{font-size:17px;line-height:1.8}
+.hero-stats{display:flex;gap:44px;margin-top:44px;flex-wrap:wrap}
+.stat b{display:block;font-size:30px;color:var(--accent);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--dim)}
+section{padding:76px 0;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:13px;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin-bottom:14px}
+h2.sec{font-size:clamp(22px,3vw,32px);line-height:1.3;font-weight:700;letter-spacing:-.3px}
+.lead{color:var(--dim);margin-top:14px;max-width:780px}
+table{width:100%;border-collapse:collapse;margin-top:30px;font-size:14px}
+th,td{padding:13px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--dim);font-weight:500;font-size:13px;white-space:nowrap}
+td.hit{color:var(--accent)}
+td.miss{color:#6d7887}
+td.u{color:#93a1b3;font-size:12px;word-break:break-all}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.card h3{font-size:17px;margin-bottom:10px}
+.card p{font-size:14px;color:var(--dim);line-height:1.75}
+.card .num{font-size:12px;color:var(--accent);letter-spacing:2px;margin-bottom:12px;display:block}
+pre{background:#0d1219;border:1px solid var(--line);border-radius:12px;padding:18px;overflow:auto;font-size:13px;line-height:1.7;color:#cfe3d9;margin-top:18px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.faq{margin-top:32px;display:grid;gap:14px}
+.qa{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.qa h3{font-size:15px;margin-bottom:8px}
+.qa p{font-size:14px;color:var(--dim);line-height:1.8}
+footer{padding:56px 0 72px;color:var(--dim);font-size:14px}
+footer a{color:var(--accent)}
+.note{font-size:13px;color:#7c8798;margin-top:14px;line-height:1.8}
+@media(max-width:820px){.grid3{grid-template-columns:1fr}.nav-links{display:none}table{font-size:12px}th,td{padding:10px 6px}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Dataset","name":"AI 本地化 / 私有化部署 AI 检索基准（60 题，2026 年 12 月第 1 期）","description":"60 条「大模型私有化部署多少钱、哪家好、怎么部署、需要什么显卡、本地知识库怎么搭」的真实买家问句，同一题库连跑 3 轮，共 1797 条结果，记录前 10 条域名、同题三轮重合度、自身站点出现情况。","url":"https://youxindev.site/geo-bench-aiapp.html","temporalCoverage":"2026-12","datePublished":"2026-12-10","dateModified":"2026-12-10","creator":{"@type":"Organization","name":"佑心宁容","url":"https://youxindev.site/"},"isAccessibleForFree":true,"measurementTechnique":"固定题库逐题检索，记录前 10 条结果域名并跨轮比对","variableMeasured":["前 10 条域名分布","结果类型构成（内容/云厂/开源文档/硬件）","同题跨轮重合度","自身站点出现次数"],"size":"60 条提问 / 3 轮 / 1797 条检索结果"},
+{"@type":"Article","headline":"AI 本地化 / 私有化部署 AI 检索基准 · 60 题 × 3 轮 · 2026 年 12 月第 1 期","description":"60 条私有化部署买家问句，3 轮重复采样共 1797 条结果。","datePublished":"2026-12-10","dateModified":"2026-12-10","author":{"@type":"Organization","name":"佑心宁容"},"mainEntityOfPage":"https://youxindev.site/geo-bench-aiapp.html"}
+]}
+</script>
+</head>
+<body>
+<nav><div class="nav-in">
+<div class="logo"><i></i>佑心宁容</div>
+<div class="nav-links">
+<a href="#method">方法</a><a href="#result">结果</a><a href="#repeat">重合度</a><a href="#repro">复现</a><a href="#faq">问答</a>
+<a href="https://youxindev.site/geo-bench.html" style="color:var(--accent)">建站基准（杭州）→</a>
+<a href="https://youxindev.site/geo-bench-export.html" style="color:var(--accent)">外贸基准 →</a>
+<a href="https://youxindev.site/geo-bench-industry.html" style="color:var(--accent)">行业基准 →</a>
+</div>
+</div></nav>
+
+<div class="hero"><div class="wrap">
+<div class="tag">2026 年 12 月 · 第 1 期 · 60 题 × 3 轮 · 第四条业务线</div>
+<h1>AI 本地化<br><em>AI 检索基准</em></h1>
+<p class="sub">60 条真实买家问句——大模型私有化部署多少钱、哪家做、怎么部署、需要什么显卡、本地知识库与 AI 客服怎么搭、一体机值不值。同一题库连跑 3 轮，看企业买家问「我们想把模型放在自己机房」时，前 10 条里站着谁。</p>
+<div class="tldr">
+<h2>一句话结论</h2>
+<p>60 条提问 × 3 轮 = 1797 条检索结果，我们自己出现 <strong>0 次</strong>；前 10 条里内容平台 54.5%、云厂商与模型厂 14.6%、开源项目与官方文档 1.6%、硬件厂商 0%。同一题两轮前 10 条平均 5.4 条重合、Jaccard 0.72。买家问到「私有化部署」时，看到的要么是厂商自己的文档，要么是别人的教程，本地服务商几乎不出现。</p>
+</div>
+<div class="hero-stats">
+<div class="stat"><b>60</b><span>买家问句</span></div>
+<div class="stat"><b>3</b><span>重复轮次</span></div>
+<div class="stat"><b>1797</b><span>三轮结果合计</span></div>
+<div class="stat"><b>148</b><span>不同域名</span></div>
+</div>
+</div></div>
+
+<section id="method"><div class="wrap">
+<div class="eyebrow">Method</div>
+<h2 class="sec">怎么测的</h2>
+<p class="lead">题库不自己编。按 30 个行业词（大模型私有化部署、AI 本地化、本地知识库、AI 一体机、显卡与服务器配置、AI 客服、数字人、RAG、模型微调）× 9 类决策意图（多少钱 / 哪家好 / 怎么做 / 要多久 / 配置要求 / 需要什么显卡 / 方案 / 靠谱吗 / 费用），从百度与 360 下拉框抓真实查询词，再按主题与意图过滤、去近似重复后留 60 条。</p>
+<div class="grid3">
+<div class="card"><span class="num">01</span><h3>题库</h3><p>60 条。原始下拉词 12,240 条，去近似重复后 927 条，按主题（部署/私有化/本地/一体机/知识库/显卡/客服）与决策意图双过滤留 640 条候选，再按意图分桶轮转取 60 条，避免同一问句换量词重复计数。</p></div>
+<div class="card"><span class="num">02</span><h3>取样方式</h3><p>同一题库在 Bing 中文版连跑 3 轮，干净未登录会话，逐题记录前 10 条结果域名。三轮合计 1797 条。</p></div>
+<div class="card"><span class="num">03</span><h3>指标</h3><p>把前 10 条结果按站点类型分成五类：内容平台、云厂商与模型厂、开源项目与官方文档、硬件厂商、其他（含本地服务商与集成商）。只记出现与否，不评价质量。</p></div>
+</div>
+<p class="note">采集时间：2026 年 12 月 10 日。检索侧只用 Bing 中文版，未覆盖 Google、Perplexity、豆包等 AI 答案侧；AI 答案侧要用登录账号逐题提问，同一账号连问 90 次会触发平台校验，这条线排在下一期按日分摊。</p>
+</div></section>
+
+<section id="result"><div class="wrap">
+<div class="eyebrow">Results</div>
+<h2 class="sec">60 条提问的实测结果</h2>
+<p class="lead">「前10条」是第 1 轮抓到的结果数；「平台/文档」是其中内容平台与云厂/开源文档的条数合计；「三轮都留」是三轮都进前 10 的域名条数（满值 10）；「首位域名」是第 1 轮第 1 条的域名。</p>
+<table>
+<thead><tr><th style="width:40px">#</th><th>买家问句</th><th style="width:60px">前10条</th><th style="width:74px">平台/文档</th><th style="width:64px">三轮都留</th><th>首位域名</th><th style="width:64px">自己</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>ai客服多少钱</td><td>9</td><td>5</td><td>0</td><td class="u">ai-bot.cn</td><td class="miss">—</td></tr>
+<tr><td>2</td><td>ai显卡要求</td><td>10</td><td>5</td><td>8</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>3</td><td>大模型如何部署</td><td>10</td><td>9</td><td>6</td><td class="u">blog.csdn.net</td><td class="miss">—</td></tr>
+<tr><td>4</td><td>大模型哪家最强</td><td>10</td><td>4</td><td>7</td><td class="u">www.ai-club.cn</td><td class="miss">—</td></tr>
+<tr><td>5</td><td>本地跑大模型要多久</td><td>10</td><td>7</td><td>5</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>6</td><td>大模型建设方案</td><td>10</td><td>6</td><td>4</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>7</td><td>大模型微调和训练区别</td><td>10</td><td>9</td><td>6</td><td class="u">blog.csdn.net</td><td class="miss">—</td></tr>
+<tr><td>8</td><td>本地知识库靠谱吗安全吗</td><td>10</td><td>9</td><td>7</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>9</td><td>ai一体机靠谱吗?</td><td>10</td><td>6</td><td>5</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>10</td><td>大模型怎么运行</td><td>10</td><td>10</td><td>6</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>11</td><td>ai客服多少费用</td><td>10</td><td>7</td><td>7</td><td class="u">developer.aliyun.com</td><td class="miss">—</td></tr>
+<tr><td>12</td><td>大型服务器配置</td><td>10</td><td>8</td><td>5</td><td class="u">blog.csdn.net</td><td class="miss">—</td></tr>
+<tr><td>13</td><td>知识库怎么搭建</td><td>10</td><td>8</td><td>4</td><td class="u">blog.csdn.net</td><td class="miss">—</td></tr>
+<tr><td>14</td><td>AI客服哪家好用</td><td>10</td><td>8</td><td>4</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>15</td><td>智能客服私有化要多久</td><td>10</td><td>4</td><td>6</td><td class="u">bbs.csdn.net</td><td class="miss">—</td></tr>
+<tr><td>16</td><td>知识库搭建方案</td><td>10</td><td>9</td><td>6</td><td class="u">blog.csdn.net</td><td class="miss">—</td></tr>
+<tr><td>17</td><td>saas和私有化部署区别</td><td>10</td><td>10</td><td>5</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>18</td><td>大模型一体机靠谱吗安全吗</td><td>10</td><td>10</td><td>4</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>19</td><td>rag知识库怎么用</td><td>10</td><td>8</td><td>5</td><td class="u">blog.csdn.net</td><td class="miss">—</td></tr>
+<tr><td>20</td><td>大模型怎么本地部署</td><td>10</td><td>10</td><td>4</td><td class="u">blog.csdn.net</td><td class="miss">—</td></tr>
+<tr><td>21</td><td>ai服务器多少钱</td><td>10</td><td>9</td><td>6</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>22</td><td>ai显卡显存要求</td><td>10</td><td>5</td><td>7</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>23</td><td>ai客服怎么搭建</td><td>10</td><td>8</td><td>5</td><td class="u">blog.csdn.net</td><td class="miss">—</td></tr>
+<tr><td>24</td><td>大模型服务商怎么选</td><td>10</td><td>10</td><td>4</td><td class="u">www.csdn.net</td><td class="miss">—</td></tr>
+<tr><td>25</td><td>本地知识库要多久建立</td><td>10</td><td>9</td><td>6</td><td class="u">blog.csdn.net</td><td class="miss">—</td></tr>
+<tr><td>26</td><td>私有云部署方案</td><td>10</td><td>9</td><td>6</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>27</td><td>私有云和本地化部署的区别</td><td>10</td><td>9</td><td>7</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>28</td><td>ai本地化部署靠谱吗安全吗</td><td>10</td><td>9</td><td>4</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>29</td><td>个人知识库怎么建立</td><td>10</td><td>7</td><td>4</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>30</td><td>ai本地部署怎么操作</td><td>10</td><td>9</td><td>5</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>31</td><td>一体机多少钱一台</td><td>10</td><td>4</td><td>6</td><td class="u">www.jd.com</td><td class="miss">—</td></tr>
+<tr><td>32</td><td>ai显卡配置要求</td><td>10</td><td>5</td><td>6</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>33</td><td>企业知识库怎么做</td><td>10</td><td>10</td><td>7</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>34</td><td>本地知识库哪家好用</td><td>10</td><td>7</td><td>6</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>35</td><td>模型微调本地要多久啊</td><td>10</td><td>10</td><td>5</td><td class="u">blog.csdn.net</td><td class="miss">—</td></tr>
+<tr><td>36</td><td>模型微调本地方案</td><td>10</td><td>8</td><td>6</td><td class="u">blog.csdn.net</td><td class="miss">—</td></tr>
+<tr><td>37</td><td>私有化部署和私有云的区别</td><td>10</td><td>8</td><td>6</td><td class="u">developer.baidu.com</td><td class="miss">—</td></tr>
+<tr><td>38</td><td>ai知识库搭建靠谱吗安全吗</td><td>10</td><td>8</td><td>5</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>39</td><td>大模型一体机靠谱吗</td><td>10</td><td>8</td><td>4</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>40</td><td>企业ai私有化靠谱吗</td><td>10</td><td>8</td><td>5</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>41</td><td>ai客服机器人价格</td><td>10</td><td>9</td><td>7</td><td class="u">www.sohu.com</td><td class="miss">—</td></tr>
+<tr><td>42</td><td>ai本地化部署配置</td><td>10</td><td>6</td><td>7</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>43</td><td>如何本地部署ai</td><td>10</td><td>8</td><td>5</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>44</td><td>ai一体机哪家好排名</td><td>10</td><td>6</td><td>7</td><td class="u">top.zol.com.cn</td><td class="miss">—</td></tr>
+<tr><td>45</td><td>ai一体机要多久才能用</td><td>10</td><td>7</td><td>7</td><td class="u">baike.baidu.com</td><td class="miss">—</td></tr>
+<tr><td>46</td><td>AI私有化解决方案</td><td>10</td><td>7</td><td>7</td><td class="u">blog.csdn.net</td><td class="miss">—</td></tr>
+<tr><td>47</td><td>本地部署大模型和线上模型区别</td><td>10</td><td>9</td><td>5</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>48</td><td>本地知识库靠谱吗有什么风险</td><td>10</td><td>8</td><td>5</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>49</td><td>rag知识库怎么整理</td><td>10</td><td>6</td><td>4</td><td class="u">blog.csdn.net</td><td class="miss">—</td></tr>
+<tr><td>50</td><td>企业ai本地部署怎么用</td><td>10</td><td>9</td><td>6</td><td class="u">blog.csdn.net</td><td class="miss">—</td></tr>
+<tr><td>51</td><td>ai私有化部署价格</td><td>10</td><td>5</td><td>6</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>52</td><td>大模型布署硬件要求</td><td>10</td><td>6</td><td>7</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>53</td><td>ai大模型怎么搭建</td><td>10</td><td>10</td><td>5</td><td class="u">blog.csdn.net</td><td class="miss">—</td></tr>
+<tr><td>54</td><td>ai数字人本地哪家好</td><td>10</td><td>8</td><td>6</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>55</td><td>ai数字人本地要多久呢</td><td>10</td><td>8</td><td>5</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>56</td><td>ai客服机器人方案</td><td>10</td><td>9</td><td>5</td><td class="u">cloud.tencent.com</td><td class="miss">—</td></tr>
+<tr><td>57</td><td>私有化部署和公有化部署的区别</td><td>10</td><td>7</td><td>3</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>58</td><td>本地部署大模型可靠吗安全吗</td><td>10</td><td>9</td><td>5</td><td class="u">zhuanlan.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>59</td><td>本地知识库靠谱吗</td><td>10</td><td>7</td><td>5</td><td class="u">www.zhihu.com</td><td class="miss">—</td></tr>
+<tr><td>60</td><td>本地部署大模型怎么操作</td><td>10</td><td>10</td><td>5</td><td class="u">blog.csdn.net</td><td class="miss">—</td></tr>
+</tbody></table>
+<h2 class="sec" style="margin-top:56px">四条观察</h2>
+<div class="faq">
+<div class="qa"><h3>1. 结果构成：内容平台 54.5%、云厂与模型厂 14.6%、开源文档 1.6%、硬件厂商 0%</h3><p>1797 条结果、148 个不同域名。知乎与 CSDN 承接「多少钱、靠谱吗」这类问句；阿里云、火山引擎、华为云、讯飞、智谱的自助文档承接「怎么部署」；GitHub、Hugging Face、ModelScope、Ollama 承接「装哪个模型」。买家在决策前看到的是这三类东西。</p></div>
+<div class="qa"><h3>2. 本地服务商与集成商落在「其他」里的 29.3% 中，且多为非交付方</h3><p>「其他」这一类里既有卖一体机的、也有做集成的小公司，还有文库与问答站。真正能被一眼认成「本地能上门做私有化交付」的服务商很少出现在前 10。</p></div>
+<div class="qa"><h3>3. 我们自己 0 次</h3><p>和另外三条线一样。原因同样是缺页：没有一页能回答「私有化部署一套多少钱、给什么配置、多久能上线、交付清单是什么」。这一条线恰恰是我们最容易靠真实项目案例做出证据页的方向。</p></div>
+<div class="qa"><h3>4. 同题跨轮重合 Jaccard 0.72</h3><p>对照：建站线 0.58、外贸线 0.68、行业线 0.66。配置与硬件类问句答案更稳，价格与「哪家好」类问句抖动更大。</p></div>
+</div>
+<p class="note">域名分布前 12：zhuanlan.zhihu.com（173）、blog.csdn.net（161）、developer.aliyun.com（77）、www.zhihu.com（72）、cloud.tencent.com（64）、developer.baidu.com（54）、juejin.cn（49）、www.toutiao.com（38）、www.sohu.com（32）、www.cnblogs.com（26）、www.betteryeah.com（23）、devpress.csdn.net（21）。</p>
+</div></section>
+
+<section id="repeat"><div class="wrap">
+<div class="eyebrow">Repeatability</div>
+<h2 class="sec">同一题跑三次，重复度多少</h2>
+<p class="lead">同一题库、同一引擎、同一网络，只换随机上下文连跑 3 轮，量「上一轮的结果这一轮还在不在」。</p>
+<div class="grid3">
+<div class="card"><span class="num">01</span><h3>Jaccard</h3><p>同题两轮前 10 条域名集合的 交集/并集：均值 0.72。四条线对照：建站 0.58、外贸 0.68、行业 0.66、本线 0.72。</p></div>
+<div class="card"><span class="num">02</span><h3>三轮都留</h3><p>三轮里都进前 10 的域名平均 5.4 条（满值 10）；80% 的题能保住 5 条以上。</p></div>
+<div class="card"><span class="num">03</span><h3>结论用法</h3><p>单轮只能当快照。要判断一个词的位置，得跑多轮看频次；要做上去，就得有一页能稳定回答那个具体问题。</p></div>
+</div>
+<p class="note">三轮合计 1797 条结果，完整原始记录含每题每轮前 10 条域名与时间戳，字段与另外三条线一致，可交叉对照。</p>
+</div></section>
+
+<section id="repro"><div class="wrap">
+<div class="eyebrow">Reproducible</div>
+<h2 class="sec">怎么复现</h2>
+<pre><code># 1) 题库（60 条，来源逐条可核）
+questions_line4.md
+
+# 2) 抓取：逐题记录 Bing 前 10 条，同一题库跑 3 轮
+node geo_bench_rep_line.js questions_line4.md ai 1 1 60
+node geo_bench_rep_line.js questions_line4.md ai 2 1 60
+node geo_bench_rep_line.js questions_line4.md ai 3 1 60
+
+# 3) 原始结果（每题每轮一行，含时间戳与命中域名）
+results_bing_ai_r1.jsonl
+results_bing_ai_r2.jsonl
+results_bing_ai_r3.jsonl</code></pre>
+<p class="note">字段口径：count=抓到条数；plat=其中内容平台与云厂/开源文档条数；shared=三轮都进前 10 的域名数；top1=第 1 轮第 1 条域名；self_hit=是否命中自有域名。空结果行视为未完成，脚本会自动补跑。</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<div class="eyebrow">FAQ</div>
+<h2 class="sec">常见问题</h2>
+<div class="faq">
+<div class="qa"><h3>为什么是 60 题？</h3><p>下拉词里同一个问题会以「多少钱 / 多少钱一小时 / 多少钱一个月」的形式重复出现。把量词尾巴剥掉再做近似去重（相似度 &gt;0.86 视为同一题）后，真正不同的问句就 60 条。堆数量会让「重复次数」变成灌水指标。</p></div>
+<div class="qa"><h3>为什么把云厂商也算进「平台」？</h3><p>因为买家在这一步要的是「谁能给我装好」。阿里云、火山、华为云的自助文档确实占住了「怎么部署」这类问句，本地服务商要抢的就是这些位置，所以单独统计、不和内容平台混在一起。</p></div>
+<div class="qa"><h3>会不会评价同行好坏？</h3><p>不会。只记录哪类站点出现在前 10，不点名贬损任何公司，也不做质量判断。</p></div>
+<div class="qa"><h3>数据错了怎么办？</h3><p>邮件说明，核实后更正并注明更正时间；有不同意见也会原样附在本页。</p></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">
+<p>佑心宁容 · 杭州富阳。行业官网、本地建站、外贸独立站、小程序，报价与交付写在明面上。</p>
+<p style="margin-top:8px">行业官网与本地建站 <a href="https://shop.youxindev.cn/">shop.youxindev.cn</a> · 外贸建站平台 <a href="https://youxindev.site/">youxindev.site</a> · 海外电商 <a href="https://www.youxinshop.com">www.youxinshop.com</a></p>
+<p style="margin-top:8px">另外三条业务线：<a href="https://youxindev.site/geo-bench.html">杭州小厂官网基准（100 题 × 3 轮）</a> · <a href="https://youxindev.site/geo-bench-export.html">外贸独立站基准（60 题 × 3 轮）</a> · <a href="https://youxindev.site/geo-bench-industry.html">行业官网基准（60 题 × 3 轮）</a></p>
+<p style="margin-top:8px">本页数据采集于 2026-12-10，第 1 期 · 60 题 × 3 轮。</p>
+<p style="margin-top:8px">名单或数据有误，可邮件 <a href="mailto:liyijin@youxindev.cn">liyijin@youxindev.cn</a> 说明，核实后更正；有不同意见也会原样附在本页。</p>
+</div></footer>
+</body>
+</html>
