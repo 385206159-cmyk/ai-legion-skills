@@ -188,9 +188,11 @@ def scene_spec(scene: dict[str, Any]) -> str:
         else:
             key, val = str(row), ""
         body.append(f'<div class="spec-row anim"><div class="spec-key">{esc(key)}</div><div class="spec-val">{esc(val)}</div></div>')
+    hd = scene.get("head") or ["客户要查的", "首屏要给的"]
+    hd_html = f'<div class="spec-head"><span>{esc(hd[0])}</span><span>{esc(hd[1] if len(hd) > 1 else "")}</span></div>'
     return f'''{head(scene)}
     <div class="spec anim">
-      <div class="spec-head"><span>客户要查的</span><span>首屏要给的</span></div>
+      {hd_html}
       {''.join(body)}
     </div>'''
 
@@ -303,8 +305,11 @@ def scene_end(scene: dict[str, Any], brand: dict[str, Any]) -> str:
     title = scene.get("title", "")
     cta = scene.get("cta", "")
     site_html = f'<span class="end-site">{esc(site)}</span>' if site else ""
+    # kicker 同理不给默认值：默认串会把上一条片的口径（如"本地部署"）带到任意题材。
+    kick = scene.get("kicker", "")
+    kick_html = f'<div class="end-kicker anim">{esc(kick)}</div>' if kick else ""
     return f'''<div class="end">
-      <div class="end-kicker anim">{esc(scene.get("kicker", "本地部署 · 一条一条跑通"))}</div>
+      {kick_html}
       <h1 class="end-title anim">{text_html(title)}</h1>
       <div class="end-cta anim">{esc(cta)}</div>
       <div class="end-brand anim"><span class="end-dot"></span>{esc(name)}{site_html}</div>
