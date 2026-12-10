@@ -41,6 +41,33 @@ def add_grain(img, i):
 _FX = {}
 
 
+def relight(frame):
+    """削掉人像画面里的竖向暗带（侧光/生成鬼影），只按列做低幅增益，不动细节"""
+    a = np.asarray(frame).astype(np.float32)
+    h, w, _ = a.shape
+    g = a.mean(axis=2)
+    band = g[int(h * 0.22):int(h * 0.66)]
+    col = np.median(band, axis=0)
+    cs = np.convolve(col, np.ones(31) / 31, mode="same")
+    tgt = np.median(cs[int(w * 0.28):int(w * 0.72)])
+    gain = np.clip(tgt / np.maximum(cs, 1), 0.88, 1.12)
+    gain = (gain - 1) * 0.45 + 1
+    return Image.fromarray(np.clip(a * gain[None, :, None], 0, 255).astype(np.uint8))
+
+
+def smooth_seq(frames, rad=1):
+    """时域中值：去掉人像逐帧的轮廓闪影，窗口 3 帧（25fps 下 40ms）"""
+    if not frames:
+        return frames
+    arr = [np.asarray(f) for f in frames]
+    out = []
+    for i in range(len(arr)):
+        lo, hi = max(0, i - rad), min(len(arr), i + rad + 1)
+        st = np.stack(arr[lo:hi])
+        out.append(Image.fromarray(np.median(st, axis=0).astype(np.uint8)))
+    return out
+
+
 def fx_layer(mode):
     """页面家具层：每场只生成一次，之后按 alpha 合成"""
     if mode not in _FX:
@@ -115,10 +142,24 @@ def main():
 
     hook_frames = g.extract_frames(hook_mp4, int(durs[0] * SRC_FPS) + 30)
     end_frames = g.extract_frames(end_mp4, int(durs[5] * SRC_FPS) + 30)
+    # 人像后处理：削竖向暗影 → 时域中值去闪影
+    if hook_frames:
+        hook_frames = smooth_seq([relight(f) for f in hook_frames])
+    if end_frames:
+        end_frames = smooth_seq([relight(f) for f in end_frames])
+    print("· 人像后处理完成")
 
     ev = event_table(tl, durs)
     write_wav(os.path.join(g.WORK, "sfx.wav"), sfxlib.render_events(ev, total))
     print("· 音效事件", len(ev))
+
+    # 人声后期：去浑浊 / 提清晰度 / 压齿音 / 轻压缩 / 室内短混响（削掉 TTS 的"平直感"）
+    g.sh(f'"{g.FF}" -y -i "{g.WORK}/voice.wav" -af '
+         f'"highpass=f=92,equalizer=f=285:t=q:w=1.2:g=-2.2,equalizer=f=3000:t=q:w=1.4:g=1.8,'
+         f'equalizer=f=7800:t=q:w=1.6:g=-3.5,acompressor=threshold=-18dB:ratio=2.6:attack=6:release=170,'
+         f'aecho=0.82:0.58:13|31|57:0.10|0.055|0.026,alimiter=limit=0.95" '
+         f'-ar 48000 -ac 2 "{g.WORK}/voice_proc.wav" -loglevel error')
+    print("· 人声后期完成")
 
     n = int(total * g.FPS)
     fdir = os.path.join(g.WORK, "frames")
@@ -166,7 +207,7 @@ def main():
     g.sh(f'"{g.FF}" -y -framerate {g.FPS} -i "{fdir}/f%05d.png" -c:v libx264 -preset medium -crf 18 '
          f'-pix_fmt yuv420p -r {g.FPS} "{g.WORK}/pic_dh7.mp4" -loglevel error')
     print("· 混音（人声 + 动作音效）")
-    g.sh(f'"{g.FF}" -y -i "{g.WORK}/pic_dh7.mp4" -i "{g.WORK}/voice.wav" -i "{g.WORK}/sfx.wav" '
+    g.sh(f'"{g.FF}" -y -i "{g.WORK}/pic_dh7.mp4" -i "{g.WORK}/voice_proc.wav" -i "{g.WORK}/sfx.wav" '
          f'-filter_complex "[1:a]volume=1.0[v];[2:a]volume=0.75[s];[v][s]amix=inputs=2:duration=first:dropout_transition=0,'
          f'loudnorm=I=-14:TP=-1.5:LRA=9[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k '
          f'-movflags +faststart "{g.OUT}/AI科普001_横屏16比9_数字人版.mp4" -loglevel error')
