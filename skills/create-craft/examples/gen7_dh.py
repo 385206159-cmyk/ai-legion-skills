@@ -9,13 +9,13 @@ gen7_dh.py —— 在 gen6 版式上补齐"细节层"：
 """
 import os, sys, json, wave
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 import gen6_dh as g
 import sfxlib
 import fxkit
 
 g.FPS = 60
-SRC_FPS = 25
+SRC_FPS = 24
 
 
 def ease_back(p):
@@ -41,30 +41,35 @@ def add_grain(img, i):
 _FX = {}
 
 
-def relight(frame):
-    """削掉人像画面里的竖向暗带（侧光/生成鬼影），只按列做低幅增益，不动细节"""
-    a = np.asarray(frame).astype(np.float32)
-    h, w, _ = a.shape
-    g = a.mean(axis=2)
-    band = g[int(h * 0.22):int(h * 0.66)]
-    col = np.median(band, axis=0)
-    cs = np.convolve(col, np.ones(31) / 31, mode="same")
-    tgt = np.median(cs[int(w * 0.28):int(w * 0.72)])
-    gain = np.clip(tgt / np.maximum(cs, 1), 0.88, 1.12)
-    gain = (gain - 1) * 0.45 + 1
-    return Image.fromarray(np.clip(a * gain[None, :, None], 0, 255).astype(np.uint8))
+def probe_frames(mp4):
+    try:
+        out = g.sh(f'"{g.FP}" -v error -select_streams v:0 -count_frames '
+                   f'-show_entries stream=nb_read_frames -of csv=p=0 "{mp4}"')
+        return int(out.strip().splitlines()[0])
+    except Exception:
+        return 90
 
 
-def smooth_seq(frames, rad=1):
-    """时域中值：去掉人像逐帧的轮廓闪影，窗口 3 帧（25fps 下 40ms）"""
-    if not frames:
-        return frames
-    arr = [np.asarray(f) for f in frames]
+def flat_gain(frames, strength=0.75):
+    """2D 平场校正：从整段平均帧的低频亮度里算一次增益图，整段共用。
+    专治 H3 输出里那种"竖带 / 矩形块"的曝光台阶，同时不动高频细节和五官边缘。"""
+    acc = np.zeros((768, 768), np.float32)
+    for f in frames:
+        acc += np.asarray(f.convert("L"), np.float32)
+    mean = acc / max(1, len(frames))
+    small = Image.fromarray(mean.astype(np.uint8)).resize((96, 96), Image.BILINEAR)
+    small = small.filter(ImageFilter.GaussianBlur(5))
+    sm = np.asarray(small.resize((768, 768), Image.BICUBIC), np.float32)
+    tgt = np.median(sm[300:470, 250:520])
+    gn = np.clip(tgt / np.maximum(sm, 1.0), 0.90, 1.12)
+    return (gn - 1.0) * strength + 1.0
+
+
+def apply_gain(frames, gain):
     out = []
-    for i in range(len(arr)):
-        lo, hi = max(0, i - rad), min(len(arr), i + rad + 1)
-        st = np.stack(arr[lo:hi])
-        out.append(Image.fromarray(np.median(st, axis=0).astype(np.uint8)))
+    for f in frames:
+        a = np.asarray(f).astype(np.float32)
+        out.append(Image.fromarray(np.clip(a * gain[:, :, None], 0, 255).astype(np.uint8)))
     return out
 
 
@@ -140,14 +145,15 @@ def main():
     total = max(total_a, tl[-1][1] + 0.7)
     print("· 时长", round(total, 2), "· fps", g.FPS)
 
-    hook_frames = g.extract_frames(hook_mp4, int(durs[0] * SRC_FPS) + 30)
-    end_frames = g.extract_frames(end_mp4, int(durs[5] * SRC_FPS) + 30)
-    # 人像后处理：削竖向暗影 → 时域中值去闪影
+    nf_h = probe_frames(hook_mp4)
+    nf_e = probe_frames(end_mp4)
+    hook_frames = g.extract_frames(hook_mp4, nf_h)   # 1:1，不再拉伸
+    end_frames = g.extract_frames(end_mp4, nf_e)
     if hook_frames:
-        hook_frames = smooth_seq([relight(f) for f in hook_frames])
+        hook_frames = apply_gain(hook_frames, flat_gain(hook_frames))
     if end_frames:
-        end_frames = smooth_seq([relight(f) for f in end_frames])
-    print("· 人像后处理完成")
+        end_frames = apply_gain(end_frames, flat_gain(end_frames))
+    print("· 人像后处理完成", nf_h, nf_e)
 
     ev = event_table(tl, durs)
     write_wav(os.path.join(g.WORK, "sfx.wav"), sfxlib.render_events(ev, total))
