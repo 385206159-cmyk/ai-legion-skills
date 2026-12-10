@@ -15,7 +15,7 @@ import sfxlib
 import fxkit
 
 g.FPS = 60
-SRC_FPS = 24
+SRC_FPS = 24      # H3 原件 24fps，1:1 取帧
 
 
 def ease_back(p):
@@ -137,11 +137,18 @@ def main():
         g.LAG.update(json.load(open(lg, encoding="utf-8")))
     durs0 = json.load(open(os.path.join(g.WORK2, "durs.json")))
     total_a = g.build_audio(durs0)
-    ST = [0.68, 3.45, 7.32, 11.90, 15.56, 17.73]
-    EN = ST[1:] + [21.83]
-    tl_src = list(zip(ST, EN))
-    tl = [(s + 0.45, e + 0.45) for s, e in tl_src]
+    # 场景起点一律取"实测语音起点"（work2/st.json），不再硬编码，
+    # 这样字幕/卡片与人声同起，口型补偿也归零
+    sp = os.path.join(g.WORK2, "st.json")
+    if os.path.exists(sp):
+        sj = json.load(open(sp, encoding="utf-8"))
+        ST = list(sj["onsets"])
+    else:
+        ST = [s + 0.45 for s in [0.68, 3.45, 7.32, 11.90, 15.56, 17.73]]
+    EN = ST[1:] + [total_a]
+    tl = list(zip(ST, EN))
     durs = [e - s for s, e in tl]
+    print("· 场景起点", [round(x, 2) for x in ST])
     total = max(total_a, tl[-1][1] + 0.7)
     print("· 时长", round(total, 2), "· fps", g.FPS)
 
