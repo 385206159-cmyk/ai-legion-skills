@@ -2,7 +2,7 @@
   "name": "ComfyUI 工作流怎么拿：四类渠道与三个坑（63 秒配音版）",
   "slug": "yxnr-comfyui-channels-63s",
   "duration": 63.14,
-  "brand": { "name": "佑心宁容", "site": "youxindev.cn" },
+  "brand": { "name": "佑心宁容" },
   "scenes": [
     {
       "type": "hook",
@@ -92,9 +92,7 @@
       "kicker": "本地部署 · 一条一条跑通",
       "title": "收藏夹不等于产能",
       "cta": "跑通一条，再存第二条。",
-      "brand": "佑心宁容",
-      "site": "youxindev.cn",
-      "subtitle": "跑通一条，再存第二条"
+      "brand": "佑心宁容"
     }
   ]
 }

@@ -297,14 +297,17 @@ def scene_chapter(scene: dict[str, Any]) -> str:
 
 def scene_end(scene: dict[str, Any], brand: dict[str, Any]) -> str:
     name = scene.get("brand", brand.get("name", "佑心宁容"))
-    site = scene.get("site", brand.get("site", "youxindev.cn"))
+    # 合规：片尾默认不落域名。抖音自律公约/DOU+ 明确「视频含链接、站外导流」属禁止项，
+    # 需要露出网址必须显式传 site（并自行承担审核风险）。默认值空串，不拼 anything。
+    site = scene.get("site", brand.get("site", ""))
     title = scene.get("title", "")
     cta = scene.get("cta", "")
+    site_html = f'<span class="end-site">{esc(site)}</span>' if site else ""
     return f'''<div class="end">
-      <div class="end-kicker anim">{esc(scene.get("kicker", "富阳 · 企业官网与获客"))}</div>
+      <div class="end-kicker anim">{esc(scene.get("kicker", "本地部署 · 一条一条跑通"))}</div>
       <h1 class="end-title anim">{text_html(title)}</h1>
       <div class="end-cta anim">{esc(cta)}</div>
-      <div class="end-brand anim"><span class="end-dot"></span>{esc(name)}<span class="end-site">{esc(site)}</span></div>
+      <div class="end-brand anim"><span class="end-dot"></span>{esc(name)}{site_html}</div>
     </div>'''
 
 
