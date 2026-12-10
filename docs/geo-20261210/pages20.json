@@ -1,0 +1,1277 @@
+[
+ {
+  "id": "P1",
+  "title": "建站到底要花多少钱：报价、差价、后续费用",
+  "line": "line1",
+  "qs": [
+   {
+    "n": 122,
+    "q": "公司老网站是 2015 年做的，手机上看很乱，改版大概要多少预算",
+    "jac": 0.0
+   },
+   {
+    "n": 131,
+    "q": "做官网报价三千和一万五到底差在哪里",
+    "jac": 0.033
+   },
+   {
+    "n": 136,
+    "q": "网站做好后每个月还要交什么费用",
+    "jac": 0.0
+   },
+   {
+    "n": 142,
+    "q": "做官网能不能送一年维护，出问题多久能修",
+    "jac": 0.0
+   },
+   {
+    "n": 145,
+    "q": "官网要不要写价格，不写是不是客户就不问了",
+    "jac": 0.0
+   }
+  ],
+  "avg_jac": 0.007,
+  "generic_share": 0.246,
+  "bing_top": [
+   "baike.baidu.com",
+   "top.tianyancha.com",
+   "aiqicha.baidu.com",
+   "gsxt.gov.cn",
+   "tianyancha.com",
+   "qcc.com"
+  ],
+  "ddg_top": [
+   "sohu.com",
+   "zhuanlan.zhihu.com",
+   "cnblogs.com",
+   "toutiao.com",
+   "lanjisoft.com",
+   "uweb.net.cn"
+  ],
+  "so_top": [
+   "zhidao.baidu.com",
+   "www.sohu.com",
+   "www.3goweb.cn",
+   "www.3gonet.net.cn",
+   "www.toutiao.com",
+   "www.xinnet.com"
+  ],
+  "so_empty": 0,
+  "so_coverage": 5,
+  "so_generic_share": 0.143
+ },
+ {
+  "id": "P2",
+  "title": "域名、服务器、备案到底归谁：归属与迁移",
+  "line": "line1",
+  "qs": [
+   {
+    "n": 124,
+    "q": "网站做完以后域名和服务器是归我还是归建站公司",
+    "jac": 0.0
+   },
+   {
+    "n": 129,
+    "q": "官网备案要多久，我们办公室是租的能不能备案",
+    "jac": 0.0
+   },
+   {
+    "n": 148,
+    "q": "公司刚注册，官网能不能先上线后补备案",
+    "jac": 0.0
+   },
+   {
+    "n": 156,
+    "q": "网站做好后自己能换服务器吗，会不会要重做",
+    "jac": 0.0
+   },
+   {
+    "n": 154,
+    "q": "官网改版要不要保留老域名，换域名会不会掉排名",
+    "jac": 0.0
+   }
+  ],
+  "avg_jac": 0.0,
+  "generic_share": 0.226,
+  "bing_top": [
+   "lansedaohangb.com.cn",
+   "hao123.com",
+   "baidu.com",
+   "daohangwangw.com.cn",
+   "hao.360.com",
+   "51wangzhann.com.cn"
+  ],
+  "ddg_top": [
+   "zhuanlan.zhihu.com",
+   "sohu.com",
+   "blog.csdn.net",
+   "ailegal.baidu.com",
+   "cloud.tencent.com",
+   "zhihu.com"
+  ],
+  "so_top": [
+   "zhidao.baidu.com",
+   "wenda.so.com",
+   "ailegal.baidu.com",
+   "www.163.com",
+   "www.100ec.cn",
+   "wenku.so.com"
+  ],
+  "so_empty": 0,
+  "so_coverage": 5,
+  "so_generic_share": 0.35
+ },
+ {
+  "id": "P3",
+  "title": "老站改版怎么不掉排名、不断链接",
+  "line": "line1",
+  "qs": [
+   {
+    "n": 130,
+    "q": "网站改版的时候老客户的访问链接会不会全断掉",
+    "jac": 0.0
+   },
+   {
+    "n": 125,
+    "q": "官网要不要做百度收录，不做的话是不是等于没人看得到",
+    "jac": 0.0
+   },
+   {
+    "n": 153,
+    "q": "网站图片被同行盗用了怎么处理",
+    "jac": 0.0
+   }
+  ],
+  "avg_jac": 0.0,
+  "generic_share": 0.0,
+  "bing_top": [
+   "lansedaohangb.com.cn",
+   "hao123.com",
+   "baidu.com",
+   "daohangwangw.com.cn",
+   "hao.360.com",
+   "51wangzhann.com.cn"
+  ],
+  "ddg_top": [
+   "zhihu.com",
+   "wenku.baidu.com",
+   "zhuanlan.zhihu.com",
+   "sohu.com",
+   "aiqicha.baidu.com",
+   "cnabke.com"
+  ],
+  "so_top": [
+   "ask.seowhy.com",
+   "www.joyweb.cn",
+   "www.chinaz.com",
+   "bbs.zhanzhang.baidu.com",
+   "www.sohu.com",
+   "www.webzuan.cn"
+  ],
+  "so_empty": 0,
+  "so_coverage": 3,
+  "so_generic_share": 0.083
+ },
+ {
+  "id": "P4",
+  "title": "官网内容谁来写：资料、图片、文案、后台",
+  "line": "line1",
+  "qs": [
+   {
+    "n": 123,
+    "q": "建一个官网要准备哪些资料，营业执照和产品照片够不够",
+    "jac": 0.0
+   },
+   {
+    "n": 134,
+    "q": "网站上的产品图自己拍的行不行，还是要请人拍",
+    "jac": 0.0
+   },
+   {
+    "n": 135,
+    "q": "官网文案自己写不出来，建站公司一般代写几页",
+    "jac": 0.0
+   },
+   {
+    "n": 140,
+    "q": "官网后台自己能改文字吗，还是每次都要找技术",
+    "jac": 0.0
+   },
+   {
+    "n": 159,
+    "q": "公司官网底部要写哪些信息才合规",
+    "jac": 0.0
+   }
+  ],
+  "avg_jac": 0.0,
+  "generic_share": 0.236,
+  "bing_top": [
+   "baike.baidu.com",
+   "guanwangdaquan.com",
+   "dji.com",
+   "store.steampowered.com",
+   "porsche.cn",
+   "liuyang.gov.cn"
+  ],
+  "ddg_top": [
+   "zhuanlan.zhihu.com",
+   "sohu.com",
+   "cncnc.com.cn",
+   "bk.taobao.com",
+   "zhihu.com",
+   "cloud.tencent.com"
+  ],
+  "so_top": [
+   "www.toutiao.com",
+   "zhikeji.pconline.com.cn",
+   "business.sohu.com",
+   "www.baitiaoyi.cn",
+   "www.douyin.com",
+   "baijiahao.baidu.com"
+  ],
+  "so_empty": 0,
+  "so_coverage": 5,
+  "so_generic_share": 0.053
+ },
+ {
+  "id": "P5",
+  "title": "官网要几页、要不要多语言/小程序入口",
+  "line": "line1",
+  "qs": [
+   {
+    "n": 132,
+    "q": "公司官网只有五页够不够，客户会不会觉得太小",
+    "jac": 0.0
+   },
+   {
+    "n": 137,
+    "q": "公司有两个品牌，做一个官网还是做两个",
+    "jac": 0.0
+   },
+   {
+    "n": 155,
+    "q": "公司官网需要做手机端和电脑端两套吗",
+    "jac": 0.0
+   },
+   {
+    "n": 160,
+    "q": "官网做小程序入口，客户点进去是不是要重新开发",
+    "jac": 0.0
+   },
+   {
+    "n": 151,
+    "q": "官网做多语言是人工翻译还是机器翻译",
+    "jac": 0.0
+   }
+  ],
+  "avg_jac": 0.0,
+  "generic_share": 0.511,
+  "bing_top": [
+   "top.tianyancha.com",
+   "baike.baidu.com",
+   "aiqicha.baidu.com",
+   "gsxt.gov.cn",
+   "tianyancha.com",
+   "qcc.com"
+  ],
+  "ddg_top": [
+   "zhuanlan.zhihu.com",
+   "sohu.com",
+   "cnblogs.com",
+   "juejin.cn",
+   "zhihu.com",
+   "blog.csdn.net"
+  ],
+  "so_top": [
+   "news.iresearch.cn",
+   "baike.so.com",
+   "news.hnr.cn",
+   "www.hzpady.com",
+   "www.cdcxhl.com",
+   "www.xxso.cn"
+  ],
+  "so_empty": 0,
+  "so_coverage": 5,
+  "so_generic_share": 0.059
+ },
+ {
+  "id": "P6",
+  "title": "官网放什么才显得可信：案例、照片、视频",
+  "line": "line1",
+  "qs": [
+   {
+    "n": 133,
+    "q": "官网要放客户案例吗，客户不同意露名字怎么办",
+    "jac": 0.0
+   },
+   {
+    "n": 143,
+    "q": "官网首页放老板照片合适吗，会不会显得不专业",
+    "jac": 0.0
+   },
+   {
+    "n": 144,
+    "q": "同行官网上有车间视频，我们只有照片会不会弱",
+    "jac": 0.0
+   },
+   {
+    "n": 157,
+    "q": "官网放招聘信息合不合适，会不会显得公司很杂",
+    "jac": 0.0
+   },
+   {
+    "n": 158,
+    "q": "网站要不要做防复制，客户复制报价会不会外流",
+    "jac": 0.0
+   }
+  ],
+  "avg_jac": 0.0,
+  "generic_share": 0.109,
+  "bing_top": [
+   "guanwangdaquan.com",
+   "dji.com",
+   "bydglobal.com",
+   "amd.com",
+   "huawei.com",
+   "lenovo.com.cn"
+  ],
+  "ddg_top": [
+   "sohu.com",
+   "zhuanlan.zhihu.com",
+   "toutiao.com",
+   "zhidao.baidu.com",
+   "zhihu.com",
+   "blog.csdn.net"
+  ],
+  "so_top": [
+   "ask.seowhy.com",
+   "wenda.so.com",
+   "m.findlaw.cn",
+   "www.nvidia.cn",
+   "baike.so.com",
+   "www.kingdee.com"
+  ],
+  "so_empty": 0,
+  "so_coverage": 5,
+  "so_generic_share": 0.136
+ },
+ {
+  "id": "P7",
+  "title": "富阳/杭州本地找建站公司：能不能当面聊、上门",
+  "line": "line1",
+  "qs": [
+   {
+    "n": 121,
+    "q": "富阳银湖科技城附近有没有做官网的公司，能当面聊的那种",
+    "jac": 0.125
+   },
+   {
+    "n": 152,
+    "q": "富阳本地建站公司上门量产品尺寸收费吗",
+    "jac": 0.188
+   },
+   {
+    "n": 139,
+    "q": "富阳做纸制品加工的，官网怎么把车间照片放得好看",
+    "jac": 0.133
+   },
+   {
+    "n": 126,
+    "q": "杭州临平做五金配件批发，官网放产品参数表会不会太复杂",
+    "jac": 0.105
+   },
+   {
+    "n": 127,
+    "q": "桐庐民宿想做个官网接直客订单，不要抽佣的那种",
+    "jac": 0.062
+   },
+   {
+    "n": 128,
+    "q": "建德做农产品，官网带在线支付要走什么手续",
+    "jac": 0.133
+   }
+  ],
+  "avg_jac": 0.124,
+  "generic_share": 0.766,
+  "bing_top": [
+   "baike.baidu.com",
+   "toutiao.com",
+   "zhuanlan.zhihu.com",
+   "hangzhou.gov.cn",
+   "zhihu.com",
+   "baike.so.com"
+  ],
+  "ddg_top": [
+   "zhuanlan.zhihu.com",
+   "toutiao.com",
+   "aiqicha.baidu.com",
+   "sohu.com",
+   "b2bwiki.baidu.com",
+   "cnblogs.com"
+  ],
+  "so_top": [
+   "hz.58.com",
+   "m.zhipin.com",
+   "news.sohu.com",
+   "m.58.com",
+   "wen.baidu.com",
+   "www.51g3.com.cn"
+  ],
+  "so_empty": 0,
+  "so_coverage": 6,
+  "so_generic_share": 0.034
+ },
+ {
+  "id": "P8",
+  "title": "网站上线之后：速度、收录、推广、客服",
+  "line": "line1",
+  "qs": [
+   {
+    "n": 141,
+    "q": "网站打开速度慢是服务器问题还是图片太大",
+    "jac": 0.0
+   },
+   {
+    "n": 146,
+    "q": "网站做了没人访问，是不是还要另外做推广",
+    "jac": 0.0
+   },
+   {
+    "n": 147,
+    "q": "官网和公众号要不要打通，客户从哪边进来",
+    "jac": 0.0
+   },
+   {
+    "n": 149,
+    "q": "官网需要用 https 吗，客户浏览器会不会报警",
+    "jac": 0.0
+   },
+   {
+    "n": 150,
+    "q": "网站上的在线客服是必须装的吗，装了没人回更尴尬",
+    "jac": 0.0
+   }
+  ],
+  "avg_jac": 0.0,
+  "generic_share": 0.042,
+  "bing_top": [
+   "lansedaohangb.com.cn",
+   "hao123.com",
+   "baidu.com",
+   "daohangwangw.com.cn",
+   "hao.360.com",
+   "51wangzhann.com.cn"
+  ],
+  "ddg_top": [
+   "zhuanlan.zhihu.com",
+   "cloud.tencent.com",
+   "blog.csdn.net",
+   "zhihu.com",
+   "developer.baidu.com",
+   "bilibili.com"
+  ],
+  "so_top": [
+   "www.sohu.com",
+   "wenda.so.com",
+   "www.zhihu.com",
+   "www.jb51.net",
+   "www.360kuai.com",
+   "www.ldbm.cn"
+  ],
+  "so_empty": 0,
+  "so_coverage": 5,
+  "so_generic_share": 0.111
+ },
+ {
+  "id": "P9",
+  "title": "独立站选型：Shopify、自研、阿里国际站怎么选",
+  "line": "line2",
+  "qs": [
+   {
+    "n": 125,
+    "q": "外贸站用 shopify 还是自己开发，哪个后面更省心",
+    "jac": 0.071
+   },
+   {
+    "n": 132,
+    "q": "B2B 独立站和阿里国际站同时做会不会互相抢客",
+    "jac": 0.062
+   },
+   {
+    "n": 148,
+    "q": "外贸站要不要做 1688 同步，两边价格不一致怎么办",
+    "jac": 0.071
+   },
+   {
+    "n": 124,
+    "q": "独立站产品页要不要放价格，放了会不会被同行抄",
+    "jac": 0.154
+   }
+  ],
+  "avg_jac": 0.089,
+  "generic_share": 0.375,
+  "bing_top": [
+   "baike.baidu.com",
+   "zhuanlan.zhihu.com",
+   "zhihu.com",
+   "cnabke.com",
+   "chwang.com",
+   "toobey521.github.io"
+  ],
+  "ddg_top": [
+   "zhuanlan.zhihu.com",
+   "sohu.com",
+   "blog.csdn.net",
+   "cnblogs.com",
+   "toutiao.com",
+   "segmentfault.com"
+  ],
+  "so_top": [
+   "www.zhihu.com",
+   "www.wancili.com",
+   "www.shopify.com",
+   "www.sohu.com",
+   "post.smzdm.com",
+   "www.douyin.com"
+  ],
+  "so_empty": 0,
+  "so_coverage": 4,
+  "so_generic_share": 0.0
+ },
+ {
+  "id": "P10",
+  "title": "谷歌收录与降权：多久有流量、被降权怎么办",
+  "line": "line2",
+  "qs": [
+   {
+    "n": 126,
+    "q": "独立站上线后谷歌收录要多久，一个月能有多少自然流量",
+    "jac": 0.071
+   },
+   {
+    "n": 145,
+    "q": "独立站被谷歌降权了怎么恢复",
+    "jac": 0.071
+   },
+   {
+    "n": 135,
+    "q": "独立站要不要做博客，写行业文章真的能带来询盘吗",
+    "jac": 0.077
+   },
+   {
+    "n": 155,
+    "q": "独立站被同行恶意点击广告，预算烧得快怎么办",
+    "jac": 0.077
+   }
+  ],
+  "avg_jac": 0.074,
+  "generic_share": 0.571,
+  "bing_top": [
+   "baike.baidu.com",
+   "zhuanlan.zhihu.com",
+   "wenku.baidu.com",
+   "hanyuguoxue.com",
+   "thepaper.cn",
+   "zhihu.com"
+  ],
+  "ddg_top": [
+   "zhuanlan.zhihu.com",
+   "sohu.com",
+   "blog.csdn.net",
+   "10100.com",
+   "97z.net",
+   "seekclue.com"
+  ],
+  "so_top": [
+   "www.cifnews.com",
+   "www.douyin.com",
+   "www.sohu.com",
+   "blog.csdn.net",
+   "www.micronet.com.cn",
+   "zhidao.baidu.com"
+  ],
+  "so_empty": 0,
+  "so_coverage": 4,
+  "so_generic_share": 0.059
+ },
+ {
+  "id": "P11",
+  "title": "询盘成本与转化：一个询盘多少钱、表单怎么填",
+  "line": "line2",
+  "qs": [
+   {
+    "n": 133,
+    "q": "独立站客户从谷歌广告进来，一个询盘成本大概多少",
+    "jac": 0.0
+   },
+   {
+    "n": 128,
+    "q": "独立站询盘表单要填几项，填太多是不是没人提交",
+    "jac": 0.0
+   },
+   {
+    "n": 151,
+    "q": "独立站访客多但询盘少，问题一般出在哪",
+    "jac": 0.167
+   },
+   {
+    "n": 143,
+    "q": "独立站询盘跟进用表格还是要上 CRM",
+    "jac": 0.071
+   },
+   {
+    "n": 121,
+    "q": "工厂没有外贸业务员，独立站询盘来了谁来回",
+    "jac": 0.0
+   }
+  ],
+  "avg_jac": 0.048,
+  "generic_share": 0.514,
+  "bing_top": [
+   "baike.baidu.com",
+   "zhuanlan.zhihu.com",
+   "wenku.baidu.com",
+   "hanyuguoxue.com",
+   "thepaper.cn",
+   "zhihu.com"
+  ],
+  "ddg_top": [
+   "blog.csdn.net",
+   "toutiao.com",
+   "sohu.com",
+   "zhuanlan.zhihu.com",
+   "joinlitech.com",
+   "ctmon.com"
+  ],
+  "so_top": [
+   "www.toutiao.com",
+   "blog.csdn.net",
+   "www.douyin.com",
+   "www.wcccwl.com",
+   "www.163.com",
+   "www.sohu.com"
+  ],
+  "so_empty": 0,
+  "so_coverage": 5,
+  "so_generic_share": 0.042
+ },
+ {
+  "id": "P12",
+  "title": "外贸站技术配置：服务器、邮箱、资质",
+  "line": "line2",
+  "qs": [
+   {
+    "n": 142,
+    "q": "外贸站服务器放国内还是国外，放国内会不会打开慢",
+    "jac": 0.067
+   },
+   {
+    "n": 122,
+    "q": "独立站收询盘用什么邮箱，企业邮箱够不够用",
+    "jac": 0.077
+   },
+   {
+    "n": 141,
+    "q": "独立站要不要绑定公司域名邮箱，用 gmail 行不行",
+    "jac": 0.071
+   },
+   {
+    "n": 149,
+    "q": "独立站上线前要准备哪些资质，出口权是必须的吗",
+    "jac": 0.071
+   }
+  ],
+  "avg_jac": 0.072,
+  "generic_share": 0.517,
+  "bing_top": [
+   "baike.baidu.com",
+   "zhuanlan.zhihu.com",
+   "zhihu.com",
+   "wenku.baidu.com",
+   "hanyuguoxue.com",
+   "thepaper.cn"
+  ],
+  "ddg_top": [
+   "zhuanlan.zhihu.com",
+   "sohu.com",
+   "cloud.tencent.com",
+   "dakwp.com",
+   "cn.hostease.com",
+   "jx-it.com"
+  ],
+  "so_top": [
+   "www.zhihu.com",
+   "post.smzdm.com",
+   "juejin.cn",
+   "news.sohu.com",
+   "zhidao.baidu.com",
+   "cloud.tencent.com"
+  ],
+  "so_empty": 0,
+  "so_coverage": 4,
+  "so_generic_share": 0.111
+ },
+ {
+  "id": "P13",
+  "title": "多语言与关键词：语种顺序、翻译方式、图片风格",
+  "line": "line2",
+  "qs": [
+   {
+    "n": 123,
+    "q": "外贸独立站要不要做多语言，英语之外先做哪个语种",
+    "jac": 0.071
+   },
+   {
+    "n": 134,
+    "q": "外贸站的产品描述自己写还是找翻译，机器翻译能用吗",
+    "jac": 0.067
+   },
+   {
+    "n": 140,
+    "q": "外贸独立站做不锈钢制品，关键词怎么定",
+    "jac": 0.067
+   },
+   {
+    "n": 153,
+    "q": "独立站做家居用品，图片风格要按欧美还是中东",
+    "jac": 0.071
+   },
+   {
+    "n": 152,
+    "q": "外贸独立站能不能挂谷歌统计，怎么看哪个产品有人看",
+    "jac": 0.273
+   }
+  ],
+  "avg_jac": 0.11,
+  "generic_share": 0.41,
+  "bing_top": [
+   "baike.baidu.com",
+   "zhuanlan.zhihu.com",
+   "zhihu.com",
+   "cnabke.com",
+   "chwang.com",
+   "toobey521.github.io"
+  ],
+  "ddg_top": [
+   "zhuanlan.zhihu.com",
+   "sohu.com",
+   "toutiao.com",
+   "cnblogs.com",
+   "globalso.com",
+   "blog.csdn.net"
+  ],
+  "so_top": [
+   "www.chuhaibang.com",
+   "www.douyin.com",
+   "blog.csdn.net",
+   "www.cnblogs.com",
+   "www.sohu.com",
+   "www.wcccwl.com"
+  ],
+  "so_empty": 0,
+  "so_coverage": 5,
+  "so_generic_share": 0.0
+ },
+ {
+  "id": "P14",
+  "title": "信任与条款：实拍、评价、FOB/CIF、样品费",
+  "line": "line2",
+  "qs": [
+   {
+    "n": 127,
+    "q": "外贸独立站放工厂实拍视频，老外会不会觉得可信",
+    "jac": 0.0
+   },
+   {
+    "n": 146,
+    "q": "外贸站要不要放客户评价，老外会当真吗",
+    "jac": 0.077
+   },
+   {
+    "n": 137,
+    "q": "独立站发货条款怎么写，FOB 和 CIF 客户更认哪个",
+    "jac": 0.071
+   },
+   {
+    "n": 159,
+    "q": "独立站接单后样品费和运费谁承担，条款怎么写",
+    "jac": 0.077
+   },
+   {
+    "n": 156,
+    "q": "外贸站首页要不要放工厂地址，客户会来看厂吗",
+    "jac": 0.143
+   }
+  ],
+  "avg_jac": 0.074,
+  "generic_share": 0.447,
+  "bing_top": [
+   "baike.baidu.com",
+   "zhuanlan.zhihu.com",
+   "zhihu.com",
+   "cnabke.com",
+   "chwang.com",
+   "toobey521.github.io"
+  ],
+  "ddg_top": [
+   "zhuanlan.zhihu.com",
+   "sohu.com",
+   "toutiao.com",
+   "waimao.ai",
+   "ai-lumos.com",
+   "hicheng.net"
+  ],
+  "so_top": [
+   "www.micronet.com.cn",
+   "www.sohu.com",
+   "wenku.so.com",
+   "www.52by.com",
+   "m.dsxue.com",
+   "www.zhihu.com"
+  ],
+  "so_empty": 0,
+  "so_coverage": 5,
+  "so_generic_share": 0.0
+ },
+ {
+  "id": "P15",
+  "title": "客户怎么找你：WhatsApp、在线聊天、优惠券、合规",
+  "line": "line2",
+  "qs": [
+   {
+    "n": 139,
+    "q": "独立站要不要做 WhatsApp 入口，客户更习惯哪个",
+    "jac": 0.071
+   },
+   {
+    "n": 158,
+    "q": "外贸独立站要不要做在线聊天，客户时差怎么处理",
+    "jac": 0.067
+   },
+   {
+    "n": 154,
+    "q": "外贸站要不要做优惠券，B2B 客户吃这一套吗",
+    "jac": 0.067
+   },
+   {
+    "n": 157,
+    "q": "独立站做化工原料，危化品能不能在网上展示",
+    "jac": 0.077
+   },
+   {
+    "n": 136,
+    "q": "外贸独立站被恶意投诉侵权怎么办",
+    "jac": 0.154
+   },
+   {
+    "n": 144,
+    "q": "外贸独立站做汽配，产品型号几千个怎么分类",
+    "jac": 0.067
+   }
+  ],
+  "avg_jac": 0.084,
+  "generic_share": 0.435,
+  "bing_top": [
+   "baike.baidu.com",
+   "zhuanlan.zhihu.com",
+   "zhihu.com",
+   "cnabke.com",
+   "chwang.com",
+   "toobey521.github.io"
+  ],
+  "ddg_top": [
+   "zhuanlan.zhihu.com",
+   "sohu.com",
+   "blog.csdn.net",
+   "toutiao.com",
+   "blog.wotokol.com",
+   "infility.cn"
+  ],
+  "so_top": [
+   "www.douyin.com",
+   "www.sohu.com",
+   "bbs.fobshanghai.com",
+   "www.zhihu.com",
+   "www.cifnews.com",
+   "www.163.com"
+  ],
+  "so_empty": 0,
+  "so_coverage": 6,
+  "so_generic_share": 0.0
+ },
+ {
+  "id": "P16",
+  "title": "工业品官网参数与选型表（电机/减速机/泵/阀门/密封件）",
+  "line": "line3",
+  "qs": [
+   {
+    "n": 125,
+    "q": "做电机的，官网产品页要放选型表吗",
+    "jac": 0.0
+   },
+   {
+    "n": 147,
+    "q": "做减速机的，官网要不要放扭矩对照",
+    "jac": 0.0
+   },
+   {
+    "n": 131,
+    "q": "做工业泵的，官网要不要放性能曲线图",
+    "jac": 0.067
+   },
+   {
+    "n": 122,
+    "q": "做阀门管件的，官网要不要按压力等级分类",
+    "jac": 0.062
+   },
+   {
+    "n": 146,
+    "q": "做密封件的，官网要不要放工况选型建议",
+    "jac": 0.0
+   },
+   {
+    "n": 148,
+    "q": "做风机设备的，官网要不要放噪音数据",
+    "jac": 0.062
+   },
+   {
+    "n": 154,
+    "q": "做橡胶密封的，官网要不要放耐温耐压表",
+    "jac": 0.04
+   }
+  ],
+  "avg_jac": 0.033,
+  "generic_share": 0.135,
+  "bing_top": [
+   "baike.baidu.com",
+   "hgcha.com",
+   "dict.revised.moe.edu.tw",
+   "hanzipi.com",
+   "hanyuguoxue.com",
+   "paper.people.com.cn"
+  ],
+  "ddg_top": [
+   "b2bwiki.baidu.com",
+   "zhuanlan.zhihu.com",
+   "wenku.baidu.com",
+   "baike.baidu.com",
+   "sohu.com",
+   "zhihu.com"
+  ],
+  "so_top": [
+   "www.renrendoc.com",
+   "www.sohu.com",
+   "wangzhan.huangye88.com",
+   "www.docin.com",
+   "www.meikapu.com",
+   "wenku.so.com"
+  ],
+  "so_empty": 0,
+  "so_coverage": 7,
+  "so_generic_share": 0.034
+ },
+ {
+  "id": "P17",
+  "title": "加工制造官网怎么写能力上限与检测（焊接/铸造/热处理/冲压/注塑）",
+  "line": "line3",
+  "qs": [
+   {
+    "n": 135,
+    "q": "做焊接加工的，官网要不要写工艺能力上限",
+    "jac": 0.062
+   },
+   {
+    "n": 159,
+    "q": "做铸造件的，官网要不要放探伤检测说明",
+    "jac": 0.062
+   },
+   {
+    "n": 158,
+    "q": "做热处理加工的，官网要不要放硬度范围",
+    "jac": 0.0
+   },
+   {
+    "n": 143,
+    "q": "做陶瓷零件的，官网怎么讲清公差范围",
+    "jac": 0.0
+   },
+   {
+    "n": 155,
+    "q": "做五金冲压的，官网要不要放最小批量",
+    "jac": 0.0
+   },
+   {
+    "n": 150,
+    "q": "做注塑加工的，官网要不要放模具寿命说明",
+    "jac": 0.0
+   },
+   {
+    "n": 157,
+    "q": "做工业清洗剂的，官网要不要写 MSDS 获取方式",
+    "jac": 0.0
+   }
+  ],
+  "avg_jac": 0.018,
+  "generic_share": 0.111,
+  "bing_top": [
+   "baike.baidu.com",
+   "hgcha.com",
+   "dict.revised.moe.edu.tw",
+   "hanzipi.com",
+   "hanyuguoxue.com",
+   "paper.people.com.cn"
+  ],
+  "ddg_top": [
+   "zhuanlan.zhihu.com",
+   "sohu.com",
+   "wenku.baidu.com",
+   "b2bwiki.baidu.com",
+   "baike.baidu.com",
+   "antpedia.com"
+  ],
+  "so_top": [
+   "b2b.baidu.com",
+   "www.sohu.com",
+   "word.baidu.com",
+   "www.renrendoc.com",
+   "news.sohu.com",
+   "wenku.so.com"
+  ],
+  "so_empty": 0,
+  "so_coverage": 7,
+  "so_generic_share": 0.031
+ },
+ {
+  "id": "P18",
+  "title": "行业官网案例与视觉：工程案例、车间视频、色差与合规",
+  "line": "line3",
+  "qs": [
+   {
+    "n": 127,
+    "q": "做环保设备的，官网要不要放工程案例现场照片",
+    "jac": 0.0
+   },
+   {
+    "n": 132,
+    "q": "做传送设备的，官网视频拍车间还是拍成品",
+    "jac": 0.0
+   },
+   {
+    "n": 151,
+    "q": "做石材加工的，官网图片怎么避免色差质疑",
+    "jac": 0.0
+   },
+   {
+    "n": 126,
+    "q": "做玻璃钢制品的，官网图片怎么拍才看得出工艺",
+    "jac": 0.067
+   },
+   {
+    "n": 139,
+    "q": "做线缆的，官网要不要放认证和阻燃等级",
+    "jac": 0.0
+   },
+   {
+    "n": 140,
+    "q": "做涂装设备的，官网要不要写环保合规",
+    "jac": 0.0
+   },
+   {
+    "n": 152,
+    "q": "做包装机械的，官网要不要放产能测算",
+    "jac": 0.0
+   }
+  ],
+  "avg_jac": 0.01,
+  "generic_share": 0.111,
+  "bing_top": [
+   "baike.baidu.com",
+   "hgcha.com",
+   "dict.revised.moe.edu.tw",
+   "hanzipi.com",
+   "hanyuguoxue.com",
+   "paper.people.com.cn"
+  ],
+  "ddg_top": [
+   "sohu.com",
+   "cnblogs.com",
+   "b2bwiki.baidu.com",
+   "zhuanlan.zhihu.com",
+   "blog.csdn.net",
+   "thinkart.cn"
+  ],
+  "so_top": [
+   "www.sohu.com",
+   "www.toutiao.com",
+   "www.renrendoc.com",
+   "wenku.so.com",
+   "www.douyin.com",
+   "m.699pic.com"
+  ],
+  "so_empty": 0,
+  "so_coverage": 7,
+  "so_generic_share": 0.062
+ },
+ {
+  "id": "P19",
+  "title": "AI 本地部署要多少钱：预算、显卡、电费、旧服务器",
+  "line": "line4",
+  "qs": [
+   {
+    "n": 121,
+    "q": "公司想本地部署大模型，预算十万够不够",
+    "jac": 0.0
+   },
+   {
+    "n": 123,
+    "q": "本地跑 70B 模型至少要几张卡",
+    "jac": 0.0
+   },
+   {
+    "n": 134,
+    "q": "本地部署要不要配 GPU 服务器还是工作站就行",
+    "jac": 0.048
+   },
+   {
+    "n": 129,
+    "q": "本地部署大模型的电费一个月大概多少",
+    "jac": 0.0
+   },
+   {
+    "n": 140,
+    "q": "公司有旧服务器能不能直接拿来跑模型",
+    "jac": 0.0
+   },
+   {
+    "n": 122,
+    "q": "私有化部署大模型要不要买服务器机柜",
+    "jac": 0.08
+   },
+   {
+    "n": 130,
+    "q": "私有化部署需不需要专门的机房空调",
+    "jac": 0.059
+   }
+  ],
+  "avg_jac": 0.027,
+  "generic_share": 0.416,
+  "bing_top": [
+   "baike.baidu.com",
+   "puning.gov.cn",
+   "localsite.baidu.com",
+   "maps.baidu.com",
+   "pnzpw.com",
+   "pnfq.com"
+  ],
+  "ddg_top": [
+   "zhuanlan.zhihu.com",
+   "blog.csdn.net",
+   "linkmetax.com",
+   "zhihu.com",
+   "cloud.tencent.com",
+   "ainomam.com"
+  ],
+  "so_top": [
+   "blog.csdn.net",
+   "www.toutiao.com",
+   "post.smzdm.com",
+   "www.163.com",
+   "www.bilibili.com",
+   "developer.baidu.com"
+  ],
+  "so_empty": 0,
+  "so_coverage": 7,
+  "so_generic_share": 0.0
+ },
+ {
+  "id": "P20",
+  "title": "AI 本地部署怎么运维、怎么过合规（等保/授权/兜底/权限）",
+  "line": "line4",
+  "qs": [
+   {
+    "n": 136,
+    "q": "私有化部署一套要几个人维护",
+    "jac": 0.0
+   },
+   {
+    "n": 142,
+    "q": "私有化部署要不要做等保测评",
+    "jac": 0.0
+   },
+   {
+    "n": 148,
+    "q": "本地部署要不要买商业授权",
+    "jac": 0.0
+   },
+   {
+    "n": 158,
+    "q": "本地部署之后出现故障谁来兜底",
+    "jac": 0.0
+   },
+   {
+    "n": 153,
+    "q": "本地部署要开哪些端口，网络安全怎么把关",
+    "jac": 0.0
+   },
+   {
+    "n": 147,
+    "q": "私有化部署的数据备份怎么做",
+    "jac": 0.045
+   },
+   {
+    "n": 138,
+    "q": "部署之后数据存在哪里，能不能审计",
+    "jac": 0.067
+   },
+   {
+    "n": 155,
+    "q": "私有化部署能不能做到只让管理层用",
+    "jac": 0.0
+   },
+   {
+    "n": 151,
+    "q": "私有化部署之后能不能换模型不换系统",
+    "jac": 0.087
+   },
+   {
+    "n": 125,
+    "q": "私有化部署之后模型怎么更新，要停机吗",
+    "jac": 0.087
+   },
+   {
+    "n": 159,
+    "q": "私有化部署能不能接公司自己的账号登录",
+    "jac": 0.053
+   }
+  ],
+  "avg_jac": 0.031,
+  "generic_share": 0.284,
+  "bing_top": [
+   "zhihu.com",
+   "jingyan.baidu.com",
+   "zhidao.baidu.com",
+   "baike.baidu.com",
+   "blog.csdn.net",
+   "puning.gov.cn"
+  ],
+  "ddg_top": [
+   "zhuanlan.zhihu.com",
+   "blog.csdn.net",
+   "cloud.tencent.com",
+   "docs.pingcode.com",
+   "eyun.baidu.com",
+   "developer.baidu.com"
+  ],
+  "so_top": [
+   "blog.csdn.net",
+   "www.cnblogs.com",
+   "eyun.baidu.com",
+   "www.hr-soft.cn",
+   "post.smzdm.com",
+   "wenku.csdn.net"
+  ],
+  "so_empty": 0,
+  "so_coverage": 11,
+  "so_generic_share": 0.0
+ }
+]
