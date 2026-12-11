@@ -118,6 +118,7 @@ $tv = 'F:\cc\vp\models\tts_venv\Scripts\python.exe'
 4. 锐度：Laplacian 方差 ≥ 80（1080 颗粒版实测 85～100；裸 768 约 60；lanczos 拉伸只有 21）。
 5. 声音：与原声包络相关 r > 0.95 且零滞后；最静帧不为 0。
 6. 音轨相关性 ≈ -0.017 的那种必须丢弃（说明用了 H3 输出）。
+7. **内容对不对（P0-1 念稿闸）**：成片音轨回听转写，与台词稿逐句比对；漏句/念错必须拦下重出，不允许"画面包络都合格、念错一句照发"。走 `scripts/voice_gate.py`，明细写 JSON，rc=1 即未过闸。
 
 ## 已踩死的坑
 - 方图直塞竖版 → 横向压 43%；首次提示词不写锁机位 → 缓推。
@@ -337,6 +338,7 @@ TTS **不适合**：第一人称的"老板自己说话"。原因不是音质，�
 | 6 | 超分 1080 | `upscale_realesrgan.py --final 1080` | 1.52s/帧，90 帧 137s |
 | 7 | 竖版合成 | `compose_vertical.py` | 90 帧 60s |
 | 8 | 编码 + 响度 | ffmpeg crf17 + alimiter | -16.05 LUFS / TP -1.99 |
+| 9 | 念稿闸（回听） | `scripts/voice_gate.py --video <成片.mp4> --script <shots.json|say.txt>` | 逐句相似度 ≥0.80；漏句/念错拦下，rc=1 不许交付 |
 
 **坑 1（本次最花时间的一条）：8190 上跑的到底是谁**
 本机 8190 的常驻服务由 `standalone-env\python.exe` 启动（torch 2.8.0+cu128，**不是** .venv）。
