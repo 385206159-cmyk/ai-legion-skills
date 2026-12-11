@@ -246,14 +246,14 @@ def sc_case(img, t, p, dh=None):
         (0.34, "14B", "11 G 起步", "12 G 紧张 / 16 G 稳", (150, 110, 40)),
         (0.52, "32B", "24 G 起", "没有 24 G 别碰", RED),
     ]
-    y0 = 330
+    y0 = 322
     d = ImageDraw.Draw(img, "RGBA")
     for i, (pq, name, need, note, col) in enumerate(rows):
         q = g.ease((p - pq) / 0.2)
         if q <= 0:
             continue
-        y = y0 + i * 180
-        d.rounded_rectangle([LX, y, LX + 1500, y + 150], 12,
+        y = y0 + i * 172
+        d.rounded_rectangle([LX, y, LX + 1500, y + 142], 12,
                             fill=(255, 255, 255, int(200 * q)), outline=col + (int(160 * q),), width=2)
         fade_text(img, (LX + 34, y + 34), name, F(F_BOLD, 62), col, q)
         fade_text(img, (LX + 250, y + 46), need, F(F_BOLD, 44), INK, q)
@@ -266,7 +266,7 @@ def sc_case(img, t, p, dh=None):
 
     if p > 0.72:
         q = g.ease((p - 0.72) / 0.22)
-        fade_text(img, (LX, 900), "同一个模型，量化方式不同，卡就不是同一张卡。", F(F_REG, 32), INK2, q)
+        fade_text(img, (LX, 834), "同一个模型，量化方式不同，卡就不是同一张卡。", F(F_REG, 32), INK2, q)
 
 
 # ---------------- S6 收口 ----------------
@@ -409,7 +409,8 @@ def main():
         ncap = max(1, c1 - c0)
         t_next = onsets[si + 1] if si + 1 < len(onsets) else total
         frac = (t - onsets[si]) / max(0.4, t_next - onsets[si])
-        p = min(1.0, max(0.0, (min(si, c1 - 1) - c0 + min(1.0, frac)) / ncap))
+        frac_eff = min(1.0, frac * 2.2)  # 句内前 45% 就把该句的元素出齐，别等到句尾才动
+        p = min(1.0, max(0.0, (min(si, c1 - 1) - c0 + frac_eff) / ncap))
         if seg == 0 or seg == len(tl) - 1:
             # 首尾两场是钩子/收尾，元素必须早出齐，不能跟着长句慢慢来
             p = min(1.0, max(0.0, (t - s) / max(0.5, durs[seg] * 0.34)))
@@ -442,7 +443,12 @@ def main():
             if t >= o:
                 si = k
         cap = CAPTIONS[si].rstrip("。")
-        lines = wrap(cap, fcap, 1560)
+        # 字幕永远压成一行：字号自适应缩，避免两行时框变高压住正文
+        fs = 42
+        while fs > 26 and F(F_BOLD, fs).getlength(cap) > 1540:
+            fs -= 2
+        fcap = F(F_BOLD, fs)
+        lines = [cap]
         d = ImageDraw.Draw(img, "RGBA")
         box_h = 40 + len(lines) * 56
         d.rounded_rectangle([180, 938 - box_h + 40, W - 180, 938 + 40], 10, fill=(24, 24, 26, 232),
