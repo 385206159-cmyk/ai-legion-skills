@@ -46,7 +46,7 @@
 H3 / local-biz 出底板（1080×1920）
    → ASR 逐字时间戳（引擎内置 SenseVoice；本机 sherpa-onnx 兜底）
    → 四模式排版（按第 2 问选 Cairo 引擎腿 或 Remotion 腿；历史片复用 HyperFrames）
-   → 混音（音效总线 + 五轨，参数见 SKILL.md 第 5 节）
+   → 混音（voice 原样 + 合成音效总线；五轨电平门槛见 SKILL.md 第 5 节与 creed 三）
    → 过 viral-edit-creed 节奏/留存门槛 + 本 skill 第 6 节 final 清单
    → 进 pub_queue 发布
 ```
@@ -55,6 +55,7 @@ H3 / local-biz 出底板（1080×1920）
 - **遮罩**：RVM onnx 已在位（`运行资源/assets/rvm_mobilenetv3_fp32.onnx`），也可走 `birefnet-gpu-matte` 出 alpha；面朝方向定卡片侧（人偏左→卡右下，人偏右→卡左下）。
 - **B 面片段**：Remotion/HyperFrames 出的 2–4s 片段叠进人像段后，仍要过 `sync_gate.py` 与节拍对齐闸门；透明片段先保留 alpha 用 ffmpeg `overlay` 叠层，直发再转 h264。
 - **合规闸**：片内不出现域名/二维码/电话/微信/"看主页"话术，只露品牌名；AIGC 标识只在发布页勾选；客户 logo / 产品界面必须用原件，禁止拼假。
+- **混音轨落地（Cairo 引擎实测）**：引擎混音只有两条合成源——`voice.wav`（人声 + 用户自带 BGM，一个字节不动）与 `fx` 合成音效总线（点位音效/拟音，增益 0.6×0.6≈0.36）；`mix = voice + fx·0.36`，封装再过采样限幅（`LIMIT`）+ 末 1.5s 淡出。creed 的**五轨**（人声/BGM/点位音效/拟音/环境底噪）是通用完播门槛，引擎不逐轨分离；环境底噪不在引擎内合成，靠底板与门槛兜底。
 
 ## 5. Cairo 引擎腿 vs Remotion 腿分工边界
 
