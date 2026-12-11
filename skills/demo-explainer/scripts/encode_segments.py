@@ -107,6 +107,11 @@ def build(ep, seg, fast=False):
                                seg.get("cap"), seg.get("side", "left"))
         return encode(ep, seg["name"], fn, seg["dur"], audio, fast=fast)
     fn = getattr(R, seg["fn"])
+    if seg["fn"] == "seg_probe" and (seg.get("title") or seg.get("cap")):
+        kw = {k: seg[k] for k in ("title", "sub", "cap", "tag", "full") if seg.get(k)}
+
+        def fn(t, dur):
+            return R.seg_probe(t, dur, **kw)
     return encode(ep, seg["name"], fn, seg["dur"], audio, fast=fast)
 
 

@@ -1,0 +1,94 @@
+[
+ {
+  "name": "0_result",
+  "type": "seg",
+  "fn": "seg_probe",
+  "dur": 7.81,
+  "tts": "result",
+  "ch": "00",
+  "title": "跑完了 · 15.4G / 16G",
+  "tag": "结果 / RESULT",
+  "cap": "十四 B 的模型，十六 G 的卡，跑完了",
+  "sub": "RTX 4070 Ti SUPER · 16 GB · 本机实测 · 采样 0.4s",
+  "audio": "C:\\Users\\李宜晋\\Doubao\\chats\\2026-11-25\\new-chat-19\\科普003_v3_结果式\\work\\tts\\result.mp3",
+  "full": true
+ },
+ {
+  "name": "1_cost",
+  "type": "seg",
+  "fn": "seg_fail",
+  "dur": 7.06,
+  "tts": "cost",
+  "audio": "C:\\Users\\李宜晋\\Doubao\\chats\\2026-11-25\\new-chat-19\\科普003_v3_结果式\\work\\tts\\cost.mp3"
+ },
+ {
+  "name": "2_tool",
+  "type": "plate",
+  "dur": 9.3,
+  "tts": "tool",
+  "path": "F:\\cc\\products\\ai-legion-skills\\skills\\demo-explainer\\library\\hw\\hw-03.png",
+  "title": "工具 · 就三样",
+  "keys": [
+   "四位量化 14B · 权重 7G",
+   "4070 Ti SUPER · 16G",
+   "上下文压到 4K"
+  ],
+  "tag": "工具 / TOOL",
+  "ch": "02",
+  "cap": "工具就三样，余下九个 G 全给缓存和上下文",
+  "side": "left",
+  "audio": "C:\\Users\\李宜晋\\Doubao\\chats\\2026-11-25\\new-chat-19\\科普003_v3_结果式\\work\\tts\\tool.mp3"
+ },
+ {
+  "name": "3_step1",
+  "type": "seg",
+  "fn": "seg_calc",
+  "dur": 7.78,
+  "tts": "step1",
+  "audio": "C:\\Users\\李宜晋\\Doubao\\chats\\2026-11-25\\new-chat-19\\科普003_v3_结果式\\work\\tts\\step1.mp3"
+ },
+ {
+  "name": "4_step2",
+  "type": "plate",
+  "dur": 8.41,
+  "tts": "step2",
+  "path": "F:\\cc\\products\\ai-legion-skills\\skills\\demo-explainer\\library\\rack\\rack-02.png",
+  "title": "验收 · 探针 15.5G",
+  "keys": [
+   "峰值 ≤ 15.5G → 上下文压住了",
+   "超 15.5G → 回退重压上下文",
+   "只剩 0.5G 余量，是正常水位"
+  ],
+  "tag": "实操 2 / VERIFY",
+  "ch": "04",
+  "cap": "装完先跑探针，峰值压在十五点五 G 以内才算过",
+  "side": "left",
+  "audio": "C:\\Users\\李宜晋\\Doubao\\chats\\2026-11-25\\new-chat-19\\科普003_v3_结果式\\work\\tts\\step2.mp3"
+ },
+ {
+  "name": "5_bound",
+  "type": "seg",
+  "fn": "seg_vs",
+  "dur": 7.4,
+  "tts": "bound",
+  "audio": "C:\\Users\\李宜晋\\Doubao\\chats\\2026-11-25\\new-chat-19\\科普003_v3_结果式\\work\\tts\\bound.mp3"
+ },
+ {
+  "name": "6_cta",
+  "type": "person",
+  "dur": 4.47,
+  "tts": "cta",
+  "frames": "work/v2/h3cta",
+  "hold": "work/v2/h3cta/f_0050.png",
+  "ch": "06",
+  "title": "对照表 · 评论区",
+  "keys": [
+   "回「显存」两个字",
+   "我直接发你",
+   "16G / 24G 都给范围"
+  ],
+  "tag": "收尾 / CTA",
+  "cap": "对照表整理好了，评论区回「显存」我发你",
+  "audio": "C:\\Users\\李宜晋\\Doubao\\chats\\2026-11-25\\new-chat-19\\科普003_v3_结果式\\work\\tts\\cta.mp3"
+ }
+]

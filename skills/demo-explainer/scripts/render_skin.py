@@ -244,12 +244,14 @@ def seg_fail(t, dur):
 
 
 # ---------------- seg: probe ----------------
-def seg_probe(t, dur):
+def seg_probe(t, dur, title=None, sub=None, cap=None, tag="实测 / 本机真跑", full=False):
+    """真数据曲线段。title/sub/cap 可覆盖默认文案；full=True 一开场就画完整曲线
+    （结果式脚本第一段必须用 full，观众第一眼看到的是"已经跑完的图"，不是重新爬坡）。"""
     im = bg_canvas()
     d = ImageDraw.Draw(im, "RGBA")
-    topbar(d, "实测 / 本机真跑", "02:%04.1f" % t)
-    d.text((80, 92), "真跑一次，看它到底吃多少", font=F(FB, 54), fill=TXT)
-    d.text((80, 162), "RTX 4070 Ti SUPER · 16 GB · 采样间隔 0.4s", font=F(FR, 22), fill=DIM)
+    topbar(d, tag, "02:%04.1f" % t)
+    d.text((80, 92), title or "真跑一次，看它到底吃多少", font=F(FB, 54), fill=TXT)
+    d.text((80, 162), sub or "RTX 4070 Ti SUPER · 16 GB · 采样间隔 0.4s", font=F(FR, 22), fill=DIM)
 
     # 图表框
     panel(d, [80, 220, 1840, 800], 16)
@@ -263,7 +265,7 @@ def seg_probe(t, dur):
     ytop = gy1 - (gy1 - gy0)
     d.line([(gx0, ytop), (gx1, ytop)], fill=(229, 83, 61, 150), width=2)
 
-    frac = min(1.0, t / max(0.1, dur - 0.5))
+    frac = min(1.0, t / 1.2) if full else min(1.0, t / max(0.1, dur - 0.5))
     seg = curve_at(frac)
     n = len(seg)
     if n >= 2:
@@ -276,9 +278,15 @@ def seg_probe(t, dur):
         # 面积
         poly = pts + [(pts[-1][0], gy1), (pts[0][0], gy1)]
         d.polygon(poly, fill=(242, 181, 68, 26))
-        d.ellipse([pts[-1][0] - 8, pts[-1][1] - 8, pts[-1][0] + 8, pts[-1][1] + 8],
+        # 定格后不能死图：末点做呼吸脉冲（结果段常定格 4~6s）
+        pulse = 1.0 + 0.45 * (0.5 + 0.5 * math.sin(t * 5.0))
+        rr = 8 * pulse
+        d.ellipse([pts[-1][0] - rr * 2.4, pts[-1][1] - rr * 2.4,
+                   pts[-1][0] + rr * 2.4, pts[-1][1] + rr * 2.4],
+                  outline=(255, 236, 200, int(70 + 60 * math.sin(t * 5.0))), width=2)
+        d.ellipse([pts[-1][0] - rr, pts[-1][1] - rr, pts[-1][0] + rr, pts[-1][1] + rr],
                   fill=(255, 236, 200))
-        cur = seg[-1]
+        cur = seg[-1] if not full else max(seg)
     else:
         cur = V[0]
 
@@ -292,7 +300,7 @@ def seg_probe(t, dur):
     bottom = "峰值 %d MiB / 16376 MiB    剩余 %d MiB" % (peak, 16376 - peak)
     d.text((gx0, gy1 + 18), bottom, font=F(FR, 24), fill=(196, 203, 212))
 
-    caption(im, "真跑一次：峰值 15.4 G，16G 的卡只剩 0.6 G")
+    caption(im, cap or "真跑一次：峰值 15.4 G，16G 的卡只剩 0.6 G")
     return im
 
 
