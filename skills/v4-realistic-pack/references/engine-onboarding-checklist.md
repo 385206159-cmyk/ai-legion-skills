@@ -36,6 +36,7 @@ python prep.py
 ### 步骤 3 · 写 `story.py`
 按四模式分段：每段 = 锚点 `w()` + 段落区间 + 绘制函数 + 注册到 `BEHIND`/`FRONT`/`BOARDS` + 音效（见第 4 节骨架）。
 布局坐标一律按竖版 `1080×1920` 区域/字号/安全区，见 [`vertical-9x16.md`](vertical-9x16.md)；不要照搬上游示例期的横版像素值。
+可直接复制照填的竖版骨架（H/A/B/C 四段、坐标已预填）：[`story_vertical_template.py`](story_vertical_template.py)；组件签名与横版残留点备忘：[`vertical-story-template.md`](vertical-story-template.md)。
 
 ### 步骤 4 · build（拼 reel + 锚点校验 + 写 meta）
 ```
@@ -83,6 +84,8 @@ python make.py final 6
 | `LINES` | 字幕表 `(识别原文, 显示文本|None)` | 识别原文逐字照抄 `timeline.txt`（错字也照抄）；显示文本再纠正错字/加标点；正式期末条为「拜拜」；无收尾词时引擎按末字时刻兜底（已容错） |
 
 ## 4. `story.py` 写法骨架（对照示例期改写）
+
+可直接复制到 `_工程代码\story.py` 的竖版可运行骨架见 [`story_vertical_template.py`](story_vertical_template.py)；下列为规则要点。
 
 - **锚点**：`T = w('识别词')`；同词多次出现用 `w('词', after=某锚点)` 取后面那次。
 - **段落区间**：`H1 = (0.0, T_NMK - 0.1)`；段尾 0.3s 统一淡出。
