@@ -68,6 +68,8 @@
 >
 > **剩余缺口（正式期 story 编排层，非引擎阻塞）**：①`BOARDS` 切换板、`PILLS` 胶囊行、`FRONT` 卡片与 `tyd_outro.py` 结尾卡仍是横版坐标/尺寸，正式期按 `vertical-9x16.md` 竖版区域重排（组件可复用，布局在每期 `story.py`）；②部分组件默认边条值（`left_scrim x1=900`/`right_scrim x0=1050`/`top_scrim y1=640`/右下水印 `H-44`）竖版按需传参覆盖；③探针片底部自带旧包装字幕，正式期须用干净底板。
 >
+> **A 机分担评估（2026-12-12 实测）**：A 机 `DESKTOP-N58VTC3`（双网卡 `192.168.3.100` / `192.168.50.3`）心跳新鲜、8188 ComfyUI 正常、3060 12G 空闲约 9.57G；硬件 i7-4790K（4 核 8 线程）、31.8G 内存、Win10 IoT LTSC 19044。**当前为零 v4 环境**：仅 Python 3.11.9（无 3.12），无引擎副本、无 Cairo/onnxruntime 依赖、无 ASR/RVM 模型与字体。适配判断：v4 腿全程纯 CPU（Cairo 离屏 + onnxruntime CPU + ffmpeg），GPU 用不上、内存充足，理论可复现本机探针闭环；但 4790K 单核弱、4C8T 并行有限，逐帧渲染偏慢；远程只有 `_acmd` 脚本文件队列 + SMB，无 SSH/WinRM；且属办公机，进程必须无窗口后台、限并发。**分配结论**：本机（B 机）承担 prep/build/dry/预览/验收等交互段；A 机仅在本机 CPU 长期被占、需夜间批量排队时，分担 matte 逐帧抠像与 final 分段渲染；当前不在 A 机部署 v4 环境。
+
 > 边界：venv、模型、RVM、字体、vendor 上游源码全部在 `vendor/`（gitignore 排除），**不入库、不分发**；入库的只有 skill 文档与 Remotion 组件源码。
 
 ## 4. 资产重复与收敛建议
