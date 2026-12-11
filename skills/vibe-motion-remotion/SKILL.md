@@ -79,6 +79,14 @@ description: 用「代码渲染」做动效视频（Vibe Motion / Remotion / Thr
 - **地图动画**：候选新场景，接高德地图 API 做区位/覆盖航线动画；与现有 `threejs-earth-render` 的地球航线不重复。
 - **透明底片段**：需叠在人像/卡片段时出带 alpha 的 mov，保留通道后用 ffmpeg `overlay` 叠层；直发抖音再转 h264。
 
+## 开源上游选型目录
+
+本地 `upstream/` 7 个组件覆盖不了的通用文字动效、转场、着色器、界面演示与整片模板，去开源社区挑；已核实清单分 A 可接入 / B 仅参考 / C 待复核三档，含星标、许可、依赖与接入方式，见 `references/open-source-catalog.md`。
+
+- 优先 A 档：**Remocn/remocn**（935 MIT 组件，文字/转场/着色器/界面模拟）、**remotion-kinetic-kit**（钩子句/痛点/权益卡原语）、SwiftClip / RenderComp / remotion-scenes（MIT 模板与场景）。
+- B 档（非商用或无 LICENSE）只看思路不搬源码：anything2explainer、reactvideoeditor/remotion-templates、remotion-bits。
+- 取用纪律：上游依赖与整仓 TSX 不进军团仓库；出片时克隆到临时项目挑组件落本地，保留出处与许可署名。
+
 ## 建模质量观
 
 Remotion 成片差距不只是代码水平，还包括审美与导演节奏（运镜、缓动、节拍对齐）。环境或约束类问题，优先在提示词里把需求、参考、边界讲清，用约束兜底；不要反复折腾环境当解法。
