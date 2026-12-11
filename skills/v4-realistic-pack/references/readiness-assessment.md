@@ -56,11 +56,11 @@
 | Python 版本 | 上游指定 Python312 | 已用户目录安装 3.12.8；隔离 venv 建于 vendor `运行资源/.venv`（py311 装 numpy 2.5.4 不可行，上限 2.4.6） | ✅ |
 | 依赖 pin 版本 | pycairo 1.29.2 / numpy 2.5.4 / Pillow 13.0.0 / opencv-python 5.0.0.93 / onnxruntime 1.20.1 | venv 内一次装齐 | ✅ |
 | Cairo 后端 | 画布绘制核心 | pycairo win wheel 自带 cairo DLL；1920×1080 ARGB32 离屏画底/黄块/圆角卡并 `write_to_png` 出图，numpy↔cv2 编码往返 True；系统 `libcairo-2.dll` 缺失不影响 | ✅ |
-| ASR 语音模型 | SenseVoice int8 onnx + tokens | 已从 HF 下载到 vendor `运行资源/asr/`：`model.int8.onnx` 228.2MB、`tokens.txt` 25055 条；`InferenceSession` 载入成功，metadata `neg_mean`/`inv_stddev`/`lfr_window_size=7`/`lfr_window_shift=6` 可读，输入 `x/x_length/language/text_norm`、输出 `logits` | ✅ |
+| ASR 语音模型 | SenseVoice int8 onnx + tokens | 已从 HF 下载到 vendor `运行资源/asr/`：`model.int8.onnx` 228.2MB、`tokens.txt` 25055 条；`InferenceSession` 载入成功，metadata `neg_mean`/`inv_stddev`/`lfr_window_size=7`/`lfr_window_shift=6` 可读，输入 `x/x_length/language/text_norm`、输出 `logits`；prep 全链路（16k 单声道 → fbank/LFR → 推理 → 逐字时间戳）已用现有 30s 成片实测出 11 句时间线、94 token，识别错字与预期一致（LINES 照抄再纠正） | ✅ |
 | RVM 抠图模型 / 四套字体 / 结尾卡 | 遮罩与排版资源 | vendor `运行资源/assets` 在位（`models/rvm_mobilenetv3_fp32.onnx` 14.98MB、六套字体、`tyd_outro.py`）；`config.py` 的 `ASSETS`/`ASR_DIR` 已指本地路径 | ✅ |
 | 引擎模块冒烟 | 核心库可 import | `config`/`lib`/`build_reel`/`reel_tail`/`make` 可导入；matte 的 RVM 文件报错已消除 | ✅ |
 
-> 结论：**Python+Cairo 引擎环境已就位，依赖、Cairo 离屏渲染、ASR/RVM 模型均可加载**。冒烟剩余的 `meta.json` / `streams` 类报错均为运行期缺本期口播原片与构建产物（需先 `make build` 生成 `_work/meta.json`、`prep` 抽帧出时间戳），不是环境缺包。端到端跑出完整成片待有本期素材后按 `make final` 流程执行。
+> 结论：**Python+Cairo 引擎环境已就位，依赖、Cairo 离屏渲染、ASR/RVM 模型均可加载**。冒烟剩余的 `meta.json` / `streams` 类报错均为运行期缺本期口播原片与构建产物（需先 `prep.py` 抽帧出 ASR 时间戳，再 `make.py build` 生成 `_work/meta.json`），不是环境缺包。端到端跑出完整成片待有本期素材后按 `prep → build → matte → dry → final` 执行。
 >
 > 边界：venv、模型、RVM、字体、vendor 上游源码全部在 `vendor/`（gitignore 排除），**不入库、不分发**；入库的只有 skill 文档与 Remotion 组件源码。
 
@@ -88,5 +88,5 @@
 
 - **P0 立即用**：规矩、四模式配比、钩子七要素、设计系统、验收清单、竖版换算；23 配方作为选题与动效灵感库。无需装任何环境。
 - **P1 收敛去重**：按第 4 节把两份 v4 规矩的维护面归到 pack，creed 只留链接，避免数值漂移。
-- **P2 复刻上游引擎（已闭环 2026-12-11）**：Python 3.12.8 隔离 venv、五 pin 依赖、Cairo 离屏渲染、SenseVoice int8 ASR 模型、RVM 模型与字体全部就位并通过探针；`config.py` 已指本地 vendor 资源。端到端出片待本期口播原片，按 `make build → prep → matte → final` 执行。
-- **P3 补 Remotion 组件（本轮进行中）**：对照 23 配方覆盖表，把高频缺口动效补成 props 化原语（印章落定、状态卡错峰、光标点击、评级归档）；连线图/心形/设置面板/文件扫描类 B 档思路本轮不复刻。
+- **P2 复刻上游引擎（已闭环 2026-12-11）**：Python 3.12.8 隔离 venv、五 pin 依赖、Cairo 离屏渲染、SenseVoice int8 ASR 模型、RVM 模型与字体全部就位并通过探针；`config.py` 已指本地 vendor 资源。端到端出片待本期口播原片，按 `prep → build → matte → dry → final` 执行。
+- **P3 补 Remotion 组件（已闭环 2026-12-11）**：对照 23 配方覆盖表，把高频缺口动效补成 props 化原语（印章落定、状态卡错峰、光标点击、评级归档）；连线图/心形/设置面板/文件扫描类 B 档思路本轮不复刻。
