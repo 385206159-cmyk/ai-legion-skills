@@ -109,3 +109,25 @@ kind：`pop`（卡片/图标）/ `hit`（大字每字；重拍 0.65–1.0）/ `w
 - 人像遮罩：RVM 模型已在套件 `运行资源\assets\rvm_mobilenetv3_fp32.onnx`，可用 `birefnet-gpu-matte` 或 RVM 出 alpha，做"字在身后"。
 - 面朝方向与侧边留白决定卡片放哪侧：人物偏左 → 卡放右下；人物偏右 → 卡放左下。
 - 竖版坐标、字号、安全区换算见 `references/vertical-9x16.md`。
+
+
+## 本机落地：数字人竖版包装（2026-12-11 实测）
+
+**环境前置（一次性）**
+1. `F:\AI漫剧生产线\工具\py311\python.exe -m pip install pycairo` —— 引擎所有出图靠 cairo。
+2. 字体注册：把 `运行资源\assets\fonts` 拷到 `%LOCALAPPDATA%\Microsoft\Windows\Fonts` 并写 HKCU Fonts 注册表；**cairo 认不出 OTF 的 "Noto Sans CJK SC" 族名**，本机可用族名是已装的 `Noto Sans SC`，所以 lib.py 的 `SANS / SERIF / MONO` 需要换成本机真实族名，否则整屏豆腐块（实测 `Noto Sans CJK SC` 全变方框、`Noto Sans SC` 正常）。PIL 直读 OTF 文件路径不受影响。
+3. `tyd_outro.py` 必须从 `运行资源\assets` 拷进 `_工程代码`，否则 `reel_head` 导入即 `ModuleNotFoundError`。
+4. `reel_head` 导入时会 ffprobe 读 `config.SRC_NAME`，所以模块级导入必须配一条真实原片，不能空跑。
+
+**抠像（RVM onnx，CPU）**
+- 输入 `src` 用整帧（1080×1080 也吃），`downsample_ratio` 传 0.25 让模型内部缩放；**递归状态必须用 `np.zeros((1,1,1,1))` 占位**，自己按通道数/尺寸造状态会报 `invalid expand shape`。
+- 输出 `fgr` 直接用（已去背景色污染），`pha` 硬化 `clip((a-0.06)/0.78)` 再上采样，边缘才不糊。
+
+**竖版排版板（9:16 1080×1920）**
+- 底色竖向渐变 #0E1117→#05070A + 头顶暖光 + 90px 细网格 + 暗角；人物 1000×1000 居中下置，底部 150px 渐隐进底色，避免方图硬切边。
+- 钩子用 Black 152px 逐字打出（0.30s 起、每字 +0.055s），黄色 12px 下划 0.62–0.95s 擦出，副行 52px 1.0s 后淡入；顶部小标 + 等宽帧标，保证"任何时刻至少一个元素在动"。
+
+**交付闸（新增，源自旧试片事故）**
+- **人设/服装一致性闸**：H3 或任何多镜拼接，必须抽首、中、尾帧比对同一人同一套衣服；本机旧 5s 试片在 40→60 帧之间从灰布衫换成深蓝西装，属于身份/服装漂移，整条判废。
+- 静音闸：`ffprobe` 有 audio 轨 + `volumedetect` mean_volume ≥ -24dB，纯画面预览也要有声。
+- 前 0.6s 内必须见大字，否则按 viral-edit-creed 判废。
