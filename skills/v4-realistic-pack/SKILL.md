@@ -74,7 +74,7 @@ kind：`pop`（卡片/图标）/ `hit`（大字每字；重拍 0.65–1.0）/ `w
 - [ ] 每个 B 段：窗口不是黑屏/空白；文字不溢出；人像小窗里有脸；右下有来源标注（真实/示意）。
 - [ ] 每个 A 段：至少一个元素；卡在人物空的那一侧；同侧有 scrim。
 - [ ] 字幕与录音一致、错字已纠正、无方块字；英文小标签只用 ASCII（✓、emoji 用图标画）。
-- [ ] 成片：1920×1080、帧率=原片、帧数=dur×fps、真峰 ≤−1.0 dBFS、响度与原片差 ≤1 dB。
+- [ ] 成片：1080×1920、帧率=原片、帧数=dur×fps、真峰 ≤−1.0 dBFS、响度与原片差 ≤1 dB。
 - [ ] 原画质：没调色、没推拉、没缩放人物。
 
 ## 7. 必踩的坑（照这张表躲）
@@ -99,8 +99,8 @@ kind：`pop`（卡片/图标）/ `hit`（大字每字；重拍 0.65–1.0）/ `w
   - `原始套件\模板工程\_工程代码\`：`config.py` 与 `story.py` 每期改，其余引擎不动（reel_head/reel_tail/lib/asr/matte/audio/mux/run_all）
   - `现有扩展\23组动作配方\` + `现有扩展\motion\`（组件、catalog、sfx）
   - `运行资源\assets\`：RVM 人像遮罩模型、四套字体、`tyd_outro.py`、`setup_resources.py`
-- 本机环境（2026-12-11 P2 已闭环）：Python 3.12.8 隔离 venv 建于 `运行资源/.venv`，五 pin 依赖（pycairo 1.29.2 / numpy 2.5.4 / Pillow 13.0.0 / opencv-python 5.0.0.93 / onnxruntime 1.20.1）装齐；pycairo win wheel 自带 cairo DLL，离屏 1080p 渲染通过；SenseVoice int8 ASR 模型（228MB / 25055 tokens）与 RVM 模型、六套字体就位，`config.py` 的 `ASSETS`/`ASR_DIR` 已指本地 `运行资源`。详见 `references/readiness-assessment.md` 第 3 节。
-- 结论：**规则层与引擎环境均已就位**；端到端出片只差本期口播原片，按 `prep → build → matte → dry → final` 执行。无素材时也可把四模式+锚定+设计系统搬到 Remotion 腿或人工剪辑。
+- 本机环境（2026-12-11 P2 闭环；2026-12-12 竖版探针闭环）：Python 3.12.8 隔离 venv 建于 `运行资源/.venv`，五 pin 依赖（pycairo 1.29.2 / numpy 2.5.4 / Pillow 13.0.0 / opencv-python 5.0.0.93 / onnxruntime 1.20.1）装齐；pycairo win wheel 自带 cairo DLL，离屏渲染通过；SenseVoice int8 ASR 模型（228MB / 25055 tokens）与 RVM 模型、六套字体就位，`config.py` 的 `ASSETS`/`ASR_DIR` 已指本地 `运行资源`。引擎常量/滤镜/字幕层已竖版化（1080×1920），探针片端到端出片、遮罩盖回正常。详见 `references/readiness-assessment.md` 第 3 节。
+- 结论：**规则层与引擎环境均已就位，竖版探针成片已跑通**；正式期接干净底板，按 `prep → build → matte → dry → final` 编排 BOARDS/卡片/Outro。无素材时也可把四模式+锚定+设计系统搬到 Remotion 腿或人工剪辑。
 - 每期接入照单执行的步骤、`config.py`/`story.py` 字段与阶段命令，见 `references/engine-onboarding-checklist.md`。
 - 就绪度与缺口评估（本机实测、组件覆盖对照、优先级）见 `references/readiness-assessment.md`；6 语义组件 + 23 动作配方目录见 `viral-edit-creed/references/motion-recipe-index.md`。
 

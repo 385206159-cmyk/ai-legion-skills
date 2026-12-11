@@ -11,7 +11,7 @@
 | 规矩层 | 四模式、钩子、节奏、设计系统、验收清单、竖版换算 | ✅ 立即可用 | 本 skill 的 SKILL.md + vertical-9x16.md；`viral-edit-creed` 两份 references |
 | 代码动效腿（Remotion/node） | B 面动效、大字钩子、卡片、转场、图表 | ✅ 就绪 | `vibe-motion-remotion`：7 个上游子技能 + kinetic-kit + 4 条业务样例；node v22 / pnpm 可用 |
 | 人像腿 | 真人/数字人出镜、口型 | ✅ 走既有链 | `h3-digital-human` / `local-biz-video`，本包装不替代 |
-| 上游 Python+Cairo 引擎 | 按 ASR 锚点自动叠字/卡/板/窗 | ✅ 环境就位（待素材） | 见第 3 节；依赖/Cairo/模型探针通过，端到端出片待本期口播原片 |
+| 上游 Python+Cairo 引擎 | 按 ASR 锚点自动叠字/卡/板/窗 | ✅ 竖版探针已端到端出片 | 第 3 节；常量/滤镜/字幕层已竖版化，探针片跑通 prep→build→matte→dry→final，1080×1920/60fps/828 帧/13.80s，遮罩盖回正常；剩余 BOARDS/卡片/Outro 竖版 story 编排 |
 | ASR 时间戳腿 | 元素时刻由识别锚点算出 | ✅ 本地可接 | 引擎内置 SenseVoice int8 onnx 已下载载入；另有 py311 `sherpa_onnx` 本地听写腿兜底 |
 | 人像遮罩资源 | "字在身后"的 RVM alpha | ✅ 资源在位 | vendor `运行资源/assets/rvm_mobilenetv3_fp32.onnx`；四套字体同目录 |
 
@@ -60,7 +60,13 @@
 | RVM 抠图模型 / 四套字体 / 结尾卡 | 遮罩与排版资源 | vendor `运行资源/assets` 在位（`models/rvm_mobilenetv3_fp32.onnx` 14.98MB、六套字体、`tyd_outro.py`）；`config.py` 的 `ASSETS`/`ASR_DIR` 已指本地路径；RVM 前向探针通过：单帧 fgr(1,3,H,W)/pha(1,1,H,W) 形状正确，递归状态 r1i~r4i 用 zeros 占位、第二帧回传上帧状态无 shape 错，pha 范围 0~0.84 无 NaN/越界；六套字体 PIL 逐个载入解析正常、族名与中文 bbox 正确 | ✅ |
 | 引擎模块冒烟 | 核心库可 import | `config`/`lib`/`build_reel`/`reel_tail`/`make` 可导入；matte 的 RVM 文件报错已消除 | ✅ |
 
-> 结论：**Python+Cairo 引擎环境已就位，依赖、Cairo 离屏渲染、ASR/RVM 模型均可加载**。冒烟剩余的 `meta.json` / `streams` 类报错均为运行期缺本期口播原片与构建产物（需先 `prep.py` 抽帧出 ASR 时间戳，再 `make.py build` 生成 `_work/meta.json`），不是环境缺包。端到端跑出完整成片待有本期素材后按 `prep → build → matte → dry → final` 执行。
+> 结论：**Python+Cairo 引擎环境已就位，依赖、Cairo 离屏渲染、ASR/RVM 模型均可加载**。冒烟剩余的 `meta.json` / `streams` 类报错均为运行期缺本期口播原片与构建产物（需先 `prep.py` 抽帧出 ASR 时间戳，再 `make.py build` 生成 `_work/meta.json`），不是环境缺包。
+>
+> **画布方向（2026-12-12 实测闭环）**：上游引擎原为横版 `1920×1080` 硬编码。本轮在本机 vendor 内完成常量层竖版适配（未入库）：`lib.py`/`reel_head.py`/`matte.py` 的 `W,H` 改为 `1080,1920`；`DEC` 输入缩放滤镜、`prep.py` 的 face 参考网格与缩略尺寸、`reel_tail.py` 字幕中心 `960→W/2`、底部安全区 `H-86→H-220`、`occlude` 高度上限均跟随竖版；`ENC`/`mux`/`run_all` 无写死尺寸。组件函数坐标无关可复用。
+>
+> **探针实测结果**：以 `dh_v6_final.mp4`（1080×1920、60fps、带 aac）跑通 `prep → build → matte → dry → final`——ASR 出 8 句时间线，成片 `1080×1920 / 60fps / 828 帧 / 13.80s`，帧数校验通过，响度 -16.9 LUFS、真峰值 -4.8 dBFS；抽帧目检人物满幅无黑边无拉伸，字幕在距底 220px 安全区居中、错字纠正生效；挂一个 BEHIND 大字区间后 RVM 出 116 张 `1080×1920` 遮罩，人物脸/西装被正确盖回字层之上。
+>
+> **剩余缺口（正式期 story 编排层，非引擎阻塞）**：①`BOARDS` 切换板、`PILLS` 胶囊行、`FRONT` 卡片与 `tyd_outro.py` 结尾卡仍是横版坐标/尺寸，正式期按 `vertical-9x16.md` 竖版区域重排（组件可复用，布局在每期 `story.py`）；②部分组件默认边条值（`left_scrim x1=900`/`right_scrim x0=1050`/`top_scrim y1=640`/右下水印 `H-44`）竖版按需传参覆盖；③探针片底部自带旧包装字幕，正式期须用干净底板。
 >
 > 边界：venv、模型、RVM、字体、vendor 上游源码全部在 `vendor/`（gitignore 排除），**不入库、不分发**；入库的只有 skill 文档与 Remotion 组件源码。
 
@@ -88,5 +94,5 @@
 
 - **P0 立即用**：规矩、四模式配比、钩子七要素、设计系统、验收清单、竖版换算；23 配方作为选题与动效灵感库。无需装任何环境。
 - **P1 收敛去重**：按第 4 节把两份 v4 规矩的维护面归到 pack，creed 只留链接，避免数值漂移。
-- **P2 复刻上游引擎（已闭环 2026-12-11）**：Python 3.12.8 隔离 venv、五 pin 依赖、Cairo 离屏渲染、SenseVoice int8 ASR 模型、RVM 模型与字体全部就位并通过探针；`config.py` 已指本地 vendor 资源。端到端出片待本期口播原片，按 `prep → build → matte → dry → final` 执行。
+- **P2 复刻上游引擎（环境闭环 2026-12-11；竖版探针闭环 2026-12-12）**：Python 3.12.8 隔离 venv、五 pin 依赖、Cairo 离屏渲染、SenseVoice int8 ASR、RVM 模型与字体就位；常量/滤镜/字幕层已竖版化，探针片端到端出 1080×1920 成片、遮罩盖回正常。正式期按 `prep → build → matte → dry → final` 接干净底板，BOARDS/卡片/Outro 按竖版区域编排。
 - **P3 补 Remotion 组件（已闭环 2026-12-11）**：对照 23 配方覆盖表，把高频缺口动效补成 props 化原语（印章落定、状态卡错峰、光标点击、评级归档）；连线图/心形/设置面板/文件扫描类 B 档思路本轮不复刻。

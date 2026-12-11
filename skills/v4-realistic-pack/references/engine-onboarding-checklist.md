@@ -10,7 +10,7 @@
 - `ffmpeg.exe` / `ffprobe.exe` 已在 PATH（`C:\Tools\ffmpeg\bin`）。
 - ASR：`运行资源/asr/`（`model.int8.onnx` + `tokens.txt`）；RVM：`运行资源/assets/models/rvm_mobilenetv3_fp32.onnx`；字体：`运行资源/assets/fonts`。
 - 上游工程代码：`原始套件\模板工程\_工程代码\`；`config.py` / `story.py` 每期改，其余引擎脚本不动。
-- 已实测（2026-12-11）：`prep.py` 的音轨抽取 → ASR 逐字时间戳全链路在本机跑通（用现有 30s 成片出 11 句时间线）；RVM 抠像前向探针通过（单帧 fgr/pha 形状正确、递归状态回传无 shape 错、alpha 无越界）。待验的只剩 build 之后的 matte/dry/final 实片渲染。
+- 已实测（2026-12-12）：引擎常量/滤镜/字幕层已竖版化（1080×1920）；探针片跑通 `prep → build → matte → dry → final`，成片 1080×1920/60fps/828 帧/13.80s，帧数与响度校验通过，RVM 竖版遮罩盖回正常。剩余仅 BOARDS/卡片/Outro 的竖版 story 编排（组件可复用）。
 
 ## 2. 每期接入流程
 
@@ -35,6 +35,7 @@ python prep.py
 
 ### 步骤 3 · 写 `story.py`
 按四模式分段：每段 = 锚点 `w()` + 段落区间 + 绘制函数 + 注册到 `BEHIND`/`FRONT`/`BOARDS` + 音效（见第 4 节骨架）。
+布局坐标一律按竖版 `1080×1920` 区域/字号/安全区，见 [`vertical-9x16.md`](vertical-9x16.md)；不要照搬上游示例期的横版像素值。
 
 ### 步骤 4 · build（拼 reel + 锚点校验 + 写 meta）
 ```
@@ -76,10 +77,10 @@ python make.py final 6
 | `SRC_NAME` | 本期原片文件名（ROOT 下），也可绝对路径 | 步骤 0 放入的原片 |
 | `OUT_NAME` | 成片文件名（写在 ROOT） | 自取，建议带版本/题材 |
 | `FPS` | 原片帧率 | prep 打印的原片帧率；60 原片出 1080p60，30 原片写 30 |
-| `FACE` | 人脸中心（横版 1920×1080 坐标） | 看 `_work/face.jpg` 定 |
+| `FACE` | 人脸中心（竖版 1080×1920 坐标） | 看 `_work/face.jpg` 定 |
 | `LIMIT` | 封装限幅 | 原片真峰 >0 dBFS 用 0.84；≤ −1 dBFS 用 0.89 |
 | `MATERIALS` | `素材\` 文件名 → 代码内英文短名 映射 | 图片进 `IMG['名']`，GIF/视频进 `clip('名', 秒)`；不写则按顺序自动命名 |
-| `LINES` | 字幕表 `(识别原文, 显示文本|None)` | 识别原文逐字照抄 `timeline.txt`（错字也照抄）；显示文本再纠正错字/加标点；最后一条必须是「拜拜」 |
+| `LINES` | 字幕表 `(识别原文, 显示文本|None)` | 识别原文逐字照抄 `timeline.txt`（错字也照抄）；显示文本再纠正错字/加标点；正式期末条为「拜拜」；无收尾词时引擎按末字时刻兜底（已容错） |
 
 ## 4. `story.py` 写法骨架（对照示例期改写）
 
