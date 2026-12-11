@@ -1,0 +1,30 @@
+{
+ "1": {
+  "class_type": "VHS_LoadVideo",
+  "inputs": {
+   "video": "@video",
+   "force_rate": 0,
+   "custom_width": 0,
+   "custom_height": 0,
+   "frame_load_cap": "@frames",
+   "skip_first_frames": 0,
+   "select_every_nth": "@every"
+  },
+  "_meta": {
+   "title": "VHS_LoadVideo"
+  }
+ },
+ "2": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "1",
+    0
+   ],
+   "filename_prefix": "@prefix"
+  },
+  "_meta": {
+   "title": "SaveImage"
+  }
+ }
+}

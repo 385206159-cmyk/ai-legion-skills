@@ -37,7 +37,14 @@ scripts/      render_skin.py（段函数/皮肤委托） skins.py（104 套） e
 references/   spec.md（出片规范） workflows.md（12 条配方） industry-benchmark.md（同行/大厂做法）
 templates/    lines.example.json segs.example.json registry.json（模板台账 + 寿命指标）
 library/      manifest.json（素材清单） <cat>/*.png（成图） index.json（索引）
+workflows/    build_templates.py（12 条节点图 + 校验 + 导出） run_wf.py（跑模板/收产物）
+              t01~t12 *.api.json（可直接 POST /prompt） index.json README.md（能力矩阵）
 ```
+
+- **工作流模板库**（`workflows/`）：12 条按"制作动作"切的节点图，一行命令跑，不用开画布。
+  内容配方解决"讲什么"，模板库解决"画面怎么造"。校验器对本机 1594 个节点的真实签名做全量检查，
+  枚举值写错直接 FAIL，不会导出一个跑不起来的图。选工具看 `workflows/README.md` 的能力矩阵：
+  **画面已有中文只能走 t08（Qwen），中文会被 Flux 改成乱码；换装走 t02 而不是 t08；文字永远 PIL 打。**
 
 - **皮肤**：`skins.list_skins()` 共 104 套 = 12 种底纹（grid/micro/dots/scan/ticks/wave/film/contour/hex/strips/noise/vignette）× 8 组配色 + 8 套语义皮肤。命名 `<pattern>-<palette>`，靠 `EP_SKIN` 切。
 - **模板**：`recipe × skin × vN`，登记在 `templates/registry.json`，含 fixed/variable 清单、published 数据、status（active/testing/retired）。

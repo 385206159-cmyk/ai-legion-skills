@@ -1,0 +1,53 @@
+{
+ "1": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "@image"
+  },
+  "_meta": {
+   "title": "LoadImage"
+  }
+ },
+ "2": {
+  "class_type": "BiRefNet",
+  "inputs": {
+   "image": [
+    "1",
+    0
+   ],
+   "device": "auto"
+  },
+  "_meta": {
+   "title": "BiRefNet"
+  }
+ },
+ "3": {
+  "class_type": "JoinImageWithAlpha",
+  "inputs": {
+   "image": [
+    "1",
+    0
+   ],
+   "alpha": [
+    "2",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "JoinImageWithAlpha"
+  }
+ },
+ "4": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "3",
+    0
+   ],
+   "filename_prefix": "@prefix"
+  },
+  "_meta": {
+   "title": "SaveImage"
+  }
+ }
+}

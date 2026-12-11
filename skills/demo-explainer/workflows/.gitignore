@@ -1,0 +1,4 @@
+out/
+showcase.png
+prompts/*.tmp
+__pycache__/

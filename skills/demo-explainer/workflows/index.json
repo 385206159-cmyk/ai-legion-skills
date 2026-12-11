@@ -1,0 +1,205 @@
+{
+ "count": 12,
+ "templates": [
+  {
+   "id": "t01_sdxl_t2i",
+   "title": "SDXL 文生图（素材/背景板）",
+   "tier": "verified",
+   "use": "素材库批量出图、背景板、插画、示意图底图。单张 1024² 约 8~11s。",
+   "file": "t01_sdxl_t2i.api.json",
+   "nodes": 7,
+   "params": {
+    "prompt": "一张干净的深色工作室背景板，微弱轮廓光，无文字",
+    "negative": "text, watermark, logo, low quality, cartoon, oversaturated",
+    "width": 1024,
+    "height": 1024,
+    "seed": 771206,
+    "steps": 28,
+    "cfg": 5.0,
+    "prefix": "wf/t01"
+   }
+  },
+  {
+   "id": "t02_sdxl_i2i",
+   "title": "SDXL 图生图（同风格变体 / 角色一致）",
+   "tier": "runnable",
+   "use": "同一张定妆照换光线/换场景/姿势细节，denoise 0.45~0.6 保脸，0.7+ 就换人。节点校验通过，未单独出样。",
+   "file": "t02_sdxl_i2i.api.json",
+   "nodes": 8,
+   "params": {
+    "image": "@image",
+    "prompt": "同一个人物，深色机房背景，冷调侧光，纪实摄影",
+    "negative": "text, watermark, deformed hand, extra fingers, low quality",
+    "denoise": 0.55,
+    "seed": 771206,
+    "steps": 28,
+    "cfg": 5.0,
+    "prefix": "wf/t02"
+   }
+  },
+  {
+   "id": "t03_img_upscale",
+   "title": "图像超分（RealESRGAN x4）",
+   "tier": "verified",
+   "use": "把 1024 素材拉到 4096，出片时再 lanczos 降到目标尺寸，锐度比直接放大高 4 倍。",
+   "file": "t03_img_upscale.api.json",
+   "nodes": 4,
+   "params": {
+    "image": "@image",
+    "prefix": "wf/t03"
+   }
+  },
+  {
+   "id": "t04_birefnet_matte",
+   "title": "BiRefNet 抠图（出透明 PNG）",
+   "tier": "verified",
+   "use": "人物/产品去背做叠层、贴图、版式压字。输出 RGBA。",
+   "file": "t04_birefnet_matte.api.json",
+   "nodes": 4,
+   "params": {
+    "image": "@image",
+    "prefix": "wf/t04"
+   }
+  },
+  {
+   "id": "t12_sdxl_t2i_hd",
+   "title": "SDXL 文生图 + 超分（一条龙出高清素材）",
+   "tier": "runnable",
+   "use": "素材库补图主力：直出 4096 长边，省一次人工超分。实测 768²→3072² 用时 30s，显存无异常。",
+   "file": "t12_sdxl_t2i_hd.api.json",
+   "nodes": 9,
+   "params": {
+    "prompt": "工业机房特写，服务器指示灯，浅景深，真实质感",
+    "negative": "text, watermark, logo, low quality",
+    "width": 1024,
+    "height": 1024,
+    "seed": 771206,
+    "steps": 28,
+    "cfg": 5.0,
+    "prefix": "wf/t12"
+   }
+  },
+  {
+   "id": "t05_h3_lipsync_shot",
+   "title": "H3 音驱动数字人单镜（口播主力）",
+   "tier": "verified",
+   "use": "一张定妆照 + 一段干声 → 说话镜头。768²、length 走 17k+5 网格（90≈3.75s、124≈5s）。出片无音轨（audio VAE 会重建，别用）。1024 会自行推镜，禁用。",
+   "file": "t05_h3_lipsync_shot.api.json",
+   "nodes": 17,
+   "params": {
+    "image": "@image",
+    "audio": "@audio",
+    "prompt": "三十多岁的中国男性，深色衬衫，坐在机房前，正面镜头，自然说话，口型清晰，光线稳定",
+    "seed": 771206,
+    "length": 124,
+    "steps": 8,
+    "fps": 24,
+    "prefix": "wf/t05"
+   }
+  },
+  {
+   "id": "t06_wan_flf",
+   "title": "Wan 首尾帧视频（转场 / 动作承接）",
+   "tier": "runnable",
+   "use": "给起点图和终点图，让模型补中间过程。做「关掉→打开」「空房间→装满机器」这类转场。480p 81 帧，4070TiS 预计 6~9 分钟（节点校验通过，待出样）。",
+   "file": "t06_wan_flf.api.json",
+   "nodes": 11,
+   "params": {
+    "start_image": "@start_image",
+    "end_image": "@end_image",
+    "prompt": "镜头缓慢推进，机房灯光依次亮起，尘埃在光柱中浮动，写实",
+    "negative": "模糊，变形，闪烁，文字，水印",
+    "width": 832,
+    "height": 480,
+    "frames": 81,
+    "steps": 20,
+    "cfg": 6.0,
+    "seed": 771206,
+    "prefix": "wf/t06"
+   }
+  },
+  {
+   "id": "t07_wan_i2v",
+   "title": "Wan 图生视频（通用 B-roll 镜头）",
+   "tier": "draft",
+   "use": "一张图出一段运镜。做空镜、机器运转、走廊推进等不需要人说话的镜头。",
+   "file": "t07_wan_i2v.api.json",
+   "nodes": 10,
+   "params": {
+    "image": "@image",
+    "prompt": "缓慢横移镜头，服务器风扇转动，指示灯闪烁，浅景深，写实纪录片质感",
+    "negative": "模糊，变形，闪烁，文字，水印",
+    "width": 832,
+    "height": 480,
+    "frames": 81,
+    "steps": 20,
+    "cfg": 6.0,
+    "seed": 771206,
+    "prefix": "wf/t07"
+   }
+  },
+  {
+   "id": "t08_qwen_edit",
+   "title": "Qwen-Image-Edit 指令改图（换衣/换景/留人脸）",
+   "tier": "runnable",
+   "use": "一句话改图，【实测 003 钩子帧】版式与中文文字保留率极高（几乎原样），适合改背景/去物件/改局部；但「换衣服」不生效（只改质感不换款）、人脸会磨皮变塑料。1024² 约 135s（含首次加载）。必须配 --fit 按原图比例出图，否则会被裁成方图。",
+   "file": "t08_qwen_edit.api.json",
+   "nodes": 11,
+   "params": {
+    "image": "@image",
+    "prompt": "把人物的衬衫换成深灰色圆领T恤，保留脸和发型不变，背景不变",
+    "negative": "",
+    "width": 1024,
+    "height": 1024,
+    "seed": 771206,
+    "steps": 20,
+    "cfg": 3.0,
+    "prefix": "wf/t08"
+   }
+  },
+  {
+   "id": "t09_flux_kontext",
+   "title": "Flux Kontext 指令改图（改文字/改局部/扩图）",
+   "tier": "runnable",
+   "use": "【实测 003 钩子帧】构图与比例保得住、局部改动强；但中文文字会被改成乱码（实测出现「骈54唷能3人呜」），所以只能用于画面无可读中文的场景，文字一律事后用 PIL 打。1024 长边约 180s（含首次加载）。",
+   "file": "t09_flux_kontext.api.json",
+   "nodes": 13,
+   "params": {
+    "image": "@image",
+    "prompt": "把画面底部那行字改成「16G 能跑吗」，字体保持原样",
+    "negative": "",
+    "seed": 771206,
+    "steps": 20,
+    "guidance": 3.5,
+    "prefix": "wf/t09"
+   }
+  },
+  {
+   "id": "t10_vhs_extract",
+   "title": "视频抽帧（反拆 / 截图 / 评测取帧）",
+   "tier": "verified",
+   "use": "把成片或别人的爆款按固定帧率抽出静帧，给 deconstruct.py 做版式反推。",
+   "file": "t10_vhs_extract.api.json",
+   "nodes": 2,
+   "params": {
+    "video": "@video",
+    "frames": 48,
+    "every": 1,
+    "prefix": "wf/t10"
+   }
+  },
+  {
+   "id": "t11_vhs_reencode",
+   "title": "视频重封装 / 合音（h264 统一出口）",
+   "tier": "verified",
+   "use": "把各段镜头统一成 h264 mp4 并带宽/高音轨，或改帧率。成片前最后一道。",
+   "file": "t11_vhs_reencode.api.json",
+   "nodes": 2,
+   "params": {
+    "video": "@video",
+    "fps": 24,
+    "prefix": "wf/t11"
+   }
+  }
+ ]
+}
