@@ -18,11 +18,11 @@
 - 引擎入口：`原始套件\模板工程\_工程代码\make.py`（build / matte / sheet / preview / final）
 - 只改两个文件：`config.py`（片名、素材表、字幕表、FACE、LIMIT）、`story.py`（分镜）
 
-## 本机缺口（实测）
+## 本机环境（2026-12-11 P2 已闭环）
 
-- `Python312` 不存在；py311 有 `onnxruntime / cv2 / numpy / PIL`，**缺 `pycairo`**（引擎画布依赖）。
-- `D:\cc工作文件路径\...` 他的绝对路径在本机不存在 → 用套件自带 `运行资源\assets` 补：`rvm_mobilenetv3_fp32.onnx`、四套字体、`tyd_outro.py`。
-- 结论：规则层今天就能用；引擎要跑，先 `pip install pycairo` 到本机解释器 + 把 `运行资源` 软链成 assets。
+- Python 3.12.8 隔离 venv 建于 `运行资源\.venv`；pycairo / numpy / Pillow / opencv / onnxruntime 五 pin 依赖装齐，Cairo 由 wheel 自带后端，离屏渲染通过。
+- 上游写死的 `D:\cc工作文件路径\...` 路径在本机不存在 → 已指本地 `运行资源`：`assets\models\rvm_mobilenetv3_fp32.onnx`、`assets\fonts` 六套字体、`assets\tyd_outro.py`；`asr\model.int8.onnx` + `tokens.txt`。
+- 结论：规则层与引擎环境均就位；端到端出片只差本期口播原片。venv/模型/源码在 vendor，不入库。
 
 ## 从他的会话截图里额外读到的（不是套件里的）
 

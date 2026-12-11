@@ -99,8 +99,8 @@ kind：`pop`（卡片/图标）/ `hit`（大字每字；重拍 0.65–1.0）/ `w
   - `原始套件\模板工程\_工程代码\`：`config.py` 与 `story.py` 每期改，其余引擎不动（reel_head/reel_tail/lib/asr/matte/audio/mux/run_all）
   - `现有扩展\23组动作配方\` + `现有扩展\motion\`（组件、catalog、sfx）
   - `运行资源\assets\`：RVM 人像遮罩模型、四套字体、`tyd_outro.py`、`setup_resources.py`
-- 本机实测缺口（2026-12-11）：没有 `Python312`；py311 有 onnxruntime/cv2/numpy/PIL，**缺 pycairo**；`D:\cc工作文件路径\...` 那批路径在套件外，靠 `运行资源` 补齐。
-- 结论：**方法论可以立刻用（规则层已验证）**；引擎要跑需先装 pycairo 到本机解释器并把 `运行资源` 挂成 assets 目录。不装也能用：把四模式+锚定+设计系统搬到我们自己的合成器。
+- 本机环境（2026-12-11 P2 已闭环）：Python 3.12.8 隔离 venv 建于 `运行资源/.venv`，五 pin 依赖（pycairo 1.29.2 / numpy 2.5.4 / Pillow 13.0.0 / opencv-python 5.0.0.93 / onnxruntime 1.20.1）装齐；pycairo win wheel 自带 cairo DLL，离屏 1080p 渲染通过；SenseVoice int8 ASR 模型（228MB / 25055 tokens）与 RVM 模型、六套字体就位，`config.py` 的 `ASSETS`/`ASR_DIR` 已指本地 `运行资源`。详见 `references/readiness-assessment.md` 第 3 节。
+- 结论：**规则层与引擎环境均已就位**；端到端出片只差本期口播原片，按 `make build → prep → matte → final` 执行。无素材时也可把四模式+锚定+设计系统搬到 Remotion 腿或人工剪辑。
 - 就绪度与缺口评估（本机实测、组件覆盖对照、优先级）见 `references/readiness-assessment.md`；6 语义组件 + 23 动作配方目录见 `viral-edit-creed/references/motion-recipe-index.md`。
 
 ## 9. 接到我们自己的竖版产线
@@ -113,10 +113,10 @@ kind：`pop`（卡片/图标）/ `hit`（大字每字；重拍 0.65–1.0）/ `w
 
 ## 本机落地：数字人竖版包装（2026-12-11 实测）
 
-**环境前置（一次性）**
-1. `F:\AI漫剧生产线\工具\py311\python.exe -m pip install pycairo` —— 引擎所有出图靠 cairo。
-2. 字体注册：把 `运行资源\assets\fonts` 拷到 `%LOCALAPPDATA%\Microsoft\Windows\Fonts` 并写 HKCU Fonts 注册表；**cairo 认不出 OTF 的 "Noto Sans CJK SC" 族名**，本机可用族名是已装的 `Noto Sans SC`，所以 lib.py 的 `SANS / SERIF / MONO` 需要换成本机真实族名，否则整屏豆腐块（实测 `Noto Sans CJK SC` 全变方框、`Noto Sans SC` 正常）。PIL 直读 OTF 文件路径不受影响。
-3. `tyd_outro.py` 必须从 `运行资源\assets` 拷进 `_工程代码`，否则 `reel_head` 导入即 `ModuleNotFoundError`。
+**环境前置（已就位，2026-12-11）**
+1. 解释器：`运行资源\.venv\Scripts\python.exe`（Python 3.12.8），五 pin 依赖已装；出片一律用这个 venv，不要再往 py311 装（numpy 2.5.4 要求 ≥3.12）。Cairo 由 pycairo wheel 自带 DLL，无需系统 `libcairo-2.dll`。
+2. 字体：`运行资源\assets\fonts` 六套 OTF/TTF；**cairo 认不出 OTF 的 "Noto Sans CJK SC" 族名**，本机可用族名是已装的 `Noto Sans SC`，lib.py 的 `SANS / SERIF / MONO` 若出豆腐块就换本机真实族名；PIL 直读 OTF 文件路径不受影响。
+3. `tyd_outro.py` 在 `运行资源\assets`，`reel_head` 通过 `sys.path.insert(0, config.ASSETS)` 引入，路径已对齐，无需再拷进 `_工程代码`。
 4. `reel_head` 导入时会 ffprobe 读 `config.SRC_NAME`，所以模块级导入必须配一条真实原片，不能空跑。
 
 **抠像（RVM onnx，CPU）**

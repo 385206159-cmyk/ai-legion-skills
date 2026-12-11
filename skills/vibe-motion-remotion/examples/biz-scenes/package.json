@@ -3,8 +3,8 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
-    "studio": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts"
+    "studio": "remotion studio index.ts",
+    "render": "remotion render index.ts"
   },
   "dependencies": {
     "@remotion/cli": "4.0.438",

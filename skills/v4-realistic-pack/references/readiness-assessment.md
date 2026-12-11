@@ -11,8 +11,8 @@
 | 规矩层 | 四模式、钩子、节奏、设计系统、验收清单、竖版换算 | ✅ 立即可用 | 本 skill 的 SKILL.md + vertical-9x16.md；`viral-edit-creed` 两份 references |
 | 代码动效腿（Remotion/node） | B 面动效、大字钩子、卡片、转场、图表 | ✅ 就绪 | `vibe-motion-remotion`：7 个上游子技能 + kinetic-kit + 4 条业务样例；node v22 / pnpm 可用 |
 | 人像腿 | 真人/数字人出镜、口型 | ✅ 走既有链 | `h3-digital-human` / `local-biz-video`，本包装不替代 |
-| 上游 Python+Cairo 引擎 | 按 ASR 锚点自动叠字/卡/板/窗 | ❌ 当前不可跑 | 见第 3 节环境缺口 |
-| ASR 时间戳腿 | 元素时刻由识别锚点算出 | ✅ 本地可接 | py311 已装 `sherpa_onnx`；逐字时间戳走本地听写脚本，不依赖上游本机路径 |
+| 上游 Python+Cairo 引擎 | 按 ASR 锚点自动叠字/卡/板/窗 | ✅ 环境就位（待素材） | 见第 3 节；依赖/Cairo/模型探针通过，端到端出片待本期口播原片 |
+| ASR 时间戳腿 | 元素时刻由识别锚点算出 | ✅ 本地可接 | 引擎内置 SenseVoice int8 onnx 已下载载入；另有 py311 `sherpa_onnx` 本地听写腿兜底 |
 | 人像遮罩资源 | "字在身后"的 RVM alpha | ✅ 资源在位 | vendor `运行资源/assets/rvm_mobilenetv3_fp32.onnx`；四套字体同目录 |
 
 ## 2. 23 配方 / 6 语义组件与本地家底覆盖对照
