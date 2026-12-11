@@ -43,6 +43,7 @@ description: 用「代码渲染」做动效视频（Vibe Motion / Remotion / Thr
 | 建站 / 案例 | `upstream/remotion-3d-ticker` | 3D 竖滚作品墙，演示"做过哪些行业站" |
 | 片头 / 品牌 | `upstream/pixel2motion`、`upstream/light-spotlight-render` | logo 矢量化动效揭示、扫光金句 |
 | 整片品牌片 | `upstream/brand-launch-video-star` | 15–30s 发布片的方法论与校验脚本（asset/timeline schema） |
+| 钩子 / 痛点 / 权益卡 | `upstream/remotion-kinetic-kit` | 两行大字钩子、重锤痛点句、编号权益卡、焦点拉入场 hook、FlashCut/LightSweep 转场；样例 `examples/biz-scenes/KineticHook.tsx` |
 
 ## 本机环境（DESKTOP-E82BS6A，实测）
 

@@ -31,6 +31,7 @@
   - 插件：`/plugin install remocn --marketplace Remocn/remocn`（含 skill + MCP 工具，二选一即可）
 - 依赖：Remotion 前置；组件源码经 shadcn CLI 落本地仓库。MCP 是可选远程索引，不绑付费配音/生图。
 - 备注：本地上游缺的通用文字弹出/逐行/数字感动效、转场、着色器氛围，优先从这里挑。
+- 可达性（2026-12-11）：文档站 https://remocn.dev/docs/components 与仓库 raw registry.json 均 200；组件不整仓入库，出片时按需 `npx shadcn@latest add @remocn/<name>` 拉源码到本地工程。
 
 ### 2. Vincentwei1021/video-shotcraft（镜头卡 + 节奏 + 声音设计管线）
 - 仓库：https://github.com/Vincentwei1021/video-shotcraft ｜ 26,465★ ｜ Apache-2.0
@@ -60,6 +61,7 @@
 - 转场：`FlashCut`（色彩脉冲擦除）、`LightSweep`（径向柔光扫过）
 - 氛围辅助：`Backdrop`（深蓝渐变 + 胶片颗粒）、`DriftGlow`（慢漂背景光晕）、`IntroZoom`（首帧轻推近）、`ProgressBar`、`StepDots`
 - 备注：体量轻，适合口播 B 面的钩子句、痛点、编号权益卡。
+- 本地固化（2026-12-11）：源码与 LICENSE 已落 `upstream/remotion-kinetic-kit/`，含本地接入说明；业务串法样例见 `examples/biz-scenes/KineticHook.tsx`。
 
 ## 三、B 档：仅参考方法论（不搬源码）
 
