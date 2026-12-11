@@ -96,6 +96,15 @@ def build(ep, seg, fast=False):
         def fn(t, dur, fp):
             return R.seg_person(t, dur, fp, title, keys, tag, cap, ch)
         return encode(ep, seg["name"], fn, seg["dur"], audio, seg.get("frames"), seg.get("hold"), fast)
+    if seg["type"] == "cta_card":
+        rows = [tuple(r) for r in seg.get("rows", [])] or None
+
+        def fn(t, dur):
+            return R.seg_cta_card(t, dur, seg.get("title", "16G / 24G"),
+                                  seg.get("sub", "都能跑多大"), seg.get("cap"),
+                                  seg.get("tag", "收尾 / 对照表"), rows,
+                                  seg.get("cta_word", "「显存」"))
+        return encode(ep, seg["name"], fn, seg["dur"], audio, fast=fast)
     if seg["type"] == "plate":
         path = seg["path"]
         if not os.path.isabs(path):
@@ -144,7 +153,7 @@ def main():
         concat(a.ep, segs, a.out)
         return
     for s in segs:
-        if a.mode == "cards" and s["type"] not in ("seg", "plate"):
+        if a.mode == "cards" and s["type"] not in ("seg", "plate", "cta_card"):
             continue
         if a.mode == "person" and s["type"] != "person":
             continue

@@ -304,6 +304,70 @@ def seg_probe(t, dur, title=None, sub=None, cap=None, tag="实测 / 本机真跑
     return im
 
 
+# ---------------- seg: cta_card ----------------
+def seg_cta_card(t, dur, title="16G / 24G", sub="都能跑多大", cap=None,
+                 tag="收尾 / 对照表", rows=None, cta_word="「显存」"):
+    """结尾收束卡：一段小对照表 + 一个具体动作。缓慢推镜避免死图。
+
+    为什么要有这个段：H3 人物素材是按某一版台词生成的，换台词就必然对不上唇，
+    且帧率若不是 30fps 还会被快放。台词只要改过，就不要再复用旧人物素材——
+    宁可上图形卡，也不要一张嘴型乱动的假脸。
+    """
+    im = bg_canvas()
+    d = ImageDraw.Draw(im, "RGBA")
+    topbar(d, tag, "06:%04.1f" % (t + 0.5))
+
+    # 左：标题三行
+    d.text((110, 196), "这张对照表", font=F(FR, 30), fill=DIM)
+    d.text((110, 248), title, font=F(FB, 88), fill=TXT)
+    d.text((110, 360), sub, font=F(FB, 88), fill=TXT)
+    d.text((110, 486), "14B 四位量化 · 权重 7G · 上下文 4K", font=F(FR, 25), fill=(140, 150, 162))
+
+    # 左：小表格（3 列 × 4 行）
+    rows = rows or [("显存", "14B 四位", "建议"),
+                    ("8 G", "跑不动", "上 7B"),
+                    ("16 G", "能跑", "余 0.6G"),
+                    ("24 G", "能跑", "余 8G")]
+    x0, y0, cw, rh = 110, 556, 306, 74
+    for r, row in enumerate(rows):
+        for c, txt in enumerate(row):
+            x, y = x0 + c * cw, y0 + r * rh
+            d.rounded_rectangle([x, y, x + cw - 10, y + rh - 10], 8,
+                                fill=(28, 36, 48, 230) if r == 0 else (16, 21, 29, 225),
+                                outline=(255, 255, 255, 16), width=1)
+            if r == 0:
+                col, fnt = (128, 138, 150), F(FR, 22)
+            elif c == 0:
+                col, fnt = TXT, F(FB, 30)
+            elif c == 1 and row[1] == "跑不动":
+                col, fnt = (232, 96, 78), F(FB, 30)
+            elif c == 1:
+                col, fnt = AMBER, F(FB, 30)
+            else:
+                col, fnt = (156, 166, 178), F(FR, 26)
+            d.text((x + 20, y + (rh - 10 - 36) // 2), txt, font=fnt, fill=col)
+
+    # 右：CTA 块
+    panel(d, [1160, 250, 1810, 700], 16, fill=(12, 16, 21))
+    d.text((1200, 292), "评论区回两个字", font=F(FR, 28), fill=(140, 150, 162))
+    d.text((1200, 344), cta_word, font=F(FB, 84), fill=AMBER)
+    d.line([(1200, 470), (1770, 470)], fill=(255, 255, 255, 22), width=1)
+    d.text((1200, 500), "我直接把这张表发你", font=F(FR, 30), fill=TXT)
+    d.text((1200, 556), "不是模板，是本机实测的数", font=F(FR, 26), fill=(150, 160, 172))
+    d.text((1200, 606), "16G / 24G / 48G 都给范围", font=F(FR, 26), fill=(150, 160, 172))
+
+    caption(im, cap or "对照表整理好了，评论区回「显存」我发你")
+
+    # 缓推 1.0 → 1.035，去掉定格死图（结尾常停 4~5s）
+    z = 1.0 + 0.035 * min(1.0, t / max(0.1, dur))
+    if z > 1.001:
+        w, h = im.size
+        nw, nh = int(w / z), int(h / z)
+        im = im.crop(((w - nw) // 2, (h - nh) // 2, (w + nw) // 2, (h + nh) // 2)).resize(
+            (w, h), Image.LANCZOS)
+    return im
+
+
 # ---------------- seg: calc ----------------
 def seg_calc(t, dur):
     im = bg_canvas()

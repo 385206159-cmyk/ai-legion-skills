@@ -75,20 +75,13 @@
  },
  {
   "name": "6_cta",
-  "type": "person",
-  "dur": 4.47,
+  "type": "cta_card",
+  "dur": 5.2,
   "tts": "cta",
-  "frames": "work/v2/h3cta",
-  "hold": "work/v2/h3cta/f_0050.png",
-  "ch": "06",
-  "title": "对照表 · 评论区",
-  "keys": [
-   "回「显存」两个字",
-   "我直接发你",
-   "16G / 24G 都给范围"
-  ],
-  "tag": "收尾 / CTA",
-  "cap": "对照表整理好了，评论区回「显存」我发你",
-  "audio": "C:\\Users\\李宜晋\\Doubao\\chats\\2026-11-25\\new-chat-19\\科普003_v3_结果式\\work\\tts\\cta.mp3"
+  "title": "16G / 24G",
+  "sub": "都能跑多大",
+  "cta_word": "「显存」",
+  "tag": "收尾 / 对照表",
+  "cap": "对照表整理好了，评论区回「显存」我发你"
  }
 ]
