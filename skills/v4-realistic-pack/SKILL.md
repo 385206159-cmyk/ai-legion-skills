@@ -101,6 +101,7 @@ kind：`pop`（卡片/图标）/ `hit`（大字每字；重拍 0.65–1.0）/ `w
   - `运行资源\assets\`：RVM 人像遮罩模型、四套字体、`tyd_outro.py`、`setup_resources.py`
 - 本机实测缺口（2026-12-11）：没有 `Python312`；py311 有 onnxruntime/cv2/numpy/PIL，**缺 pycairo**；`D:\cc工作文件路径\...` 那批路径在套件外，靠 `运行资源` 补齐。
 - 结论：**方法论可以立刻用（规则层已验证）**；引擎要跑需先装 pycairo 到本机解释器并把 `运行资源` 挂成 assets 目录。不装也能用：把四模式+锚定+设计系统搬到我们自己的合成器。
+- 就绪度与缺口评估（本机实测、组件覆盖对照、优先级）见 `references/readiness-assessment.md`；6 语义组件 + 23 动作配方目录见 `viral-edit-creed/references/motion-recipe-index.md`。
 
 ## 9. 接到我们自己的竖版产线
 
