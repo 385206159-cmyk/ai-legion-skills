@@ -35,6 +35,7 @@ import { StampSeal } from "./components/StampSeal";
 
 - 环境：node v22.23.2 / npm 10.9.8 / Remotion 4.0.438 / React 19；浏览器走本机 Chrome（`--browser-executable`），未拉 Headless Shell。
 - `tsc --noEmit` 通过；`PrimitivesDemo` 抽帧 30 / 105 / 180 / 195 / 255 / 270 目检：印章落定扩散、状态卡主次错峰、光标点击翻转+脉冲、评级 4/5 段点亮+结论归档条均正常，无豆腐块、错位、文字溢出。
+- 既有三条业务样例（`SeoRank` f80 / `GeoCite` f90 / `WeChatService` f120）在同一新依赖链上抽帧复核通过：排名榜高亮、AI 问答混色、微信消息错峰时序均正常，中文无豆腐块、无错位溢出；`WeChatService` 上半空白为消息错峰入场中的正常时序，非缺陷。
 - 闪烁风险由确定性帧保证（组件内无 `Math.random`、无计时器）；叠进成片后仍需过帧连续性与节拍对齐闸门。
 - `KineticHook.tsx` 是未挂进 Root 渲染链的上游 hook 参考样例，已在 `tsconfig.json` `exclude`，不参与本工程编译；离线使用前需把上游 `shared.tsx` 的 Google 字体换成本地 `staticFile` 字体。
 

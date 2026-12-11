@@ -109,6 +109,7 @@ kind：`pop`（卡片/图标）/ `hit`（大字每字；重拍 0.65–1.0）/ `w
 - 人像遮罩：RVM 模型已在套件 `运行资源\assets\rvm_mobilenetv3_fp32.onnx`，可用 `birefnet-gpu-matte` 或 RVM 出 alpha，做"字在身后"。
 - 面朝方向与侧边留白决定卡片放哪侧：人物偏左 → 卡放右下；人物偏右 → 卡放左下。
 - 竖版坐标、字号、安全区换算见 `references/vertical-9x16.md`。
+- 片型判定走哪条腿（Cairo 引擎 / Remotion / HyperFrames / 人像实拍）与各腿衔接点，见 `references/production-routing.md`。
 
 
 ## 本机落地：数字人竖版包装（2026-12-11 实测）

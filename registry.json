@@ -232,6 +232,45 @@
       "always_core": false
     },
     {
+      "name": "v4-realistic-pack",
+      "path": "skills/v4-realistic-pack",
+      "entry": "SKILL.md",
+      "read_when": "已有口播原片要叠写实包装：开场钩子大字、逐句卡片/讲解板、字在人物身后（RVM 遮罩）、全程字幕与纯合成音效；或要按四模式与 ASR 锚点排版",
+      "keywords": [
+        "v4包装",
+        "写实包装",
+        "口播包装",
+        "四模式",
+        "身后字",
+        "人像遮罩",
+        "讲解板",
+        "卡片",
+        "字幕",
+        "锚定",
+        "Cairo",
+        "RVM",
+        "田一丁"
+      ],
+      "always_core": false
+    },
+    {
+      "name": "viral-edit-creed",
+      "path": "skills/viral-edit-creed",
+      "entry": "SKILL.md",
+      "read_when": "出片前要过结构/节奏/完播留存门槛，或对照剪辑审美规矩、23 配方与 6 语义组件目录时",
+      "keywords": [
+        "剪辑规矩",
+        "完播门槛",
+        "节奏",
+        "五轨混音",
+        "验收清单",
+        "配方目录",
+        "审美",
+        "creed"
+      ],
+      "always_core": false
+    },
+    {
       "name": "zm-film-produce",
       "path": "skills/zm-film-produce",
       "entry": "SKILL.md",

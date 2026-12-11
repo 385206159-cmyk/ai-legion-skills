@@ -82,6 +82,7 @@
 - 人像遮罩：RVM onnx 已在位，可出 alpha 做"字在身后"；也可走 `birefnet-gpu-matte`。
 - 面朝方向定卡片侧：人物偏左 → 卡放右下；偏右 → 卡放左下。
 - 竖版坐标/字号/安全区以 `vertical-9x16.md` 为准。
+- 片型判定走哪条腿（Cairo 引擎 / Remotion / HyperFrames / 人像实拍）与各腿衔接点，见 `production-routing.md`。
 
 ## 6. 优先级
 
