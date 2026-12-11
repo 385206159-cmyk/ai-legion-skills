@@ -23,17 +23,17 @@
 |---|---|---|
 | 1 大字逐字入场与延后扫光 | kinetic-kit 大字钩子 + light-spotlight 扫光 | ✅ |
 | 2 圆弧与勾线分阶段完成 | pixel2motion `LineDraw` / SVG 描边 | ✅ |
-| 3 印章落定与扩散反馈 | 回弹缓动 + stamp 音效，无现成印章组件 | △ |
+| 3 印章落定与扩散反馈 | `StampSeal` 原语（回弹落定 + 双圈扩散环） | ✅ |
 | 4 七层柔和阴影 | Remotion/CSS 投影，通用能力 | ✅ |
 | 5 图标跨镜头进入结论行 | 3d-ticker / 图标 motion | △ |
 | 6 真实窗口裁切与源坐标高亮 | wechat-2d + 真实截图裁切 | △ |
 | 7 截图坐标映射与焦点交接 | 无专门组件 | △ |
 | 8 节点移动时连线同步更新 | 无（节点连线图） | ❌ |
-| 9 评级落位与结论归档 | `BarCompare` / `NumberRoll` | △ |
+| 9 评级落位与结论归档 | `RatingRow` 原语（分段点亮 + 结论归档条） | ✅ |
 | 10 正负面评价心形变化 | 无 | ❌ |
-| 11 警示与多个状态卡 | 状态卡可拼装 | △ |
-| 12 总结卡主次高度与错峰 | kinetic-kit 权益卡 | △ |
-| 13 光标点击与关注状态切换 | 无专门组件 | △ |
+| 11 警示与多个状态卡 | `StatusCardStack` 原语（错峰 + 状态色条） | ✅ |
+| 12 总结卡主次高度与错峰 | `StatusCardStack` 原语（主卡更高更亮，次卡矮） | ✅ |
+| 13 光标点击与关注状态切换 | `CursorClick` 原语（滑入 + 脉冲 + 状态翻转） | ✅ |
 | 14 对话输入等待滚动与重点词 | wechat-2d 对话演示 | ✅ |
 | 15 贝塞尔曲线路径 | `LineDraw` 路径绘制 | ✅ |
 | 16 资料到产出三步转换 | 三步信息卡拼装 | △ |
@@ -47,7 +47,7 @@
 
 6 个语义组件（因果接力 / 条件分流 / 证据聚焦 / 筛选留存 / 修改前后核对 / 反馈闭环）：本地无现成组件，属**思路层**；需要时在 kinetic-kit 原语上 props 化实现，不照搬上游函数。
 
-**覆盖结论**：钩子大字、路径描边、扫光、对话、透明叠加、进度/对照条已可直接出片；连线图、心形、设置面板、文件扫描类属 B 档思路，现阶段不复刻。
+**覆盖结论**：钩子大字、路径描边、扫光、对话、透明叠加、进度/对照条，以及印章落定、状态卡错峰、光标点击翻转、评级归档四类原语已可直接出片；连线图、心形、设置面板、文件扫描类属 B 档思路，现阶段不复刻。
 
 ## 3. 环境缺口实测（本机 DESKTOP-E82BS6A，2026-12-11；P2 已闭环）
 
@@ -57,7 +57,7 @@
 | 依赖 pin 版本 | pycairo 1.29.2 / numpy 2.5.4 / Pillow 13.0.0 / opencv-python 5.0.0.93 / onnxruntime 1.20.1 | venv 内一次装齐 | ✅ |
 | Cairo 后端 | 画布绘制核心 | pycairo win wheel 自带 cairo DLL；1920×1080 ARGB32 离屏画底/黄块/圆角卡并 `write_to_png` 出图，numpy↔cv2 编码往返 True；系统 `libcairo-2.dll` 缺失不影响 | ✅ |
 | ASR 语音模型 | SenseVoice int8 onnx + tokens | 已从 HF 下载到 vendor `运行资源/asr/`：`model.int8.onnx` 228.2MB、`tokens.txt` 25055 条；`InferenceSession` 载入成功，metadata `neg_mean`/`inv_stddev`/`lfr_window_size=7`/`lfr_window_shift=6` 可读，输入 `x/x_length/language/text_norm`、输出 `logits`；prep 全链路（16k 单声道 → fbank/LFR → 推理 → 逐字时间戳）已用现有 30s 成片实测出 11 句时间线、94 token，识别错字与预期一致（LINES 照抄再纠正） | ✅ |
-| RVM 抠图模型 / 四套字体 / 结尾卡 | 遮罩与排版资源 | vendor `运行资源/assets` 在位（`models/rvm_mobilenetv3_fp32.onnx` 14.98MB、六套字体、`tyd_outro.py`）；`config.py` 的 `ASSETS`/`ASR_DIR` 已指本地路径 | ✅ |
+| RVM 抠图模型 / 四套字体 / 结尾卡 | 遮罩与排版资源 | vendor `运行资源/assets` 在位（`models/rvm_mobilenetv3_fp32.onnx` 14.98MB、六套字体、`tyd_outro.py`）；`config.py` 的 `ASSETS`/`ASR_DIR` 已指本地路径；RVM 前向探针通过：单帧 fgr(1,3,H,W)/pha(1,1,H,W) 形状正确，递归状态 r1i~r4i 用 zeros 占位、第二帧回传上帧状态无 shape 错，pha 范围 0~0.84 无 NaN/越界；六套字体 PIL 逐个载入解析正常、族名与中文 bbox 正确 | ✅ |
 | 引擎模块冒烟 | 核心库可 import | `config`/`lib`/`build_reel`/`reel_tail`/`make` 可导入；matte 的 RVM 文件报错已消除 | ✅ |
 
 > 结论：**Python+Cairo 引擎环境已就位，依赖、Cairo 离屏渲染、ASR/RVM 模型均可加载**。冒烟剩余的 `meta.json` / `streams` 类报错均为运行期缺本期口播原片与构建产物（需先 `prep.py` 抽帧出 ASR 时间戳，再 `make.py build` 生成 `_work/meta.json`），不是环境缺包。端到端跑出完整成片待有本期素材后按 `prep → build → matte → dry → final` 执行。

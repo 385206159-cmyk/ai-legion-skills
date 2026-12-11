@@ -65,7 +65,7 @@ H3 / local-biz 出底板（1080×1920）
 | 核心能力 | 身后字遮罩、逐句卡片、讲解板、全程字幕、合成音效 | 界面演示、图表、排名评级、钩子/权益卡、扫光、透明片段 |
 | 复用方式 | 每期改 `config.py` / `story.py`，引擎不动 | 组件 props 化，换文案/状态重渲染 |
 | 环境 | Python 3.12 venv + pycairo + onnxruntime（已探针通过） | node v22 + Remotion 4.0 + 本机 Chrome（已抽帧校验） |
-| 端到端状态 | 待本期口播原片，按 `make build → prep → matte → final` | 可直接出片 |
+| 端到端状态 | 待本期口播原片，按 `prep → build → matte → dry → final` | 可直接出片 |
 
 ## 6. 回退与停止条件
 

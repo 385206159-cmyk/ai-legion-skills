@@ -460,6 +460,9 @@ python -m venv F:\cc\vp\models\qwen_tts_env
 → assemble_shortfilm.py（按台词截帧 / 拼时间线 / 混音 / concat）
 → add_bed.py（声床）→ ffmpeg 换轨 → 成片
 ```
+
+**包装层选型（v4 写实包装接入点）**：以上流水线出的是人像底板 + 基础字幕/卖点条。若要按 ASR 逐句锚定叠钩子大字、讲解板、"字在人物身后"遮罩、合成音效，须在人像段过完 `measure_head` / `sync_gate` / `voice_gate` 门禁后再叠包装层，按片型选腿：贴人声逐句锚定 + 身后字遮罩 → Cairo 引擎腿；纯 B 面动效/图表/排名/评级/印章/状态卡 → Remotion 腿；不露脸批量卡版 → HyperFrames。判据、衔接点与分工边界见 `v4-realistic-pack/references/production-routing.md`；包装层叠回后仍要过统一节奏/留存闸门才进发布队列。
+
 坑：帧率固定 24（H3 的 90 帧就是 3.75s，写 30 会整体变速）；
 `concat` 前每段必须同编码同分辨率，否则 `-c copy` 拼出花屏。
 

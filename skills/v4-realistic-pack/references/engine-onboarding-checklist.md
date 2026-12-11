@@ -10,7 +10,7 @@
 - `ffmpeg.exe` / `ffprobe.exe` 已在 PATH（`C:\Tools\ffmpeg\bin`）。
 - ASR：`运行资源/asr/`（`model.int8.onnx` + `tokens.txt`）；RVM：`运行资源/assets/models/rvm_mobilenetv3_fp32.onnx`；字体：`运行资源/assets/fonts`。
 - 上游工程代码：`原始套件\模板工程\_工程代码\`；`config.py` / `story.py` 每期改，其余引擎脚本不动。
-- 已实测（2026-12-11）：`prep.py` 的音轨抽取 → ASR 逐字时间戳全链路在本机跑通（用现有 30s 成片出 11 句时间线）；待验的只剩 build 之后的 matte/dry/final 实片渲染。
+- 已实测（2026-12-11）：`prep.py` 的音轨抽取 → ASR 逐字时间戳全链路在本机跑通（用现有 30s 成片出 11 句时间线）；RVM 抠像前向探针通过（单帧 fgr/pha 形状正确、递归状态回传无 shape 错、alpha 无越界）。待验的只剩 build 之后的 matte/dry/final 实片渲染。
 
 ## 2. 每期接入流程
 
