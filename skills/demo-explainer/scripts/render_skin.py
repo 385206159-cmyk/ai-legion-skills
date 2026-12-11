@@ -59,6 +59,8 @@ def bg_canvas():
         skins = None
     if skins is not None:
         im, accent = skins.get(os.environ.get("EP_SKIN", "terminal"))()
+        if BRAND.get("accent"):
+            accent = tuple(BRAND["accent"])
         globals()["CYAN"] = accent
         return im
     # 兜底：无 skins.py 时用内置 terminal 皮肤
@@ -80,12 +82,36 @@ def bg_canvas():
     return im.convert("RGB")
 
 
+def load_brand():
+    """品牌包随模板走：<EP_DIR>/brand.json。缺省用佑心宁容的默认值。
+    字段：short（顶栏字） / name（品牌名，片内只露这个） / accent（[r,g,b] 覆盖皮肤强调色）
+    """
+    p = os.path.join(ROOT, "brand.json")
+    default = {"short": "YXN / LOCAL-LLM", "name": "佑心宁容", "accent": None}
+    if not os.path.exists(p):
+        return default
+    try:
+        import json
+        with open(p, encoding="utf-8") as f:
+            d = json.load(f)
+        default.update({k: v for k, v in d.items() if v is not None})
+    except Exception:
+        pass
+    return default
+
+
+BRAND = load_brand()
+
+
 def topbar(d, tag, tcode):
     d.rectangle([0, 0, W, 46], fill=(8, 10, 13, 235))
     d.line([(0, 46), (W, 46)], fill=(34, 41, 50, 255), width=1)
-    d.text((40, 11), "YXN / LOCAL-LLM", font=F(FM, 21), fill=DIM)
-    d.ellipse([258, 17, 268, 27], fill=CYAN)
-    d.text((282, 11), tag, font=F(FR, 20), fill=(198, 205, 213))
+    fb = F(FM, 21)
+    head = BRAND.get("short", "YXN / LOCAL-LLM")
+    d.text((40, 11), head, font=fb, fill=DIM)
+    hx = 40 + d.textlength(head, font=fb) + 18
+    d.ellipse([hx, 17, hx + 10, 27], fill=CYAN)
+    d.text((hx + 22, 11), tag, font=F(FR, 20), fill=(198, 205, 213))
     d.text((W - 190, 11), tcode, font=F(FM, 21), fill=DIM)
 
 
@@ -111,8 +137,18 @@ def panel(d, box, r=14, fill=PANEL, edge=EDGE):
 
 
 def load_probe():
+    """读真数据 work/vram_probe.csv；没有就造一条形状真实的占位曲线（仅用于 preview 看版式，
+    成片绝对不能用占位数据——真数据必须来自 probe_vram.py 的实测）。"""
+    p = os.path.join(WORK, "vram_probe.csv")
+    if not os.path.exists(p):
+        print("WARN 没有 vram_probe.csv，用占位曲线（仅供版式预览）", flush=True)
+        n = 53
+        t = np.linspace(0, 20, n)
+        v = np.concatenate([np.full(6, 8800), np.linspace(8800, 15770, 8),
+                            np.full(n - 14, 15770)]).astype(int)
+        return t, v
     ts, vs = [], []
-    with open(os.path.join(WORK, "vram_probe.csv"), encoding="utf-8") as f:
+    with open(p, encoding="utf-8") as f:
         for r in csv.DictReader(f):
             ts.append(float(r["t"]))
             vs.append(int(r["vram_mib"]))

@@ -37,3 +37,8 @@ desktop.ini
 .vscode/
 .idea/
 !skills/create-craft/assets/**/*.wav
+# demo-explainer 生成物：图片留在本机，仓库只存清单与索引
+skills/demo-explainer/library/*/*.png
+skills/demo-explainer/library/contact_sheet.png
+skills/demo-explainer/library/*.log
+skills/demo-explainer/library/gen.err.log

@@ -169,6 +169,167 @@ REGISTRY = {
     "nightmap": nightmap,
 }
 
+# ---------------- 参数化皮肤：12 种底纹 × 8 组配色 = 96 套 ----------------
+# 为什么这么做：题材一多，手写皮肤跟不上。底纹（结构）和配色（情绪）是两件独立的事，
+# 拆开组合就能覆盖绝大多数题材，命名 <pattern>-<palette>，配方里直接写。
+PALETTES = {
+    "cyan": ((9, 11, 14), (17, 21, 27), CYAN),
+    "blue": ((10, 14, 24), (14, 20, 33), BLUE),
+    "violet": ((13, 10, 20), (19, 15, 28), VIOLET),
+    "amber": ((18, 13, 9), (25, 19, 13), AMBER),
+    "teal": ((8, 15, 15), (11, 22, 20), (60, 210, 178)),
+    "lime": ((11, 15, 10), (16, 22, 14), LIME),
+    "rose": ((18, 10, 14), (25, 14, 19), PINK),
+    "ice": ((10, 13, 17), (16, 20, 26), (160, 200, 230)),
+}
+
+
+def _base(pal):
+    return _grad(pal[0], pal[1])
+
+
+def _p_grid(im, ac, rng):
+    d = ImageDraw.Draw(im, "RGBA")
+    for x in range(0, W, 80):
+        d.line([(x, 0), (x, H)], fill=ac + (5,))
+    for y in range(0, H, 80):
+        d.line([(0, y), (W, y)], fill=ac + (5,))
+    return im
+
+
+def _p_micro(im, ac, rng):
+    d = ImageDraw.Draw(im, "RGBA")
+    for x in range(0, W, 16):
+        d.line([(x, 0), (x, H)], fill=(255, 255, 255, 3))
+    for y in range(0, H, 16):
+        d.line([(0, y), (W, y)], fill=(255, 255, 255, 3))
+    for x in range(0, W, 160):
+        d.line([(x, 0), (x, H)], fill=ac + (10,))
+    return im
+
+
+def _p_dots(im, ac, rng):
+    d = ImageDraw.Draw(im, "RGBA")
+    for y in range(0, H, 24):
+        for x in range(0, W, 24):
+            d.point((x, y), fill=(255, 255, 255, 26))
+    return im
+
+
+def _p_scan(im, ac, rng):
+    d = ImageDraw.Draw(im, "RGBA")
+    for y in range(0, H, 4):
+        d.line([(0, y), (W, y)], fill=(255, 255, 255, 7))
+    return im
+
+
+def _p_ticks(im, ac, rng):
+    d = ImageDraw.Draw(im, "RGBA")
+    for x in range(0, W, 20):
+        h = 26 if x % 100 == 0 else 12
+        d.line([(x, 46), (x, 46 + h)], fill=ac + (34,))
+        d.line([(x, H - 46 - h), (x, H - 46)], fill=ac + (34,))
+    for y in range(46, H - 46, 20):
+        w = 26 if y % 100 == 0 else 12
+        d.line([(0, y), (w, y)], fill=ac + (20,))
+        d.line([(W - w, y), (W, y)], fill=ac + (20,))
+    return im
+
+
+def _p_wave(im, ac, rng):
+    d = ImageDraw.Draw(im, "RGBA")
+    for x in range(0, W, 6):
+        h = int(8 + 42 * abs(math.sin(x / 78.0)) * (0.65 + 0.35 * rng.random()))
+        d.line([(x, H // 2 - h), (x, H // 2 + h)], fill=ac + (12,))
+    return im
+
+
+def _p_film(im, ac, rng):
+    d = ImageDraw.Draw(im, "RGBA")
+    for i in range(0, W, 46):
+        d.rounded_rectangle([i + 8, 10, i + 34, 46], 6, fill=(30, 30, 34, 255))
+        d.rounded_rectangle([i + 8, H - 46, i + 34, H - 10], 6, fill=(30, 30, 34, 255))
+    d.rectangle([0, 46, W, 86], fill=(0, 0, 0, 170))
+    d.rectangle([0, H - 86, W, H - 46], fill=(0, 0, 0, 170))
+    return im
+
+
+def _p_contour(im, ac, rng):
+    d = ImageDraw.Draw(im, "RGBA")
+    for k in range(0, 26):
+        y0 = 40 + k * 42
+        pts = [((x), y0 + 26 * math.sin(x / 260.0 + k * 0.28)) for x in range(0, W, 12)]
+        d.line(pts, fill=ac + (12,), width=2)
+    return im
+
+
+def _p_hex(im, ac, rng):
+    d = ImageDraw.Draw(im, "RGBA")
+    for x in range(-H, W + H, 90):
+        d.line([(x, 0), (x + H, H)], fill=ac + (9,))
+        d.line([(x, 0), (x - H, H)], fill=ac + (9,))
+    return im
+
+
+def _p_strips(im, ac, rng):
+    d = ImageDraw.Draw(im, "RGBA")
+    for x in range(0, W, 120):
+        d.rectangle([x, 0, x + 60, H], fill=(255, 255, 255, 5))
+    return im
+
+
+def _p_noise(im, ac, rng):
+    a = np.asarray(im).astype(np.float32)
+    a = np.clip(a + rng.normal(0, 4.0, a.shape), 0, 255)
+    return Image.fromarray(a.astype(np.uint8))
+
+
+def _p_vignette(im, ac, rng):
+    a = np.asarray(im).astype(np.float32)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    cy, cx = H / 2, W / 2
+    r = np.sqrt(((xx - cx) / cx) ** 2 + ((yy - cy) / cy) ** 2)
+    a *= np.clip(1.0 - 0.35 * np.clip(r - 0.45, 0, 1) / 0.75, 0.55, 1.0)[..., None]
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+
+PATTERNS = {
+    "grid": (_p_grid, ((-400, -500, 900, 500), 16, 160)),
+    "micro": (_p_micro, ((-300, -400, 800, 600), 12, 170)),
+    "dots": (_p_dots, ((-500, -600, 900, 500), 18, 180)),
+    "scan": (_p_scan, ((-400, -400, 900, 600), 14, 170)),
+    "ticks": (_p_ticks, ((-500, -500, 800, 600), 12, 180)),
+    "wave": (_p_wave, ((-400, -600, 900, 700), 14, 170)),
+    "film": (_p_film, ((-300, -300, 700, 700), 10, 200)),
+    "contour": (_p_contour, ((-400, -500, 900, 600), 13, 170)),
+    "hex": (_p_hex, ((-500, -400, 900, 600), 12, 180)),
+    "strips": (_p_strips, ((-400, -500, 800, 500), 14, 160)),
+    "noise": (_p_noise, ((-300, -400, 800, 500), 14, 170)),
+    "vignette": (_p_vignette, ((-400, -500, 900, 500), 12, 170)),
+}
+
+
+def _make(pattern, palette):
+    fn, glow = PATTERNS[pattern]
+    bg0, bg1, ac = PALETTES[palette]
+
+    def build():
+        im = _grad(bg0, bg1)
+        im = fn(im, ac, np.random.default_rng(hash((pattern, palette)) % 10000))
+        if glow:
+            im = _glow(im, glow[0], ac, glow[1], blur=glow[2])
+        return im, ac
+    return build
+
+
+for _p in PATTERNS:
+    for _k in PALETTES:
+        REGISTRY["%s-%s" % (_p, _k)] = _make(_p, _k)
+
 
 def get(name):
     return REGISTRY.get(name, terminal)
+
+
+def list_skins():
+    return sorted(REGISTRY.keys())

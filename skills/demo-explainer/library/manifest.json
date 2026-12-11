@@ -1,0 +1,516 @@
+{
+  "_note": "素材清单：一条一图。kind=render 表示本机 SDXL 合成（只能做环境背景，不能当能力证据）；kind=rephoto 表示自己实拍/录屏（可作证据）。跑完 libgen.py 后由 libindex.py 汇总成 index.json。",
+  "items": [
+    {
+      "id": "hw-01",
+      "cat": "hw",
+      "kind": "render",
+      "w": 1216,
+      "h": 832,
+      "tags": [
+        "显卡",
+        "特写",
+        "散热器"
+      ],
+      "prompt": "close up of a high end graphics card with large heatsink and three fans, on dark anti static mat, warm rim light, photorealistic product shot, 50mm, shallow depth of field",
+      "neg": "text, watermark, logo, cartoon, illustration",
+      "ltags": [
+        "hw/gpu",
+        "tech/gpu",
+        "shot/closeup"
+      ]
+    },
+    {
+      "id": "hw-02",
+      "cat": "hw",
+      "kind": "render",
+      "w": 1216,
+      "h": 832,
+      "tags": [
+        "主板",
+        "装机",
+        "俯拍"
+      ],
+      "prompt": "top down view of an open PC case with motherboard, GPU installed, cables tidy, dim workshop light, photorealistic, macro detail",
+      "neg": "text, watermark, cartoon",
+      "ltags": [
+        "hw/mainboard",
+        "tech/pc",
+        "shot/topdown"
+      ]
+    },
+    {
+      "id": "hw-03",
+      "cat": "hw",
+      "kind": "render",
+      "w": 1024,
+      "h": 1024,
+      "tags": [
+        "内存条",
+        "手",
+        "安装"
+      ],
+      "prompt": "hands installing a RAM stick into a motherboard slot, close macro shot, dim warm light, shallow depth of field, photorealistic",
+      "neg": "text, watermark, extra fingers, cartoon",
+      "ltags": [
+        "hw/ram",
+        "tech/pc",
+        "people/hands"
+      ]
+    },
+    {
+      "id": "hw-04",
+      "cat": "hw",
+      "kind": "render",
+      "w": 1216,
+      "h": 832,
+      "tags": [
+        "电源",
+        "机箱",
+        "布线"
+      ],
+      "prompt": "power supply unit with bundled cables inside a black PC case, tidy cable management, cool blue accent light, photorealistic",
+      "neg": "text, watermark, cartoon",
+      "ltags": [
+        "hw/psu",
+        "hw/case",
+        "tech/cable"
+      ]
+    },
+    {
+      "id": "hw-05",
+      "cat": "hw",
+      "kind": "render",
+      "w": 1024,
+      "h": 1024,
+      "tags": [
+        "CPU",
+        "散热",
+        "硅脂"
+      ],
+      "prompt": "CPU socket with thermal paste applied, macro photograph, clean workspace, neutral light, high detail, photorealistic",
+      "neg": "text, watermark, cartoon",
+      "ltags": [
+        "hw/cpu",
+        "tech/thermal"
+      ]
+    },
+    {
+      "id": "hw-06",
+      "cat": "hw",
+      "kind": "render",
+      "w": 1216,
+      "h": 832,
+      "tags": [
+        "双显卡",
+        "服务器",
+        "对比"
+      ],
+      "prompt": "two graphics cards side by side on a dark table for size comparison, top light, product photography, photorealistic",
+      "neg": "text, watermark, logo, cartoon",
+      "ltags": [
+        "hw/gpu",
+        "hw/server",
+        "tech/compare"
+      ]
+    },
+    {
+      "id": "rack-01",
+      "cat": "rack",
+      "kind": "render",
+      "w": 1216,
+      "h": 832,
+      "tags": [
+        "机房",
+        "机柜",
+        "指示灯"
+      ],
+      "prompt": "server rack in a dim data center aisle, blinking status LEDs, cold blue ambient light, shallow depth of field, photorealistic",
+      "neg": "text, watermark, cartoon, people",
+      "ltags": [
+        "rack/room",
+        "rack/indicator"
+      ]
+    },
+    {
+      "id": "rack-02",
+      "cat": "rack",
+      "kind": "render",
+      "w": 1216,
+      "h": 832,
+      "tags": [
+        "交换机",
+        "网线",
+        "端口"
+      ],
+      "prompt": "network switch with many ethernet cables plugged in, close up, status lights, dark room, photorealistic macro",
+      "neg": "text, watermark, cartoon",
+      "ltags": [
+        "rack/switch",
+        "rack/cable"
+      ]
+    },
+    {
+      "id": "rack-03",
+      "cat": "rack",
+      "kind": "render",
+      "w": 1024,
+      "h": 1024,
+      "tags": [
+        "光纤",
+        "跳线",
+        "整理"
+      ],
+      "prompt": "bundle of fiber optic patch cables neatly routed in a rack, macro detail, teal light, photorealistic",
+      "neg": "text, watermark, cartoon",
+      "ltags": [
+        "rack/fiber",
+        "rack/cable"
+      ]
+    },
+    {
+      "id": "rack-04",
+      "cat": "rack",
+      "kind": "render",
+      "w": 1216,
+      "h": 832,
+      "tags": [
+        "服务器",
+        "前面板",
+        "硬盘位"
+      ],
+      "prompt": "2U rack server front panel with drive bays, status lights on, cold light, photorealistic product shot",
+      "neg": "text, watermark, brand logo, cartoon",
+      "ltags": [
+        "rack/server",
+        "rack/front"
+      ]
+    },
+    {
+      "id": "rack-05",
+      "cat": "rack",
+      "kind": "render",
+      "w": 1216,
+      "h": 832,
+      "tags": [
+        "机房走廊",
+        "纵深"
+      ],
+      "prompt": "long data center corridor with racks on both sides, vanishing point, cold blue light, haze, photorealistic",
+      "neg": "text, watermark, cartoon, people",
+      "ltags": [
+        "rack/aisle",
+        "space/depth"
+      ]
+    },
+    {
+      "id": "rack-06",
+      "cat": "rack",
+      "kind": "render",
+      "w": 1024,
+      "h": 1024,
+      "tags": [
+        "UPS",
+        "电源",
+        "机房"
+      ],
+      "prompt": "UPS power unit in a small server room, cable management, dim warm light, photorealistic",
+      "neg": "text, watermark, cartoon",
+      "ltags": [
+        "rack/ups",
+        "rack/power"
+      ]
+    },
+    {
+      "id": "desk-01",
+      "cat": "desk",
+      "kind": "render",
+      "w": 1216,
+      "h": 832,
+      "tags": [
+        "桌面",
+        "双屏",
+        "工位"
+      ],
+      "prompt": "clean developer desk with two monitors showing dark terminal windows, mechanical keyboard, warm desk lamp, night, photorealistic",
+      "neg": "text, watermark, readable text, cartoon",
+      "ltags": [
+        "desk/setup",
+        "desk/dualmonitor"
+      ]
+    },
+    {
+      "id": "desk-02",
+      "cat": "desk",
+      "kind": "render",
+      "w": 1216,
+      "h": 832,
+      "tags": [
+        "笔记本",
+        "咖啡",
+        "夜"
+      ],
+      "prompt": "laptop on a wooden desk at night with a cup of coffee, screen glow on the wall, photorealistic, cinematic",
+      "neg": "text, watermark, readable screen text, cartoon",
+      "ltags": [
+        "desk/laptop",
+        "space/night"
+      ]
+    },
+    {
+      "id": "desk-03",
+      "cat": "desk",
+      "kind": "render",
+      "w": 1024,
+      "h": 1024,
+      "tags": [
+        "键盘",
+        "特写",
+        "敲击"
+      ],
+      "prompt": "close up of hands typing on a mechanical keyboard, dark room, screen glow, shallow depth of field, photorealistic",
+      "neg": "text, watermark, extra fingers, cartoon",
+      "ltags": [
+        "desk/keyboard",
+        "people/hands"
+      ]
+    },
+    {
+      "id": "desk-04",
+      "cat": "desk",
+      "kind": "render",
+      "w": 1216,
+      "h": 832,
+      "tags": [
+        "工作台",
+        "工具",
+        "杂乱"
+      ],
+      "prompt": "busy workbench with screwdrivers, thermal paste, GPU box, papers, dim warm light, photorealistic",
+      "neg": "text, watermark, cartoon",
+      "ltags": [
+        "desk/workbench",
+        "desk/tools"
+      ]
+    },
+    {
+      "id": "desk-05",
+      "cat": "desk",
+      "kind": "render",
+      "w": 1216,
+      "h": 832,
+      "tags": [
+        "白板",
+        "手写",
+        "方案"
+      ],
+      "prompt": "whiteboard with hand drawn system architecture diagram, marker traces, office light, photorealistic, slightly angled",
+      "neg": "text, watermark, readable letters, cartoon",
+      "ltags": [
+        "desk/whiteboard",
+        "people/hands"
+      ]
+    },
+    {
+      "id": "desk-06",
+      "cat": "desk",
+      "kind": "render",
+      "w": 1024,
+      "h": 1024,
+      "tags": [
+        "手",
+        "写字",
+        "笔记"
+      ],
+      "prompt": "hand writing notes in a notebook beside a laptop, warm light, shallow depth of field, photorealistic",
+      "neg": "text, watermark, readable letters, extra fingers",
+      "ltags": [
+        "desk/notes",
+        "people/hands"
+      ]
+    },
+    {
+      "id": "space-01",
+      "cat": "space",
+      "kind": "render",
+      "w": 1216,
+      "h": 832,
+      "tags": [
+        "办公室",
+        "空",
+        "夜"
+      ],
+      "prompt": "empty small office at night, desk lamps on, city lights through window, photorealistic, cinematic",
+      "neg": "text, watermark, people, cartoon",
+      "ltags": [
+        "space/office",
+        "space/empty",
+        "space/night"
+      ]
+    },
+    {
+      "id": "space-02",
+      "cat": "space",
+      "kind": "render",
+      "w": 1216,
+      "h": 832,
+      "tags": [
+        "会议室",
+        "投影",
+        "讨论"
+      ],
+      "prompt": "small meeting room with projector screen showing abstract dark chart, no people, warm light, photorealistic",
+      "neg": "text, watermark, readable text, people, cartoon",
+      "ltags": [
+        "space/meeting",
+        "tech/projector"
+      ]
+    },
+    {
+      "id": "space-03",
+      "cat": "space",
+      "kind": "render",
+      "w": 1216,
+      "h": 832,
+      "tags": [
+        "窗",
+        "城市",
+        "夜景"
+      ],
+      "prompt": "night city skyline seen through a window with reflections, bokeh, photorealistic, cinematic",
+      "neg": "text, watermark, cartoon",
+      "ltags": [
+        "space/city",
+        "space/window",
+        "space/night"
+      ]
+    },
+    {
+      "id": "space-04",
+      "cat": "space",
+      "kind": "render",
+      "w": 1024,
+      "h": 1024,
+      "tags": [
+        "仓库",
+        "货架",
+        "跨境"
+      ],
+      "prompt": "small warehouse with shelves of cardboard boxes, dim industrial light, photorealistic",
+      "neg": "text, watermark, brand logo, people, cartoon",
+      "ltags": [
+        "space/warehouse",
+        "biz/crossborder"
+      ]
+    },
+    {
+      "id": "space-05",
+      "cat": "space",
+      "kind": "render",
+      "w": 1216,
+      "h": 832,
+      "tags": [
+        "门口",
+        "招牌",
+        "小店"
+      ],
+      "prompt": "small tech studio entrance with glass door at dusk, soft interior light, no readable sign, photorealistic",
+      "neg": "text, watermark, readable sign, people, cartoon",
+      "ltags": [
+        "space/storefront",
+        "biz/local"
+      ]
+    },
+    {
+      "id": "space-06",
+      "cat": "space",
+      "kind": "render",
+      "w": 1216,
+      "h": 832,
+      "tags": [
+        "飞机",
+        "出差",
+        "舷窗"
+      ],
+      "prompt": "airplane window view of clouds at sunset, seat edge in frame, photorealistic, cinematic",
+      "neg": "text, watermark, people, cartoon",
+      "ltags": [
+        "space/travel",
+        "space/plane"
+      ]
+    },
+    {
+      "id": "people-01",
+      "cat": "people",
+      "kind": "render",
+      "w": 1024,
+      "h": 1024,
+      "tags": [
+        "手部",
+        "操作",
+        "鼠标"
+      ],
+      "prompt": "close up of a hand on a mouse, dark desk, screen glow, photorealistic macro",
+      "neg": "text, watermark, extra fingers, face, cartoon",
+      "ltags": [
+        "people/hands",
+        "desk/mouse"
+      ]
+    },
+    {
+      "id": "people-02",
+      "cat": "people",
+      "kind": "render",
+      "w": 1024,
+      "h": 1024,
+      "tags": [
+        "背影",
+        "看屏",
+        "专注"
+      ],
+      "prompt": "back view of a person sitting at a desk looking at a bright monitor, dark room, silhouette, photorealistic",
+      "neg": "text, watermark, cartoon",
+      "ltags": [
+        "people/back",
+        "desk/screen"
+      ]
+    },
+    {
+      "id": "people-03",
+      "cat": "people",
+      "kind": "render",
+      "w": 1024,
+      "h": 1024,
+      "tags": [
+        "侧影",
+        "讲",
+        "白板"
+      ],
+      "prompt": "side silhouette of a person gesturing toward a whiteboard, dark room, rim light, no readable text, photorealistic",
+      "neg": "text, watermark, readable letters, cartoon",
+      "ltags": [
+        "people/side",
+        "desk/whiteboard"
+      ]
+    },
+    {
+      "id": "people-04",
+      "cat": "people",
+      "kind": "render",
+      "w": 1024,
+      "h": 1024,
+      "tags": [
+        "手",
+        "递",
+        "名片"
+      ],
+      "prompt": "two hands exchanging a blank business card, dark background, warm rim light, photorealistic macro",
+      "neg": "text, watermark, readable text, cartoon",
+      "ltags": [
+        "people/hands",
+        "biz/card"
+      ]
+    }
+  ],
+  "note": "ltags 是层级标签（DAM 规范）：父级自动包含子级，如 rack/cable 命中 rack。"
+}

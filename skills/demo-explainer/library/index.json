@@ -1,0 +1,628 @@
+{
+  "count": 28,
+  "missing": [],
+  "items": [
+    {
+      "id": "desk-01",
+      "cat": "desk",
+      "path": "F:\\cc\\products\\ai-legion-skills\\skills\\demo-explainer\\library\\desk\\desk-01.png",
+      "kind": "render",
+      "tags": [
+        "桌面",
+        "双屏",
+        "工位"
+      ],
+      "ltags": [
+        "desk/setup",
+        "desk/dualmonitor"
+      ],
+      "evidence": false,
+      "uses": [],
+      "bytes": 1246469,
+      "w": 1216,
+      "h": 832,
+      "sharp": 378.1,
+      "bright": 54.0
+    },
+    {
+      "id": "desk-02",
+      "cat": "desk",
+      "path": "F:\\cc\\products\\ai-legion-skills\\skills\\demo-explainer\\library\\desk\\desk-02.png",
+      "kind": "render",
+      "tags": [
+        "笔记本",
+        "咖啡",
+        "夜"
+      ],
+      "ltags": [
+        "desk/laptop",
+        "space/night"
+      ],
+      "evidence": false,
+      "uses": [],
+      "bytes": 895258,
+      "w": 1216,
+      "h": 832,
+      "sharp": 84.3,
+      "bright": 38.5
+    },
+    {
+      "id": "desk-03",
+      "cat": "desk",
+      "path": "F:\\cc\\products\\ai-legion-skills\\skills\\demo-explainer\\library\\desk\\desk-03.png",
+      "kind": "render",
+      "tags": [
+        "键盘",
+        "特写",
+        "敲击"
+      ],
+      "ltags": [
+        "desk/keyboard",
+        "people/hands"
+      ],
+      "evidence": false,
+      "uses": [],
+      "bytes": 1189587,
+      "w": 1024,
+      "h": 1024,
+      "sharp": 114.2,
+      "bright": 39.3
+    },
+    {
+      "id": "desk-04",
+      "cat": "desk",
+      "path": "F:\\cc\\products\\ai-legion-skills\\skills\\demo-explainer\\library\\desk\\desk-04.png",
+      "kind": "render",
+      "tags": [
+        "工作台",
+        "工具",
+        "杂乱"
+      ],
+      "ltags": [
+        "desk/workbench",
+        "desk/tools"
+      ],
+      "evidence": false,
+      "uses": [],
+      "bytes": 1479640,
+      "w": 1216,
+      "h": 832,
+      "sharp": 725.9,
+      "bright": 70.1
+    },
+    {
+      "id": "desk-05",
+      "cat": "desk",
+      "path": "F:\\cc\\products\\ai-legion-skills\\skills\\demo-explainer\\library\\desk\\desk-05.png",
+      "kind": "render",
+      "tags": [
+        "白板",
+        "手写",
+        "方案"
+      ],
+      "ltags": [
+        "desk/whiteboard",
+        "people/hands"
+      ],
+      "evidence": false,
+      "uses": [],
+      "bytes": 1199541,
+      "w": 1216,
+      "h": 832,
+      "sharp": 860.4,
+      "bright": 193.5
+    },
+    {
+      "id": "desk-06",
+      "cat": "desk",
+      "path": "F:\\cc\\products\\ai-legion-skills\\skills\\demo-explainer\\library\\desk\\desk-06.png",
+      "kind": "render",
+      "tags": [
+        "手",
+        "写字",
+        "笔记"
+      ],
+      "ltags": [
+        "desk/notes",
+        "people/hands"
+      ],
+      "evidence": false,
+      "uses": [],
+      "bytes": 1226045,
+      "w": 1024,
+      "h": 1024,
+      "sharp": 71.3,
+      "bright": 126.1
+    },
+    {
+      "id": "hw-01",
+      "cat": "hw",
+      "path": "F:\\cc\\products\\ai-legion-skills\\skills\\demo-explainer\\library\\hw\\hw-01.png",
+      "kind": "render",
+      "tags": [
+        "显卡",
+        "特写",
+        "散热器"
+      ],
+      "ltags": [
+        "hw/gpu",
+        "tech/gpu",
+        "shot/closeup"
+      ],
+      "evidence": false,
+      "uses": [],
+      "bytes": 1458703,
+      "w": 1216,
+      "h": 832,
+      "sharp": 685.1,
+      "bright": 53.0
+    },
+    {
+      "id": "hw-02",
+      "cat": "hw",
+      "path": "F:\\cc\\products\\ai-legion-skills\\skills\\demo-explainer\\library\\hw\\hw-02.png",
+      "kind": "render",
+      "tags": [
+        "主板",
+        "装机",
+        "俯拍"
+      ],
+      "ltags": [
+        "hw/mainboard",
+        "tech/pc",
+        "shot/topdown"
+      ],
+      "evidence": false,
+      "uses": [],
+      "bytes": 1606041,
+      "w": 1216,
+      "h": 832,
+      "sharp": 1499.3,
+      "bright": 39.2
+    },
+    {
+      "id": "hw-03",
+      "cat": "hw",
+      "path": "F:\\cc\\products\\ai-legion-skills\\skills\\demo-explainer\\library\\hw\\hw-03.png",
+      "kind": "render",
+      "tags": [
+        "内存条",
+        "手",
+        "安装"
+      ],
+      "ltags": [
+        "hw/ram",
+        "tech/pc",
+        "people/hands"
+      ],
+      "evidence": false,
+      "uses": [],
+      "bytes": 1472205,
+      "w": 1024,
+      "h": 1024,
+      "sharp": 556.2,
+      "bright": 81.8
+    },
+    {
+      "id": "hw-04",
+      "cat": "hw",
+      "path": "F:\\cc\\products\\ai-legion-skills\\skills\\demo-explainer\\library\\hw\\hw-04.png",
+      "kind": "render",
+      "tags": [
+        "电源",
+        "机箱",
+        "布线"
+      ],
+      "ltags": [
+        "hw/psu",
+        "hw/case",
+        "tech/cable"
+      ],
+      "evidence": false,
+      "uses": [],
+      "bytes": 1646486,
+      "w": 1216,
+      "h": 832,
+      "sharp": 2200.4,
+      "bright": 37.7
+    },
+    {
+      "id": "hw-05",
+      "cat": "hw",
+      "path": "F:\\cc\\products\\ai-legion-skills\\skills\\demo-explainer\\library\\hw\\hw-05.png",
+      "kind": "render",
+      "tags": [
+        "CPU",
+        "散热",
+        "硅脂"
+      ],
+      "ltags": [
+        "hw/cpu",
+        "tech/thermal"
+      ],
+      "evidence": false,
+      "uses": [],
+      "bytes": 1590072,
+      "w": 1024,
+      "h": 1024,
+      "sharp": 493.8,
+      "bright": 84.7
+    },
+    {
+      "id": "hw-06",
+      "cat": "hw",
+      "path": "F:\\cc\\products\\ai-legion-skills\\skills\\demo-explainer\\library\\hw\\hw-06.png",
+      "kind": "render",
+      "tags": [
+        "双显卡",
+        "服务器",
+        "对比"
+      ],
+      "ltags": [
+        "hw/gpu",
+        "hw/server",
+        "tech/compare"
+      ],
+      "evidence": false,
+      "uses": [],
+      "bytes": 1246634,
+      "w": 1216,
+      "h": 832,
+      "sharp": 682.0,
+      "bright": 41.3
+    },
+    {
+      "id": "people-01",
+      "cat": "people",
+      "path": "F:\\cc\\products\\ai-legion-skills\\skills\\demo-explainer\\library\\people\\people-01.png",
+      "kind": "render",
+      "tags": [
+        "手部",
+        "操作",
+        "鼠标"
+      ],
+      "ltags": [
+        "people/hands",
+        "desk/mouse"
+      ],
+      "evidence": false,
+      "uses": [],
+      "bytes": 1160777,
+      "w": 1024,
+      "h": 1024,
+      "sharp": 204.4,
+      "bright": 54.0
+    },
+    {
+      "id": "people-02",
+      "cat": "people",
+      "path": "F:\\cc\\products\\ai-legion-skills\\skills\\demo-explainer\\library\\people\\people-02.png",
+      "kind": "render",
+      "tags": [
+        "背影",
+        "看屏",
+        "专注"
+      ],
+      "ltags": [
+        "people/back",
+        "desk/screen"
+      ],
+      "evidence": false,
+      "uses": [],
+      "bytes": 900804,
+      "w": 1024,
+      "h": 1024,
+      "sharp": 146.2,
+      "bright": 29.5
+    },
+    {
+      "id": "people-03",
+      "cat": "people",
+      "path": "F:\\cc\\products\\ai-legion-skills\\skills\\demo-explainer\\library\\people\\people-03.png",
+      "kind": "render",
+      "tags": [
+        "侧影",
+        "讲",
+        "白板"
+      ],
+      "ltags": [
+        "people/side",
+        "desk/whiteboard"
+      ],
+      "evidence": false,
+      "uses": [],
+      "bytes": 822442,
+      "w": 1024,
+      "h": 1024,
+      "sharp": 13.3,
+      "bright": 32.4
+    },
+    {
+      "id": "people-04",
+      "cat": "people",
+      "path": "F:\\cc\\products\\ai-legion-skills\\skills\\demo-explainer\\library\\people\\people-04.png",
+      "kind": "render",
+      "tags": [
+        "手",
+        "递",
+        "名片"
+      ],
+      "ltags": [
+        "people/hands",
+        "biz/card"
+      ],
+      "evidence": false,
+      "uses": [],
+      "bytes": 952223,
+      "w": 1024,
+      "h": 1024,
+      "sharp": 133.1,
+      "bright": 27.1
+    },
+    {
+      "id": "rack-01",
+      "cat": "rack",
+      "path": "F:\\cc\\products\\ai-legion-skills\\skills\\demo-explainer\\library\\rack\\rack-01.png",
+      "kind": "render",
+      "tags": [
+        "机房",
+        "机柜",
+        "指示灯"
+      ],
+      "ltags": [
+        "rack/room",
+        "rack/indicator"
+      ],
+      "evidence": false,
+      "uses": [],
+      "bytes": 1285553,
+      "w": 1216,
+      "h": 832,
+      "sharp": 266.4,
+      "bright": 55.2
+    },
+    {
+      "id": "rack-02",
+      "cat": "rack",
+      "path": "F:\\cc\\products\\ai-legion-skills\\skills\\demo-explainer\\library\\rack\\rack-02.png",
+      "kind": "render",
+      "tags": [
+        "交换机",
+        "网线",
+        "端口"
+      ],
+      "ltags": [
+        "rack/switch",
+        "rack/cable"
+      ],
+      "evidence": false,
+      "uses": [],
+      "bytes": 1204418,
+      "w": 1216,
+      "h": 832,
+      "sharp": 143.6,
+      "bright": 39.3
+    },
+    {
+      "id": "rack-03",
+      "cat": "rack",
+      "path": "F:\\cc\\products\\ai-legion-skills\\skills\\demo-explainer\\library\\rack\\rack-03.png",
+      "kind": "render",
+      "tags": [
+        "光纤",
+        "跳线",
+        "整理"
+      ],
+      "ltags": [
+        "rack/fiber",
+        "rack/cable"
+      ],
+      "evidence": false,
+      "uses": [],
+      "bytes": 1375400,
+      "w": 1024,
+      "h": 1024,
+      "sharp": 205.8,
+      "bright": 68.2
+    },
+    {
+      "id": "rack-04",
+      "cat": "rack",
+      "path": "F:\\cc\\products\\ai-legion-skills\\skills\\demo-explainer\\library\\rack\\rack-04.png",
+      "kind": "render",
+      "tags": [
+        "服务器",
+        "前面板",
+        "硬盘位"
+      ],
+      "ltags": [
+        "rack/server",
+        "rack/front"
+      ],
+      "evidence": false,
+      "uses": [],
+      "bytes": 1395942,
+      "w": 1216,
+      "h": 832,
+      "sharp": 520.3,
+      "bright": 93.6
+    },
+    {
+      "id": "rack-05",
+      "cat": "rack",
+      "path": "F:\\cc\\products\\ai-legion-skills\\skills\\demo-explainer\\library\\rack\\rack-05.png",
+      "kind": "render",
+      "tags": [
+        "机房走廊",
+        "纵深"
+      ],
+      "ltags": [
+        "rack/aisle",
+        "space/depth"
+      ],
+      "evidence": false,
+      "uses": [],
+      "bytes": 1461759,
+      "w": 1216,
+      "h": 832,
+      "sharp": 638.6,
+      "bright": 68.6
+    },
+    {
+      "id": "rack-06",
+      "cat": "rack",
+      "path": "F:\\cc\\products\\ai-legion-skills\\skills\\demo-explainer\\library\\rack\\rack-06.png",
+      "kind": "render",
+      "tags": [
+        "UPS",
+        "电源",
+        "机房"
+      ],
+      "ltags": [
+        "rack/ups",
+        "rack/power"
+      ],
+      "evidence": false,
+      "uses": [],
+      "bytes": 1368877,
+      "w": 1024,
+      "h": 1024,
+      "sharp": 814.1,
+      "bright": 67.3
+    },
+    {
+      "id": "space-01",
+      "cat": "space",
+      "path": "F:\\cc\\products\\ai-legion-skills\\skills\\demo-explainer\\library\\space\\space-01.png",
+      "kind": "render",
+      "tags": [
+        "办公室",
+        "空",
+        "夜"
+      ],
+      "ltags": [
+        "space/office",
+        "space/empty",
+        "space/night"
+      ],
+      "evidence": false,
+      "uses": [],
+      "bytes": 1041464,
+      "w": 1216,
+      "h": 832,
+      "sharp": 257.0,
+      "bright": 54.9
+    },
+    {
+      "id": "space-02",
+      "cat": "space",
+      "path": "F:\\cc\\products\\ai-legion-skills\\skills\\demo-explainer\\library\\space\\space-02.png",
+      "kind": "render",
+      "tags": [
+        "会议室",
+        "投影",
+        "讨论"
+      ],
+      "ltags": [
+        "space/meeting",
+        "tech/projector"
+      ],
+      "evidence": false,
+      "uses": [],
+      "bytes": 1062441,
+      "w": 1216,
+      "h": 832,
+      "sharp": 259.4,
+      "bright": 77.4
+    },
+    {
+      "id": "space-03",
+      "cat": "space",
+      "path": "F:\\cc\\products\\ai-legion-skills\\skills\\demo-explainer\\library\\space\\space-03.png",
+      "kind": "render",
+      "tags": [
+        "窗",
+        "城市",
+        "夜景"
+      ],
+      "ltags": [
+        "space/city",
+        "space/window",
+        "space/night"
+      ],
+      "evidence": false,
+      "uses": [],
+      "bytes": 1142899,
+      "w": 1216,
+      "h": 832,
+      "sharp": 396.5,
+      "bright": 55.9
+    },
+    {
+      "id": "space-04",
+      "cat": "space",
+      "path": "F:\\cc\\products\\ai-legion-skills\\skills\\demo-explainer\\library\\space\\space-04.png",
+      "kind": "render",
+      "tags": [
+        "仓库",
+        "货架",
+        "跨境"
+      ],
+      "ltags": [
+        "space/warehouse",
+        "biz/crossborder"
+      ],
+      "evidence": false,
+      "uses": [],
+      "bytes": 1474852,
+      "w": 1024,
+      "h": 1024,
+      "sharp": 537.4,
+      "bright": 69.8
+    },
+    {
+      "id": "space-05",
+      "cat": "space",
+      "path": "F:\\cc\\products\\ai-legion-skills\\skills\\demo-explainer\\library\\space\\space-05.png",
+      "kind": "render",
+      "tags": [
+        "门口",
+        "招牌",
+        "小店"
+      ],
+      "ltags": [
+        "space/storefront",
+        "biz/local"
+      ],
+      "evidence": false,
+      "uses": [],
+      "bytes": 1085662,
+      "w": 1216,
+      "h": 832,
+      "sharp": 94.7,
+      "bright": 63.6
+    },
+    {
+      "id": "space-06",
+      "cat": "space",
+      "path": "F:\\cc\\products\\ai-legion-skills\\skills\\demo-explainer\\library\\space\\space-06.png",
+      "kind": "render",
+      "tags": [
+        "飞机",
+        "出差",
+        "舷窗"
+      ],
+      "ltags": [
+        "space/travel",
+        "space/plane"
+      ],
+      "evidence": false,
+      "uses": [],
+      "bytes": 1023527,
+      "w": 1216,
+      "h": 832,
+      "sharp": 33.5,
+      "bright": 78.8
+    }
+  ]
+}

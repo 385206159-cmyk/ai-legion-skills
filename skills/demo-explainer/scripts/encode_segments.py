@@ -44,18 +44,20 @@ def bg():
 R.bg_canvas = bg
 
 
-def encode(ep, name, fn, dur, audio=None, frames=None, hold=None):
+def encode(ep, name, fn, dur, audio=None, frames=None, hold=None, fast=False):
     v2 = os.path.join(ep, "work", "v2")
     os.makedirs(v2, exist_ok=True)
-    silent = os.path.join(v2, name + "_silent.mp4")
-    n = int(round(dur * FPS))
+    silent = os.path.join(v2, name + ("_fast_silent.mp4" if fast else "_silent.mp4"))
+    n = int(round(dur * (24 if fast else FPS)))
+    enc = (["-vf", "scale=960:540", "-c:v", "libx264", "-preset", "veryfast", "-crf", "30"]
+           if fast else ["-c:v", "libx264", "-preset", "medium", "-crf", "18"])
     proc = subprocess.Popen(
         [FF, "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
-         "-s", "%dx%d" % (W, H), "-r", str(FPS), "-i", "-",
-         "-c:v", "libx264", "-preset", "medium", "-crf", "18",
-         "-pix_fmt", "yuv420p", silent], stdin=subprocess.PIPE)
+         "-s", "%dx%d" % (W, H), "-r", str(24 if fast else FPS), "-i", "-"] + enc +
+        ["-pix_fmt", "yuv420p", silent], stdin=subprocess.PIPE)
+    fr = 24 if fast else FPS
     for i in range(n):
-        t = i / FPS
+        t = i / fr
         if frames:
             fp = os.path.join(ep, frames, "f_%04d.png" % (i + 1))
             if not os.path.exists(fp):
@@ -69,7 +71,7 @@ def encode(ep, name, fn, dur, audio=None, frames=None, hold=None):
     print("encoded", name, n, "frames", flush=True)
     if not audio:
         return silent
-    out = os.path.join(v2, name + ".mp4")
+    out = os.path.join(v2, name + ("_fast.mp4" if fast else ".mp4"))
     af = "aresample=48000,apad=pad_dur=%.3f,atrim=0:%.3f" % (dur, dur)
     subprocess.run([FF, "-y", "-v", "error", "-i", silent, "-i", audio, "-filter_complex",
                     "[1:a]%s[a]" % af, "-map", "0:v", "-map", "[a]", "-t", "%.3f" % dur,
@@ -79,7 +81,7 @@ def encode(ep, name, fn, dur, audio=None, frames=None, hold=None):
     return out
 
 
-def build(ep, seg):
+def build(ep, seg, fast=False):
     tts = os.path.join(ep, "work", "tts", (seg.get("tts") or "") + ".mp3")
     audio = tts if seg.get("tts") and os.path.exists(tts) else None
     if seg.get("tts") and not audio:
@@ -93,9 +95,9 @@ def build(ep, seg):
 
         def fn(t, dur, fp):
             return R.seg_person(t, dur, fp, title, keys, tag, cap, ch)
-        return encode(ep, seg["name"], fn, seg["dur"], audio, seg.get("frames"), seg.get("hold"))
+        return encode(ep, seg["name"], fn, seg["dur"], audio, seg.get("frames"), seg.get("hold"), fast)
     fn = getattr(R, seg["fn"])
-    return encode(ep, seg["name"], fn, seg["dur"], audio)
+    return encode(ep, seg["name"], fn, seg["dur"], audio, fast=fast)
 
 
 def concat(ep, segs, outname):
@@ -116,7 +118,11 @@ def main():
     ap.add_argument("--ep", required=True)
     ap.add_argument("mode", choices=["cards", "person", "all", "concat"])
     ap.add_argument("--out", default="成片.mp4")
+    ap.add_argument("--fast", action="store_true",
+                    help="960x540/24fps/crf30，只用来测钩子和方向，成片必须重跑全量")
+    ap.add_argument("--only", default="", help="逗号分隔段名，只跑这几段（分级试错用）")
     a = ap.parse_args()
+    only = [x for x in a.only.split(",") if x]
     with open(os.path.join(a.ep, "segs.json"), encoding="utf-8") as f:
         segs = json.load(f)
     if a.mode == "concat":
@@ -127,7 +133,9 @@ def main():
             continue
         if a.mode == "person" and s["type"] != "person":
             continue
-        build(a.ep, s)
+        if only and s["name"] not in only:
+            continue
+        build(a.ep, s, a.fast)
 
 
 if __name__ == "__main__":
