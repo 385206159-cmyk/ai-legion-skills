@@ -79,6 +79,7 @@ description: 用「代码渲染」做动效视频（Vibe Motion / Remotion / Thr
 - **无参考时**：先和 AI 把观点表达捋清楚（一镜一个信息点），再落组件；需求没表达清之前，不纠结提示词措辞。
 - **地图动画**：候选新场景，接高德地图 API 做区位/覆盖航线动画；与现有 `threejs-earth-render` 的地球航线不重复。
 - **透明底片段**：需叠在人像/卡片段时出带 alpha 的 mov，保留通道后用 ffmpeg `overlay` 叠层；直发抖音再转 h264。
+- **P3 高频原语**：印章落定、状态卡错峰、光标点击、评级归档四个 props 化原语已落 `examples/biz-scenes/components/`，串场演示 `PrimitivesDemo`；props 与未复刻清单见 `references/p3-primitives.md`。
 
 ## 开源上游选型目录
 

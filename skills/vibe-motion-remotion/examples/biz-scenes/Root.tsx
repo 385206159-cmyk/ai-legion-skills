@@ -1,8 +1,9 @@
 import React from "react";
 import { Composition } from "remotion";
-import { WeChatService } from "./scenes/WeChatService";
-import { SeoRank } from "./scenes/SeoRank";
-import { GeoCite } from "./scenes/GeoCite";
+import { WeChatService } from "./WeChatService";
+import { SeoRank } from "./SeoRank";
+import { GeoCite } from "./GeoCite";
+import { PrimitivesDemo } from "./PrimitivesDemo";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -27,6 +28,14 @@ export const RemotionRoot: React.FC = () => {
         id="GeoCite"
         component={GeoCite}
         durationInFrames={180}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PrimitivesDemo"
+        component={PrimitivesDemo}
+        durationInFrames={300}
         fps={30}
         width={1080}
         height={1920}
