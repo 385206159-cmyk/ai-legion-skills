@@ -1,6 +1,6 @@
 ---
 name: demo-explainer
-description: 演示型科普长片的工业化产线（B端知识账号/抖音）。适用于"本地跑大模型、显存够不够、私有化部署、API 对接、外贸独立站、AI 视频运镜、声音降噪、模型评测"这类能当场跑出来的选题；产出 20~45s 横屏样片或 60~90s 长片，含真人钩子+真实数据演示+CTA。内置 8 条结构配方 × 104 套皮肤、素材库（DAM 规范 + 检索）、爆款反拆、分级试错。不适用于纯口播、纯剪辑、宣传片（走 promo-film）、本地实体店实拍（走 local-biz-video）。
+description: 演示型科普长片的工业化产线（B端知识账号/抖音）。适用于"本地跑大模型、显存够不够、私有化部署、API 对接、外贸独立站、AI 视频运镜、声音降噪、模型评测"这类能当场跑出来的选题；产出 20~45s 横屏样片或 60~90s 长片，含真人钩子+真实数据演示+CTA。内置 12 条结构配方 × 104 套皮肤、素材库（DAM 规范 + 检索）、爆款反拆、分级试错。不适用于纯口播、纯剪辑、宣传片（走 promo-film）、本地实体店实拍（走 local-biz-video）。
 ---
 
 # 演示型科普片流水线（demo-explainer）
@@ -34,7 +34,7 @@ scripts/      render_skin.py（段函数/皮肤委托） skins.py（104 套） e
               probe_vram.py（真数据） tts_lines.py frames_post.py（混回/锐化/颗粒）
               libgen.py（SDXL 批量出素材） libindex.py（建索引） libsearch.py（检索）
               deconstruct.py（爆款反拆骨架）
-references/   spec.md（出片规范） workflows.md（8 条配方） industry-benchmark.md（同行/大厂做法）
+references/   spec.md（出片规范） workflows.md（12 条配方） industry-benchmark.md（同行/大厂做法）
 templates/    lines.example.json segs.example.json registry.json（模板台账 + 寿命指标）
 library/      manifest.json（素材清单） <cat>/*.png（成图） index.json（索引）
 ```
@@ -162,7 +162,7 @@ python scripts/deconstruct.py --in 爆款.mp4 --out work\decon_xxx
 
 - v1（2026-12-11）：从 002/003 的失败里立规范；落地 terminal 皮肤 + 真数据采集 + 人物四边羽化；
   首次把"讲解型"改成"演示型"；新增 8 套皮肤与 8 条工作流配方。
-- v2（2026-12-11）：按同行/大厂调研升级为产线级 —— 皮肤 8 → **104 套**（参数化矩阵）；
+- v2（2026-12-11）：按同行/大厂调研升级为产线级 —— 皮肤 8 → **104 套**（参数化矩阵），配方 8 → 12 条；
   新增素材库（manifest/libgen/libindex/libsearch，DAM 命名与四簇元数据 + evidence 标记）；
   新增爆款反拆 `deconstruct.py`；编码器加 `--fast/--only` 分级试错；新增品牌包 `brand.json`；
   新增模板台账 `templates/registry.json` 与寿命退役规则；铁律补"锁死底盘/每画幅独立模板"。

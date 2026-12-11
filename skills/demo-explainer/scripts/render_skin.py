@@ -22,7 +22,7 @@ import subprocess
 import sys
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 ROOT = os.environ.get("EP_DIR", os.getcwd())
 WORK = os.path.join(ROOT, "work")
@@ -443,9 +443,57 @@ def seg_person(t, dur, img, title, keys, tag, cap, ch="00"):
     return im
 
 
+def seg_plate(t, dur, path, title, keys, tag, ch="00", cap=None, side="left"):
+    """素材铺底段：素材库的图铺满画面（压暗 45%），标题与要点压在上面。
+    用途：场景/氛围/环境交代、人物不在场的过渡；**不得用来冒充实测画面**。"""
+    im = Image.open(path).convert("RGB")
+    # cover 缩放
+    r = max(W / im.width, H / im.height)
+    im = im.resize((int(im.width * r + 0.5), int(im.height * r + 0.5)), Image.LANCZOS)
+    x0 = (im.width - W) // 2
+    y0 = (im.height - H) // 2
+    im = im.crop((x0, y0, x0 + W, y0 + H))
+    # 压暗 + 侧边渐变，保证文字可读
+    im = ImageEnhance.Brightness(im).enhance(0.45)
+    veil = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    vd = ImageDraw.Draw(veil)
+    if side == "left":
+        for i in range(int(W * 0.62)):
+            vd.line([(i, 0), (i, H)], fill=(6, 8, 11, int(190 * (1 - i / (W * 0.62)))))
+    else:
+        for i in range(int(W * 0.62)):
+            xx = W - i
+            vd.line([(xx, 0), (xx, H)], fill=(6, 8, 11, int(190 * (1 - i / (W * 0.62)))))
+    im = Image.alpha_composite(im.convert("RGBA"), veil).convert("RGB")
+
+    d = ImageDraw.Draw(im, "RGBA")
+    topbar(d, tag, "%s:%04.1f" % (ch, t))
+    x = 110 if side == "left" else W - 110 - 900
+    # 标题逐字未必要，直接淡入
+    a = min(1.0, max(0.0, (t - 0.05) / 0.35))
+    d.text((x, 300), title, font=F(FB, 84), fill=(240, 238, 232, int(255 * a)))
+    d.line([(x, 412), (x + int(120 * a), 412)], fill=AMBER, width=6)
+    y = 470
+    for i, k in enumerate(keys):
+        t0 = 0.5 + i * 0.45
+        if t >= t0:
+            aa = min(1.0, (t - t0) / 0.3)
+            d.text((x, y), k, font=F(FB, 44), fill=(226, 228, 232, int(245 * aa)))
+        y += 84
+    if cap:
+        caption(im, cap)
+    return im
+
+
 def main():
     os.makedirs(V2, exist_ok=True)
     mode = sys.argv[1] if len(sys.argv) > 1 else "preview"
+    if mode == "plate" and len(sys.argv) > 2:
+        p = sys.argv[2]
+        seg_plate(4.0, 6.0, p, "这台机器，装在哪", ["先看机房", "再看电和网", "最后才谈卡"],
+                  "场景 / PLATE").save(os.path.join(V2, "p_plate.png"))
+        print("SAVED p_plate")
+        return
     if mode == "preview":
         for name, fn in (("p_fail", lambda: seg_fail(6.2, 8.64)),
                          ("p_probe", lambda: seg_probe(6.0, 8.06)),

@@ -9,10 +9,27 @@
       "version": 1,
       "status": "active",
       "created": "2026-12-11",
-      "fixed": ["皮肤 terminal", "段序 钩子/报错/实测/算式/对照/CTA", "每3-4s一次画面变化", "底部单行字幕"],
-      "variable": ["主题与数字", "旁白", "素材", "CTA关键词"],
+      "fixed": [
+        "皮肤 terminal",
+        "段序 钩子/报错/实测/算式/对照/CTA",
+        "每3-4s一次画面变化",
+        "底部单行字幕"
+      ],
+      "variable": [
+        "主题与数字",
+        "旁白",
+        "素材",
+        "CTA关键词"
+      ],
       "published": [
-        {"ep": "科普003", "date": "2026-12-11", "title": "14B / 16G 能跑吗", "plays": null, "finish_rate": null, "followers": null}
+        {
+          "ep": "科普003",
+          "date": "2026-12-11",
+          "title": "14B / 16G 能跑吗",
+          "plays": null,
+          "finish_rate": null,
+          "followers": null
+        }
       ]
     },
     {
@@ -22,8 +39,15 @@
       "version": 0,
       "status": "testing",
       "created": "2026-12-11",
-      "fixed": ["皮肤 blueprint", "段序 钩子/错拓扑/改拓扑/算式/对照/CTA"],
-      "variable": ["机器数量与端口", "实测带宽", "部署清单"],
+      "fixed": [
+        "皮肤 blueprint",
+        "段序 钩子/错拓扑/改拓扑/算式/对照/CTA"
+      ],
+      "variable": [
+        "机器数量与端口",
+        "实测带宽",
+        "部署清单"
+      ],
       "published": []
     },
     {
@@ -33,8 +57,15 @@
       "version": 0,
       "status": "testing",
       "created": "2026-12-11",
-      "fixed": ["皮肤 code", "段序 钩子/报错/定位/改法/通了/CTA"],
-      "variable": ["接口与状态码", "真实耗时", "检查表"],
+      "fixed": [
+        "皮肤 code",
+        "段序 钩子/报错/定位/改法/通了/CTA"
+      ],
+      "variable": [
+        "接口与状态码",
+        "真实耗时",
+        "检查表"
+      ],
       "published": []
     },
     {
@@ -44,8 +75,15 @@
       "version": 0,
       "status": "testing",
       "created": "2026-12-11",
-      "fixed": ["皮肤 dashboard", "段序 钩子/掉曲线/逐变量改/归因/对照/CTA"],
-      "variable": ["后台数据", "投流账", "自查表"],
+      "fixed": [
+        "皮肤 dashboard",
+        "段序 钩子/掉曲线/逐变量改/归因/对照/CTA"
+      ],
+      "variable": [
+        "后台数据",
+        "投流账",
+        "自查表"
+      ],
       "published": []
     },
     {
@@ -55,8 +93,15 @@
       "version": 0,
       "status": "testing",
       "created": "2026-12-11",
-      "fixed": ["皮肤 film", "段序 钩子/错误示范三镜/逐条修正/公式/CTA"],
-      "variable": ["成对镜头", "运镜术语", "提示词包"],
+      "fixed": [
+        "皮肤 film",
+        "段序 钩子/错误示范三镜/逐条修正/公式/CTA"
+      ],
+      "variable": [
+        "成对镜头",
+        "运镜术语",
+        "提示词包"
+      ],
       "published": []
     },
     {
@@ -66,8 +111,15 @@
       "version": 0,
       "status": "testing",
       "created": "2026-12-11",
-      "fixed": ["皮肤 studio", "段序 钩子/机器音波形/三参数改/A-B盲听/CTA"],
-      "variable": ["音色", "频谱", "参数表"],
+      "fixed": [
+        "皮肤 studio",
+        "段序 钩子/机器音波形/三参数改/A-B盲听/CTA"
+      ],
+      "variable": [
+        "音色",
+        "频谱",
+        "参数表"
+      ],
       "published": []
     },
     {
@@ -77,8 +129,15 @@
       "version": 0,
       "status": "testing",
       "created": "2026-12-11",
-      "fixed": ["皮肤 lab", "段序 钩子/双跑/六维亮分/适配人群/CTA"],
-      "variable": ["被测对象", "同参结果", "评测表"],
+      "fixed": [
+        "皮肤 lab",
+        "段序 钩子/双跑/六维亮分/适配人群/CTA"
+      ],
+      "variable": [
+        "被测对象",
+        "同参结果",
+        "评测表"
+      ],
       "published": []
     },
     {
@@ -88,9 +147,88 @@
       "version": 0,
       "status": "testing",
       "created": "2026-12-11",
-      "fixed": ["皮肤 nightmap", "段序 钩子/错市场/数据翻盘/三动作/对照/CTA"],
-      "variable": ["询盘来源", "CPC", "启动清单"],
+      "fixed": [
+        "皮肤 nightmap",
+        "段序 钩子/错市场/数据翻盘/三动作/对照/CTA"
+      ],
+      "variable": [
+        "询盘来源",
+        "CPC",
+        "启动清单"
+      ],
       "published": []
+    },
+    {
+      "version": 0,
+      "fixed": [
+        "皮肤 grid-amber",
+        "段序 钩子/掉曲线/逐项改/翻盘/三动作/CTA"
+      ],
+      "recipe": "账号运营/涨粉",
+      "skin": "grid-amber",
+      "id": "growth-startup-v0",
+      "variable": [
+        "后台真实曲线",
+        "封面AB",
+        "发布时间"
+      ],
+      "published": [],
+      "created": "2026-12-11",
+      "status": "testing"
+    },
+    {
+      "version": 0,
+      "fixed": [
+        "皮肤 grid-teal",
+        "段序 钩子/被否选品/成本算式/换品/三动作/CTA"
+      ],
+      "recipe": "跨境电商/选品",
+      "skin": "grid-teal",
+      "id": "crossborder-pick-v0",
+      "variable": [
+        "CPC",
+        "运费佣金",
+        "后台转化"
+      ],
+      "published": [],
+      "created": "2026-12-11",
+      "status": "testing"
+    },
+    {
+      "version": 0,
+      "fixed": [
+        "皮肤 scan-violet",
+        "段序 钩子/手动现场/一条命令/耗时对比/三做法/CTA"
+      ],
+      "recipe": "办公自动化/AI提效",
+      "skin": "scan-violet",
+      "id": "office-auto-v0",
+      "variable": [
+        "实测耗时",
+        "输出文件",
+        "错误率"
+      ],
+      "published": [],
+      "created": "2026-12-11",
+      "status": "testing"
+    },
+    {
+      "version": 0,
+      "fixed": [
+        "皮肤 ticks-rose",
+        "段序 钩子/低价报价单/逐项补漏/真实总价/三避坑/CTA"
+      ],
+      "recipe": "报价/成本/交付",
+      "skin": "ticks-rose",
+      "id": "quote-cost-v0",
+      "variable": [
+        "市场报价",
+        "成本构成",
+        "工时"
+      ],
+      "published": [],
+      "created": "2026-12-11",
+      "status": "testing"
     }
   ],
   "retire_rule": "跑量率 / 完播 / 互动 任一下滑 ≥20% → status=retired，同结构换皮肤新建 v(n+1)"

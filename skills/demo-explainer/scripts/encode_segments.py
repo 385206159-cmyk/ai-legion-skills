@@ -96,6 +96,16 @@ def build(ep, seg, fast=False):
         def fn(t, dur, fp):
             return R.seg_person(t, dur, fp, title, keys, tag, cap, ch)
         return encode(ep, seg["name"], fn, seg["dur"], audio, seg.get("frames"), seg.get("hold"), fast)
+    if seg["type"] == "plate":
+        path = seg["path"]
+        if not os.path.isabs(path):
+            path = os.path.join(ep, path)
+
+        def fn(t, dur):
+            return R.seg_plate(t, dur, path, seg.get("title", ""), seg.get("keys", []),
+                               seg.get("tag", "场景"), seg.get("ch", "00"),
+                               seg.get("cap"), seg.get("side", "left"))
+        return encode(ep, seg["name"], fn, seg["dur"], audio, fast=fast)
     fn = getattr(R, seg["fn"])
     return encode(ep, seg["name"], fn, seg["dur"], audio, fast=fast)
 
@@ -129,7 +139,7 @@ def main():
         concat(a.ep, segs, a.out)
         return
     for s in segs:
-        if a.mode == "cards" and s["type"] != "seg":
+        if a.mode == "cards" and s["type"] not in ("seg", "plate"):
             continue
         if a.mode == "person" and s["type"] != "person":
             continue
