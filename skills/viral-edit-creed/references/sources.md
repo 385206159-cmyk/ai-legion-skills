@@ -1,0 +1,34 @@
+# viral-edit-creed 数据与出处
+
+本 skill 里的数值不是拍的，逐条对应下列来源（2026-12-11 检索）。
+
+## 结构与节奏
+- 前三后二原则、15-20 秒、点赞峰值 60% 集中在头 3 秒与尾 2 秒（案例 17.77s / 平均播放 14.81s）：
+  《抖音平台创制短视频的五点思考》·浙江省政府
+  http://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3421/site/attach/0/58fd9fdc40324a3387873689ba683301.pdf
+- 爆款前 3 秒平均切镜 2.7 次 vs 普通 1.2 次；"叮/砰"音效使前 3 秒留存 +19%：蝉妈妈运营圈
+  https://www.chanmama.com/yunyingquan/article/1176.html
+- 前 10 秒 2-4 个切换（1-3s/镜）、中段 5-8s 放长、结尾提速或定格：大未影视
+  https://www.daweiyingshi.com/a/zhishi/2591.html
+- 每 5-10 秒一个信息高点；单句不超过 10 秒：清华大学出版社《短视频创作概述》
+  http://www.tup.tsinghua.edu.cn/upload/books/yz/114739-01.pdf
+- 起承转合 + 五段跑量曲线（前 3s 抓注意、3-10s 做阐述、10-20s 做感受、20-30s 促行动）：抖音电商学习中心
+  https://school.jinritemai.com/doudian/wap/course-series/cJZHjLnhaLyw/cJZHjLnhaLywlJZJUawr95yC
+- 内容自检清单（前 5 秒出现核心信息、15 秒内第一波高潮、30 帧 1080p、字幕清楚）：抖音企业号帮助中心
+  https://renzheng.douyin.com/support/mobile/content/123546
+
+## 指标门槛
+- 爆款完播均值 45.7% vs 非爆款 18.3%；15 秒内爆款完播中位 62.1%；60 秒需 38.5%：新榜小豆芽
+  https://d.newrank.cn/creative/9272
+- 完播率 > 40%（3 秒完播 > 60%）、点赞率 > 5%、评论 > 1%、转发 > 0.5%、主页点击率 > 3%：蝉妈妈
+  https://www.chanmama.com/yunyingquan/question/4346.html
+- 15-30 秒片完播 20-40% 为目标，3 秒留存 60-80%；短循环片可过 50%：Bevyl 指标解码
+  https://www.bevyl.ai/tools/metrics
+- 7-15 秒求 75%+、30-60 秒求 60%+：Likesforyou 2026 观察
+  https://www.likesforyou.co/blogs/strategies-to-increase-tiktok-watch-time/
+- 留存曲线断点归因（3s 换钩子 / 15s 剪中段）、关注页 <10% 时掉量是留存问题不是基础盘问题：Afina
+  https://afina.io/en/blog/grow-tiktok-audience-from-zero-2026
+
+## 与本地既有的关系
+- 亮度/黑场/字幕安全区/音轨规范沿用 `h3-digital-human` 第 5、11、12 章（黑卡 blackdetect、下三分之一字幕、五轨混音）。
+- 结构骨架与 `ai_kepu_playbook.md` 六拍一致，本 skill 只把"剪辑节奏与验收门槛"补成硬指标。
