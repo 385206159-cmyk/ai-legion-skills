@@ -1,0 +1,18 @@
+[
+  {"name": "0_hook", "type": "person", "dur": 5.88, "tts": "hook",
+   "frames": "work/v2/h3hook", "hold": "work/v2/h3hook/f_0060.png",
+   "ch": "00", "title": "14B / 16G 能跑吗",
+   "keys": ["点开就真跑", "实测不猜", "一次装好"],
+   "tag": "钩子 / HOOK", "cap": "十一 G 跑十四 B？我这台十六 G，开给你看"},
+
+  {"name": "1_fail", "type": "seg", "fn": "seg_fail", "dur": 8.9, "tts": "fail"},
+  {"name": "2_probe", "type": "seg", "fn": "seg_probe", "dur": 8.3, "tts": "probe"},
+  {"name": "3_calc", "type": "seg", "fn": "seg_calc", "dur": 8.6, "tts": "calc"},
+  {"name": "4_vs", "type": "seg", "fn": "seg_vs", "dur": 6.5, "tts": "vs"},
+
+  {"name": "5_cta", "type": "person", "dur": 4.47, "tts": "cta",
+   "frames": "work/v2/h3cta", "hold": "work/v2/h3cta/f_0050.png",
+   "ch": "05", "title": "对照表 · 评论区",
+   "keys": ["回「显存」两个字", "我直接发你", "16G / 24G 都给范围"],
+   "tag": "收尾 / CTA", "cap": "对照表整理好了，评论区回「显存」我发你"}
+]
