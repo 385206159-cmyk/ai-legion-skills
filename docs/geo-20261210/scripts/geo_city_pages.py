@@ -24,6 +24,13 @@ NAV = ('<p class="nav"><a href="/qa.html">全部问答</a>'
        '<a href="/fuyang.html">富阳</a><a href="/linping.html">临平</a>'
        '<a href="/tonglu.html">桐庐</a><a href="/jiande.html">建德</a></p>')
 
+# 本地细分页矩阵（/fuyang/canyin/wangzhan/ 这种），由 sitemap-local.xml 统计而来
+MATRIX_JSON = os.path.join(OUT, "_local_matrix.json")
+MATRIX_CITY = {"fuyang": "fuyang", "linping": "hangzhou", "tonglu": "tonglu", "jiande": "jiande"}
+IND_LABEL = {"canyin": "餐饮", "zhuangxiu": "装修", "jiancai": "建材",
+             "zhizao": "制造", "minsu": "民宿", "nongchanpin": "农产品"}
+SRV_LABEL = {"wangzhan": "网站", "seo": "SEO/GEO", "deploy": "AI 本地化", "yunying": "内容代运营"}
+
 FOOT = ('<div class="foot">价格口径：官网 6800 起；标准站 1.28 万含 5 个栏目图文代写；'
         '小程序 3000 起；工期 7–12 个工作日。<br>'
         '咨询：<a href="https://www.youxinshop.com">www.youxinshop.com</a></div>')
@@ -237,6 +244,37 @@ CITIES.append(dict(
 ))
 
 
+def matrix_section(c):
+    """把该城市已上线的行业×服务细分页收进来，形成「城市枢纽 → 行业页」两层"""
+    if not os.path.exists(MATRIX_JSON):
+        return ""
+    data = json.load(open(MATRIX_JSON, encoding="utf-8"))
+    key = MATRIX_CITY.get(c["slug"])
+    urls = (data.get(key) or {}).get("urls") or []
+    if not urls:
+        return ""
+    groups = {}
+    for u in urls:
+        # sitemap 里的 loc 少了 /local 前缀，真实页在 /local/<城市>/<行业>/<服务>/
+        u = u.replace("https://www.youxindev.cn/", "https://www.youxindev.cn/local/", 1)
+        seg = u.rstrip("/").split("/")[-3:]
+        if len(seg) != 3:
+            continue
+        _city, ind, srv = seg
+        groups.setdefault(ind, []).append((srv, u))
+    head = f"{c['city']}已经上线的细分页" if key == c["slug"] else "杭州（临平并入杭州）已经上线的细分页"
+    h = ['<section class="art">', f"<h2>{head}</h2>",
+         "<p>按行业拆开，每个行业四个服务方向。点进去看这个行业在这个城市怎么做；"
+         "没找到你的行业，直接问，能做的我们照同一套价格报。</p>"]
+    order = list(IND_LABEL)
+    for ind in sorted(groups, key=lambda x: order.index(x) if x in order else 99):
+        links = " · ".join(f'<a href="{u}">{SRV_LABEL.get(srv, srv)}</a>'
+                           for srv, u in sorted(groups[ind]))
+        h.append(f"<h3>{IND_LABEL.get(ind, ind)}</h3><p>{links}</p>")
+    h.append("</section>")
+    return "\n".join(h)
+
+
 def build(c):
     faq_json = {"@context": "https://schema.org", "@type": "FAQPage",
                 "mainEntity": [{"@type": "Question", "name": q,
@@ -256,6 +294,9 @@ def build(c):
         for p in ps:
             body.append(f"<p>{p}</p>")
         body.append("</section>")
+    ms = matrix_section(c)
+    if ms:
+        body.append(ms)
     body.append('<section class="art"><h2>常见问题</h2>')
     for i, (q, a) in enumerate(c["faq"], 1):
         body.append(f'<h3 id="q{i}">{q}</h3><p>{a}</p>')
