@@ -78,6 +78,14 @@
 > - **唯一可试探针**：`output\h3dna\voice_test_00001_.mp4`（768×1344、24fps、124 帧、5.17s、aac，-18.8 LUFS / TP -4.3 dBFS），画面干净、带人声音轨、ASR 可出锚点；历史火锅店测试片，仅用于引擎接入冒烟，不对外。
 > - **正式底板来源**（库里暂无现成件，到正式期按序取）：① H3 链路新出人像段配最终定稿配音（音轨先行，改配音必须重出画面）；② 真人手机录口播（本地实体/门店片首选，允许方言口误）；③ 员工代录真人音。TTS 只用于旁白/说明，不用于第一人称老板自述。
 
+> **配音通道选型（2026-12-12 全网检索 + 本机实测）**：合规红线——不抓网红/明星/素人网络录音做声音克隆（民法典声音权参照肖像权，平台可判搬运侵权、封号）；可商用的只有模型自带预设音色、Voice Design 描述生成音色、明确可商用开源语料。各通道现状：
+> - **edge-tts 微软神经音色（当前样板采用）**：ComfyUI venv 已装 `edge_tts 7.3.1`，在线合成、秒出、几乎不占 CPU；中文男声 `zh-CN-YunyangNeural`（云扬，沉稳专业）/ `YunjianNeural`（云健，浑厚）/ `YunxiNeural`（云希，清亮青年）/ `YunxiaNeural`（云夏，年轻）；女声 Xiaoxiao/Xiaoyi。调用 `edge_probe.py --text --voice --out`，出音后必须再过 `voice_clean.py --mode room` 补房间底噪与早期反射。
+> - **CosyVoice-300M-SFT（本机离线兜底）**：Apache-2.0，自带「中文男/中文女/日语男/粤语女/英文女/英文男/韩语女」预设，零参考音；模型在 `F:\cc\vp\models\CosyVoice-300M-SFT`，源码 `CosyVoice-main`，`CosyVoice.inference_sft(text, spk_id)`。实测短句 CPU rtf≈0.93；**长句在本机 CPU 被常驻进程抢核时极慢**（31 字 7 分钟未出，已弃用该路出长片）。
+> - **待部署升级：VoxCPM2（OpenBMB）**：Apache-2.0 可商用，2B，Voice Design 括号描述即可生成新音色，30 语种 + 9 中文方言，原生 48kHz；环境 Py≥3.10<3.13、torch≥2.5、CUDA≥12，推理约 8GB 显存；接入极简 `pip install voxcpm soundfile` → `VoxCPM.from_pretrained("openbmb/VoxCPM2")` → `model.generate(text=..., cfg_value=2.0, inference_timesteps=10, seed=42)`。当前本机显存仅剩约 3G，待空闲（≥8G）再部署；届时优先于 edge 做正式片音色。
+> - **暂不优先：IndexTTS-2.5（B 站 IndexTeam）**：0.8B、中文 MOS 高、情绪可控，但走零样本克隆（需合规参考音），license 为 Bilibili Model Use License（非纯 Apache）；无合规参考音前不引入。
+>
+> **干净底板 + 配音样板探针（2026-12-12 本机闭环）**：取现有干净 H3 段 `v2hook_00001_.mp4`（768×768/24fps/141帧/5.875s，无音轨）；edge 云扬出配音 → `voice_clean --mode room` 得 `vo_clean.wav`（6.75s/48k 单声道）；ffmpeg `scale=1080:1890,pad=1080:1920:0:15:color=0x12171C,tpad=stop_mode=clone:stop=30` 合成 `clean_base.mp4`（1080×1920/162帧/6.751s，h264+aac）。再走 `prep → build → matte → dry → final`：成片 `clean_base_v4probe_1080x1920.mp4`，1080×1920/24fps/162帧/6.75s，帧数校验 162=162，响度 -18.2 LUFS、TP -4.8 dBFS；4 条字幕锚点全命中，BEHIND「内容先行」48 张遮罩把人物脸/西装盖回字层之上，抽帧目检无拉伸无崩帧。**已知限制**：旧 H3 画面配新配音，口型未严格同步（H3 铁律：改配音必须重出画面）；此样板只验证「干净底板 → 包装」链路，不验收音画同步。正式同步片必须音轨先行（配音定稿）后再提 H3 画面。
+
 > 边界：venv、模型、RVM、字体、vendor 上游源码全部在 `vendor/`（gitignore 排除），**不入库、不分发**；入库的只有 skill 文档与 Remotion 组件源码。
 
 ## 4. 资产重复与收敛建议
